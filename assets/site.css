@@ -85,11 +85,6 @@ a.connect-row:hover{color:var(--text-strong)}
 .title{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;font-weight:400;font-size:15px;line-height:normal;letter-spacing:-0.3px;color:var(--text-strong)}
 /* project name: same style as the sidebar's CURRENTLY label */
 .meta{flex:none;margin:0;padding-top:3px;font-family:var(--sans);font-weight:400;font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:var(--text-label)}
-/* featured project: spans the full row, wider video, slightly larger title */
-.card.featured{grid-column:1 / -1}
-.card.featured .media{aspect-ratio:16 / 9}
-.card.featured .title{font-size:18px;letter-spacing:-0.36px}
-.card.featured .meta{padding-top:5px}
 a.card .title{transition:color .2s ease}
 a.card:hover .title{color:#000}
 a.card .media{transition:transform .3s ease}
