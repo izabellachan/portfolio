@@ -51,7 +51,7 @@ a:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-r
 .ic img{display:block;flex:none}
 .nav{position:relative;display:flex;flex-direction:column;gap:var(--space-2);width:100%}
 .nav .item{position:relative;z-index:1;width:100%;transition:color .2s ease}
-.nav .item.is-current{background:var(--surface);border:1px solid var(--line);color:var(--text-strong)}
+.nav .item.is-current{border-radius:4px;background:var(--surface);border:1px solid var(--line);color:var(--text-strong)}
 .nav a.item:not(.is-current):hover{color:var(--text-strong)}
 .nav .soon{cursor:default}
 /* Hand-drawn nav icons: inline SVGs drawn with currentColor */
@@ -65,7 +65,7 @@ a:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-r
 @keyframes icon-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 /* Sliding highlight (added by assets/site.js; without JS the current item keeps its own box) */
 .nav.has-indicator .item.is-current{background:none;border-color:transparent}
-.nav-indicator{position:absolute;left:0;right:0;top:0;z-index:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);pointer-events:none}
+.nav-indicator{position:absolute;left:0;right:0;top:0;z-index:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;pointer-events:none}
 .nav-indicator.moving{transition:transform .45s cubic-bezier(.22,1,.36,1)}
 @media (prefers-reduced-motion: reduce){.nav-indicator.moving{transition:none}.ic.drawing path{animation:none}}
 
@@ -76,16 +76,20 @@ a:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-r
 a.connect-row:hover{color:var(--text-strong)}
 
 /* Work panel */
-.panel{flex:1 1 0;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));column-gap:var(--space-4);row-gap:var(--space-12);align-items:start;padding:var(--space-6) var(--space-6) var(--space-12);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md)}
-.card{display:flex;flex-direction:column;align-items:center;gap:var(--space-8);width:100%}
-.media{width:100%;aspect-ratio:484 / 336;overflow:hidden;background:var(--surface-sunken);border:1px solid var(--line);border-radius:var(--radius-md)}
+.panel{flex:1 1 0;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));column-gap:var(--space-4);row-gap:var(--space-12);align-items:start;padding:var(--space-6) var(--space-6) var(--space-12);background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.card{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%}
+.media{width:100%;aspect-ratio:484 / 336;overflow:hidden;background:var(--surface-sunken);border:1px solid var(--line);border-radius:4px}
 .media video{display:block;width:100%;height:100%;object-fit:cover}
-.card-text{display:flex;flex-direction:column;align-items:center;gap:var(--space-3);width:calc(100% - 36px)}
-.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-3)}
-.pill{display:flex;align-items:center;justify-content:center;padding:var(--space-2) var(--space-4);background:var(--surface-glass);border:1px solid var(--line);border-radius:var(--radius-sm);font-family:var(--sans);font-weight:400;font-size:12px;line-height:1.2;color:var(--text);white-space:nowrap;letter-spacing:-0.03em}
-.titles{display:flex;flex-direction:column;gap:var(--space-2);width:100%;text-align:center;font-family:var(--helvetica)}
-.title{font-size:18px;line-height:normal;letter-spacing:-0.36px;color:var(--text-strong)}
-.meta{font-size:12px;line-height:normal;letter-spacing:-0.36px;color:var(--text-muted)}
+/* title on the left, project name on the right, both left-aligned text */
+.card-text{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-6);width:100%;font-family:var(--helvetica);text-align:left}
+.title{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;font-weight:400;font-size:15px;line-height:normal;letter-spacing:-0.3px;color:var(--text-strong)}
+/* project name: same style as the sidebar's CURRENTLY label */
+.meta{flex:none;margin:0;padding-top:3px;font-family:var(--sans);font-weight:400;font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:var(--text-label)}
+/* featured project: spans the full row, wider video, slightly larger title */
+.card.featured{grid-column:1 / -1}
+.card.featured .media{aspect-ratio:16 / 9}
+.card.featured .title{font-size:18px;letter-spacing:-0.36px}
+.card.featured .meta{padding-top:5px}
 a.card .title{transition:color .2s ease}
 a.card:hover .title{color:#000}
 a.card .media{transition:transform .3s ease}
@@ -97,8 +101,7 @@ a.card:hover .media{transform:scale(.96)}
   .page{flex-direction:column;gap:var(--space-8);padding:16px}
   .side{position:static;width:100%;max-height:none;overflow:visible}
   .panel{padding:var(--space-4) var(--space-4) var(--space-8)}
-  .card-text{width:100%}
-  .pill{white-space:normal}
+  .title{white-space:normal} /* too narrow for one line on phones: let it wrap instead of cutting off */
 }
 
 /* Opening animation (see assets/site.js). Only overlays move or fade; the page itself is never touched. */

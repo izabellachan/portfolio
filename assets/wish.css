@@ -6,7 +6,7 @@
 .main-col > .panel{flex:none;width:100%}
 
 .wish{position:relative;display:flex;width:100%;height:383px;font-family:var(--sans);letter-spacing:0}
-.wish-field{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md)}
+.wish-field{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:4px}
 
 /* clovers */
 .wc{position:absolute;width:var(--s,34px);height:var(--s,34px);margin:calc(var(--s,34px) / -2) 0 0 calc(var(--s,34px) / -2);padding:0;border:0;background:none;color:var(--text-strong);transform:rotate(var(--r,0deg))}
