@@ -429,7 +429,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 /* table of contents: uppercase, same style as the LET'S CONNECT label; current section dark */
 .toc{display:flex;flex-direction:column;width:100%}
 .toc .cs-nav{position:static;transform:none;display:flex;flex-direction:column;gap:10px;width:100%}
-.toc .cs-nav a{display:block;height:auto;padding:0;color:var(--text-label);font-family:var(--sans);font-weight:400;font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;transition:color .2s ease}
+.toc .cs-nav a{display:block;height:auto;padding:0;color:#c8c8c8;font-family:var(--sans);font-weight:400;font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;transition:color .2s ease}
 .toc .cs-nav a i{display:none}
 .toc .cs-nav a span{opacity:1}
 .toc .cs-nav a:hover,.toc .cs-nav a[aria-current="true"]{color:var(--text-strong)}
@@ -459,7 +459,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 .cs-panel .ts-hero-stage .ts-media{border-radius:4px !important}
 .cs-panel .ts-hero-stage .ts-media video{border-radius:3px !important}
 /* single reading column: side-by-side blocks stack */
-.cs-panel .hero-row{flex-direction:column;align-items:stretch;gap:24px;margin:40px 0 0}
+.cs-panel .hero-row{flex-direction:column;align-items:stretch;gap:24px;margin:24px 0 0}
 .cs-panel .title-row h1{flex:1 1 auto}
 .cs-panel .title-meta{flex:none;min-width:0}
 .cs-panel #overview > .lead{margin-top:8px;color:var(--body)}
@@ -472,6 +472,22 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 .cs-panel .impact-row{flex-direction:column}
 .cs-panel .impact-row iframe{flex:none;width:100%}
 @media (max-width: 640px){ .cs-panel h1{font-size:24px} }
+
+/* TLDR + My role */
+.cs-panel #tldr .prose,.cs-panel #my-role .prose{margin-top:16px}
+.tldr-actions{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:24px}
+/* same as the homepage "send wish" button; arrow is the hand-drawn one next to LinkedIn */
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:0;background:#343434;font-family:var(--helvetica-neue);font-weight:400;font-size:14px;line-height:normal;letter-spacing:-0.42px;color:#fff;text-decoration:none;transition:background .2s ease}
+.btn-primary:hover{background:#1f1f1f}
+.btn-primary .hd-arrow{width:7px;height:6.6px;overflow:visible}
+/* on hover the arrow redraws itself, shaft then head, like the homepage icons */
+.btn-primary:hover .hd-arrow path{stroke-dasharray:1;animation:icon-draw .22s linear both}
+.btn-primary:hover .hd-arrow path + path{animation-duration:.28s;animation-delay:.22s}
+@media (prefers-reduced-motion: reduce){ .btn-primary:hover .hd-arrow path{animation:none} }
+.btn-quiet{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1.2;color:var(--text-muted);text-decoration:none;transition:color .15s}
+.btn-quiet:hover{color:var(--text-strong)}
+.btn-primary:focus-visible,.btn-quiet:focus-visible{outline:2px solid var(--ts);outline-offset:2px}
+.owned{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 </style>
 </head>
 <body>
@@ -483,6 +499,8 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
       <a class="logo toc-home" href="./" aria-label="Home"><img src="assets/logo-stamp.png" alt=""></a>
       <nav class="cs-nav" aria-label="Case study sections">
   <a href="#overview"><i></i><span>overview</span></a>
+  <a href="#tldr"><i></i><span>tldr</span></a>
+  <a href="#my-role"><i></i><span>my role</span></a>
   <a href="#problem"><i></i><span>problem</span></a>
   <a href="#research"><i></i><span>research</span></a>
   <a href="#decisions"><i></i><span>design decisions</span></a>
@@ -500,10 +518,8 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 <header id="overview" class="cs-section" style="padding-top:0">
   <p class="eyebrow">TownShare’26</p>
   <div class="title-row">
-    <h1>Making community fridge donations easier to navigate</h1>
-    <div class="title-meta"><button class="role-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="role-pop" aria-label="What I owned on this project"><span class="ic"><svg width="20" height="18" viewBox="0 0 14.2514 12.8232" fill="none" aria-hidden="true"><path d="M0.5 5.62379C0.975428 5.62332 1.89582 5.54895 2.63547 5.2649" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.63547 5.2649C2.89551 5.16503 3.13321 5.03925 3.32138 4.88165C4.17686 4.16516 4.58113 2.96729 4.86437 2.12396C5.07364 1.50083 4.94675 0.998223 4.78062 0.696345C4.61966 0.403862 4.0791 0.496185 3.55765 0.603515C2.9262 0.733489 2.54609 1.5098 2.2794 2.09225C1.97174 2.76419 2.13541 3.69004 2.41175 4.70102C2.46791 4.90648 2.54412 5.09366 2.63547 5.2649Z" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.63547 5.2649C3.01381 5.97412 3.6519 6.40992 4.20105 6.73848C4.85861 7.13189 5.75393 6.9488 6.71951 6.69175C7.2482 6.55101 7.69852 6.20827 8.09339 5.77468" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.09339 5.77468C8.61849 5.19807 9.04556 4.46079 9.42852 3.82418C9.89596 3.04714 9.88336 2.12394 9.69144 1.5309C9.61136 1.28345 9.22378 1.41188 9.05243 1.4435C8.65357 1.51712 8.33606 2.00425 8.03216 2.51801C7.72323 3.04028 7.78025 4.40053 7.90012 5.34486C7.92092 5.50877 7.99076 5.64986 8.09339 5.77468Z" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.09339 5.77468C8.33758 6.07169 8.76743 6.27653 9.16407 6.47716C9.80393 6.8008 10.9914 6.79564 11.8606 6.71479C12.4057 6.43626 12.8713 6.01315 13.514 5.17956C13.6432 4.99651 13.6964 4.90493 13.7513 4.81058" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.996806 9.86932C1.0001 9.8726 1.00338 9.87589 1.03267 9.83753C1.06195 9.79917 1.11713 9.71905 1.11134 9.64584C1.10554 9.57263 1.0371 9.50875 0.882332 9.44293" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.8393 9.3561C11.8364 9.3561 11.8505 9.34088 11.878 9.30942" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.878 9.30942C11.9078 9.27528 11.9533 9.22199 12.0097 9.14828C12.0607 9.08162 12.0466 8.99033 12.0171 8.98282C11.9876 8.97531 11.9285 9.04535 11.8981 9.12302C11.8745 9.18315 11.8692 9.24658 11.878 9.30942Z" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.878 9.30942C11.8806 9.32777 11.8844 9.34606 11.8892 9.3642C11.9108 9.44452 11.954 9.51944 12.031 9.6053" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.16035 10.8647C6.72892 10.8647 5.79432 10.8906 5.71426 10.9872C5.37531 11.3962 5.67598 12.0053 5.768 12.0817C5.89532 12.1501 6.10395 12.2243 6.33709 12.2894C6.436 12.3131 6.49551 12.3181 6.55683 12.3232" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+    <h1>Connecting Oakland donors to community fridges</h1>
   </div>
-  <p class="lead">TownShare helps Oakland residents find community fridges, check their latest condition, and feel confident dropping off food.</p>
 
   <div class="hero-row">
     <div class="hero-art"><div class="ts-stage ts-hero-stage" style="position: relative; width: 100%; aspect-ratio: 747 / 470; container-type: inline-size; overflow: hidden; "><div class="ts-media" style="position: absolute; left: 0.000cqw; top: 0.000cqw; width: 37.216cqw; height: 17.671cqw; height: auto; aspect-ratio: 278/132; background: #F8F8F8; border-radius: 12px"></div><div class="ts-media" style="position: absolute; left: 0.000cqw; top: 18.608cqw; width: 37.216cqw; height: 44.311cqw; aspect-ratio: 278/331; height: auto; background: #F8F8F8; border-radius: 12px"></div><div class="ts-media" style="position: absolute; left: 38.153cqw; top: 0.000cqw; width: 61.847cqw; height: 41.232cqw; aspect-ratio: 462/308; height: auto; background: #F8F8F8; border-radius: 12px" data-vt="townshare"><video src="assets/townshare.mp4" autoplay muted loop playsinline preload="auto" aria-label="TownShare walkthrough: choosing a fridge and posting a status update with photos" style="width: 100%; height: 100%; border-radius: 10px; display: block; object-fit: cover"></video></div><div class="ts-media" style="position: absolute; left: 37.885cqw; top: 42.169cqw; width: 35.743cqw; height: 20.750cqw; aspect-ratio: 267/155; height: auto; background: #F8F8F8; border-radius: 12px"></div><div class="ts-media" style="position: absolute; left: 74.699cqw; top: 42.169cqw; width: 25.301cqw; height: 20.750cqw; aspect-ratio: 189/155; height: auto; background: #F8F8F8; border-radius: 12px"></div><div style="position: absolute; left: 4.284cqw; top: 25.569cqw; width: 28.648cqw; height: 37.349cqw; "><img src="assets/townshare/hero-home.png" alt="TownShare home screen" loading="lazy" style="width: 100%; height: 100%; display: block; object-fit: contain"></div><div style="position: absolute; left: 46.452cqw; top: 44.311cqw; width: 18.876cqw; height: 18.608cqw; "><video src="assets/townshare/hero-phone.mov" autoplay muted loop playsinline preload="metadata" aria-label="TownShare check-in clip" style="width: 100%; height: 100%; display: block; object-fit: cover"></video></div><div style="position: absolute; left: 79.116cqw; top: 49.799cqw; width: 16.600cqw; height: 6.693cqw; "><img src="assets/townshare/green-team-logo.png" alt="Green Team logo" loading="lazy" style="width: 100%; height: 100%; display: block; object-fit: contain"></div><div style="position: absolute; left: 4.953cqw; top: 3.882cqw; width: 8.032cqw; height: 10.040cqw; "><img src="assets/townshare/icon.png" alt="" loading="lazy" style="width: 100%; height: 100%; display: block; object-fit: contain"></div><div style="position: absolute; left: 12.316cqw; top: 7.631cqw; width: 21.419cqw;  "><p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 3.909cqw; line-height: 1.2; letter-spacing: -0.04em; color: #FEA900">TownShare</p><p style="margin: 0 0 0 0.3cqw; font-family: 'DM Sans', sans-serif; font-size: 1.222cqw; line-height: 1.2; letter-spacing: -0.04em; color: #037B46">Nourishing Oakland, Together.</p></div></div></div>
@@ -517,25 +533,37 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
     </dl>
     </div>
   </div>
-
-
-  <div class="role-pop" id="role-pop" hidden>
-  <div class="role" role="dialog" aria-modal="true" aria-labelledby="role-title" tabindex="-1">
-    <button class="role-x" type="button" aria-label="Close">×</button>
-    <h3 id="role-title">What I owned!
-      <svg class="squiggle" viewBox="0 0 160 10" fill="none" aria-hidden="true" preserveAspectRatio="none"><path d="M2 6.5c14-4 26 2.5 40-1s25-3 39 .5 26 3 40-.5 24-3 37 0" pathLength="1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </h3>
-    <ul>
-      <li style="--i:0"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Led the user journey and information architecture</span></li>
-      <li style="--i:1"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Designed initial wireframes through mid-fidelity</span></li>
-      <li style="--i:2"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Built the interactive prototype</span></li>
-      <li style="--i:3"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Conducted <b>6</b> of our <b>17</b> interviews</span></li>
-      <li style="--i:4"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Facilitated usability testing with <b>4</b> participants</span></li>
-    </ul>
-    <p class="aside" style="--i:5"><span>team effort ~</span> Ideation and key decisions were made together. Our UI Lead led visual identity, and a teammate wrote the research script.</p>
-  </div>
-  </div>
 </header>
+
+<!-- TLDR -->
+<section id="tldr" class="cs-section">
+  <p class="eyebrow">TLDR</p>
+  <h2>Helping Oakland residents turn their extra food into community support</h2>
+  <div class="prose">
+    <p>Good food is often wasted while a large population also goes hungry. Oakland has a simple fix to this, community fridges, but how come people aren’t donating to them? TownShare helps Oakland residents find community fridges, check their latest condition, and feel confident dropping off food.</p>
+  </div>
+  <div class="tldr-actions">
+    <a class="btn-primary" href="https://townshare.lovable.app/" target="_blank" rel="noopener">View live prototype <svg class="hd-arrow" viewBox="0 0 5.38465 5.06286" fill="none" aria-hidden="true"><path d="M0.500057 4.5628C0.507066 4.5521 0.514075 4.5414 1.17169 3.88232C1.82931 3.22323 3.13732 1.91608 4.61986 0.552552" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.43834 0.633406C2.36405 0.631316 4.47282 0.559193 4.81115 0.500001C4.99651 0.595994 4.81427 1.68064 4.45537 3.23496C4.33318 3.79459 4.33269 3.88903 4.33218 3.98633" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn-quiet" href="#experience">Skip to solution <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<!-- My role -->
+<section id="my-role" class="cs-section">
+  <p class="eyebrow">My role</p>
+  <h2>I owned the journey from first wireframe to tested prototype</h2>
+  <div class="prose">
+    <p>I was <strong>one of three designers</strong>, leading the prototype and overall experience.</p>
+    <ul class="owned">
+      <li>Led the user journey and information architecture</li>
+      <li>Designed initial wireframes through mid-fidelity</li>
+      <li>Built the interactive prototype</li>
+      <li>Conducted <strong>6</strong> of our <strong>17</strong> interviews</li>
+      <li>Facilitated usability testing with <strong>4</strong> participants</li>
+    </ul>
+    <p>Ideation and key decisions were made together. Our UI Lead led visual identity, and a teammate wrote the research script.</p>
+  </div>
+</section>
 
 <!-- 2 · Problem -->
 <section id="problem" class="cs-section">
@@ -962,46 +990,6 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 </script>
 
 <script>
-// "What I did" popover from the about icon next to the title
-(() => {
-  const btn = document.querySelector('.role-btn'), pop = document.getElementById('role-pop');
-  const box = pop.querySelector('.role'), x = pop.querySelector('.role-x');
-  const open = () => {
-    pop.hidden = false;
-    const b = btn.getBoundingClientRect();
-    box.style.setProperty('--ox', (b.left + b.width / 2 - box.offsetLeft) + 'px');
-    box.style.setProperty('--oy', (b.top + b.height / 2 - box.offsetTop) + 'px');
-    requestAnimationFrame(() => pop.classList.add('open'));
-    btn.setAttribute('aria-expanded', 'true');
-    box.focus();
-  };
-  const close = () => {
-    pop.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-    setTimeout(() => { pop.hidden = true; }, 300);
-    btn.focus();
-  };
-  // draw the icon stroke by stroke, like the homepage nav icons
-  const ic = btn.querySelector('.ic'), paths = [...ic.querySelectorAll('path')];
-  const lens = paths.map(p => p.getTotalLength()), total = lens.reduce((a, b) => a + b, 0);
-  let t = 0;
-  paths.forEach((p, i) => {
-    p.style.animationDelay = (t / total) * 900 + 'ms';
-    p.style.animationDuration = (lens[i] / total) * 900 + 'ms';
-    t += lens[i];
-  });
-  const draw = () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    ic.classList.remove('drawing'); void ic.offsetWidth; ic.classList.add('drawing');
-  };
-  setTimeout(draw, 400);
-  btn.addEventListener('mouseenter', draw);
-  btn.addEventListener('focus', draw);
-  btn.addEventListener('click', open);
-  x.addEventListener('click', close);
-  pop.addEventListener('click', e => { if (e.target === pop) close(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) close(); });
-})();
 </script>
 <script src="assets/site.js"></script>
 </body>
