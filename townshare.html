@@ -444,7 +444,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 /* type scale after charleshonig.design: 46 title, 24 headings, 16/26 body, 14 small */
 /* Helvetica sizes after cherryhu.com/loom: 24 title, 20 headings, 16 card titles */
 .cs-panel h1{font-size:24px;line-height:1.4;letter-spacing:-0.01em}
-.cs-panel h2,.cs-panel h2.wide{font-size:20px;line-height:1.4;letter-spacing:-0.01em;max-width:none}
+.cs-panel h2,.cs-panel h2.wide{font-size:20px;line-height:1.4;letter-spacing:-0.01em;max-width:605px}
 .cs-panel h3,.cs-panel .scope-tile h3,.cs-panel .scope-tile.focus h3,.cs-panel .scope-tile.past h3{font-size:16px;line-height:1.3;letter-spacing:-0.01em}
 .cs-panel .lead,.cs-panel .prose,.cs-panel .prose p,.cs-panel .panel > p,.cs-panel .decision .why,.cs-panel .heard-after p{font-size:14px;line-height:21.5px;max-width:605px} /* body line length capped like cherryhu.com */
 .cs-panel .learned p{max-width:605px}
@@ -487,7 +487,9 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 .btn-quiet{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1.2;color:var(--text-muted);text-decoration:none;transition:color .15s}
 .btn-quiet:hover{color:var(--text-strong)}
 .btn-primary:focus-visible,.btn-quiet:focus-visible{outline:2px solid var(--ts);outline-offset:2px}
-.owned{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.owned{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:6px;list-style:none}
+.owned li{position:relative}
+.owned li::before{content:"–";position:absolute;left:-16px}
 </style>
 </head>
 <body>
@@ -527,7 +529,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
       <img class="hero-logo" src="assets/townshare/logo.png" alt="TownShare">
       <dl class="facts">
       <div><dt>Timeline</dt><dd>4 weeks</dd></div>
-      <div><dt>Team</dt><dd>3 designers</dd></div>
+      <div><dt>Team</dt><dd>4 designers</dd></div>
       <div><dt>My role</dt><dd>Prototype &amp; Experience Lead</dd></div>
       <div><dt>Tools</dt><dd>Figma, Jira, Lovable, Otter.ai,<br>Claude, ChatGPT</dd></div>
     </dl>
@@ -538,9 +540,9 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 <!-- TLDR -->
 <section id="tldr" class="cs-section">
   <p class="eyebrow">TLDR</p>
-  <h2>Helping Oakland residents turn their extra food into community support</h2>
+  <h2>I designed a fridge finder that shows real-time conditions for Oakland residents who want to donate but don’t know where to start</h2>
   <div class="prose">
-    <p>Good food is often wasted while a large population also goes hungry. Oakland has a simple fix to this, community fridges, but how come people aren’t donating to them? TownShare helps Oakland residents find community fridges, check their latest condition, and feel confident dropping off food.</p>
+    <p>Good food gets wasted while many people go hungry. Oakland’s community fridges help, so why aren’t more people donating? TownShare helps Oakland residents find community fridges, check their latest condition, and feel confident dropping off food.</p>
   </div>
   <div class="tldr-actions">
     <a class="btn-primary" href="https://townshare.lovable.app/" target="_blank" rel="noopener">View live prototype <svg class="hd-arrow" viewBox="0 0 5.38465 5.06286" fill="none" aria-hidden="true"><path d="M0.500057 4.5628C0.507066 4.5521 0.514075 4.5414 1.17169 3.88232C1.82931 3.22323 3.13732 1.91608 4.61986 0.552552" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.43834 0.633406C2.36405 0.631316 4.47282 0.559193 4.81115 0.500001C4.99651 0.595994 4.81427 1.68064 4.45537 3.23496C4.33318 3.79459 4.33269 3.88903 4.33218 3.98633" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -553,15 +555,13 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
   <p class="eyebrow">My role</p>
   <h2>I owned the journey from first wireframe to tested prototype</h2>
   <div class="prose">
-    <p>I was <strong>one of three designers</strong>, leading the prototype and overall experience.</p>
+    <p>I was <strong>one of four designers</strong>, leading the prototype and overall experience.</p>
     <ul class="owned">
-      <li>Led the user journey and information architecture</li>
-      <li>Designed initial wireframes through mid-fidelity</li>
-      <li>Built the interactive prototype</li>
+      <li>Designed initial wireframes through mid-fidelity and the interactive prototype</li>
       <li>Conducted <strong>6</strong> of our <strong>17</strong> interviews</li>
       <li>Facilitated usability testing with <strong>4</strong> participants</li>
     </ul>
-    <p>Ideation and key decisions were made together. Our UI Lead led visual identity, and a teammate wrote the research script.</p>
+    <p>Ideation and key decisions were made together. Our Research Lead facilitated initial research, and our UI Lead led visual identity.</p>
   </div>
 </section>
 
