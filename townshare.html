@@ -481,6 +481,8 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 .tldr-screens img{width:100%;height:auto;aspect-ratio:402/874;object-fit:cover;object-position:top;box-sizing:border-box;border:3px solid #000;border-radius:18px;background:#000;box-shadow:0 0 0 1px #c4c8bf,0 0 0 2.5px #70766a,0 0 0 3px #4f5447}
 @media (max-width: 640px){ .tldr-screens{grid-template-columns:repeat(2,120px);gap:24px;padding:24px} }
 .cs-panel #tldr .tldr-screens + .prose{margin-top:32px}
+/* problem: bigger photos, narrower paragraph */
+@media (min-width: 901px){ .cs-panel .problem-row{grid-template-columns:432px minmax(0,1fr);gap:0} } /* photo block has its own empty edge on the right, so no extra gap */
 .tldr-actions{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:24px}
 /* same as the homepage "send wish" button; arrow is the hand-drawn one next to LinkedIn */
 .btn-primary{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:0;background:#343434;font-family:var(--helvetica-neue);font-weight:400;font-size:14px;line-height:normal;letter-spacing:-0.42px;color:#fff;text-decoration:none;transition:background .2s ease}
@@ -496,6 +498,23 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 .owned{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:6px;list-style:none}
 .owned li{position:relative}
 .owned li::before{content:"–";position:absolute;left:-16px}
+
+/* Key findings: heading + three cards styled like the bento tiles */
+.cs-panel .findings{margin-top:96px}
+.cs-panel .findings .prose{margin-top:16px}
+/* box size after leifcaratiquit.com/mellow: square cards, 24px gaps, 24px padding, text centred */
+.finding-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0.937%;row-gap:8px;margin-top:24px} /* same gap as the bento tiles (0.937% of the width, about 7px) */
+.finding-card{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(50% - 36px) 24px 24px;text-align:center;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+/* text sizes after cherryhu.com/loom insight cards: 16/20.8 title, 14/21.56 body */
+.cs-panel .finding-card h3{font-size:16px;line-height:20.8px}
+.finding-card p{margin-top:8px;font-size:14px;line-height:21.56px;color:var(--body)}
+@media (max-width: 640px){ .finding-cards{grid-template-columns:1fr} .finding-card{aspect-ratio:auto;min-height:0;padding:32px 24px} }
+
+/* Design opportunity: eyebrow outside, question inside a box styled like the TLDR phone panel */
+.cs-panel .opportunity{margin-top:96px}
+.cs-panel .opportunity .hmw{margin-top:0;display:flex;align-items:center;justify-content:center;padding:72px 40px;text-align:center;background:#f8f8f8;border:0;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.cs-panel .opportunity .hmw p{max-width:605px}
+@media (max-width: 640px){ .cs-panel .opportunity .hmw{padding:40px 24px} }
 </style>
 </head>
 <body>
@@ -579,7 +598,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 <!-- 2 · Problem -->
 <section id="problem" class="cs-section">
   <p class="eyebrow">The problem</p>
-  <h2 class="wide">Good food goes to waste, but finding somewhere to donate isn’t always easy.</h2>
+  <h2 class="wide">Donating shouldn’t be a guessing game</h2>
   <div class="problem-row">
     <figure class="photo-card">
       <div class="photos">
@@ -590,13 +609,24 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
       <svg class="photo-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 23C9.5 16 10 9 12 2" pathLength="1"/><path d="M8 6L12 2L15.5 6.5" pathLength="1"/></svg>
     </figure>
     <div class="prose">
-      <p>Community fridges connect surplus food with neighbors who need it. But potential donors often lack accessible information about where fridges are, what they accept, and whether they’re currently usable.</p>
-      <p>Without that information, making a donation can feel uncertain before someone even leaves home.</p>
+      <p>People who want to donate food to community fridges don’t always know where a fridge is or what donations it accepts. This uncertainty can make the trip feel not worth the effort.</p>
     </div>
   </div>
-  <div class="hmw">
+  <div class="findings">
+    <p class="eyebrow">Key findings</p>
+    <h2>We interviewed residents to learn how they handle excess food and what stops them from donating</h2>
+    <div class="prose"><p>We conducted <strong>17 interviews</strong> with Oakland residents, <strong>6</strong> of which I ran. Here’s what was found:</p></div>
+    <div class="finding-cards">
+      <div class="finding-card"><h3>Fridge Transparency</h3><p>Know a fridge’s availability and condition beforehand.</p></div>
+      <div class="finding-card"><h3>Easy Discovery</h3><p>Find nearby community fridges without the extra effort.</p></div>
+      <div class="finding-card"><h3>Clear Guidelines</h3><p>Know what food is accepted and how to donate.</p></div>
+    </div>
+  </div>
+  <div class="opportunity">
     <p class="eyebrow">Design opportunity</p>
-    <p>How might we make community fridge information more accessible and actionable, so Oakland residents feel confident taking the first step toward donating?</p>
+    <div class="hmw">
+      <p>How might we make community fridge information more accessible and actionable, so Oakland residents feel confident taking the first step toward donating?</p>
+    </div>
   </div>
 </section>
 
