@@ -475,6 +475,11 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 
 /* TLDR + My role */
 .cs-panel #tldr .prose,.cs-panel #my-role .prose{margin-top:16px}
+/* TLDR: four screens of the flow on a full-width grey panel */
+.tldr-screens{display:grid;grid-template-columns:repeat(4,120px);justify-content:center;gap:24px;margin-top:24px;padding:72px 40px;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px} /* same as the bento tiles */
+/* newer phone frame, sampled from the hero mockup: black bezel, titanium band with a light inner edge */
+.tldr-screens img{width:100%;height:auto;aspect-ratio:402/874;object-fit:cover;object-position:top;box-sizing:border-box;border:3px solid #000;border-radius:18px;background:#000;box-shadow:0 0 0 1px #c4c8bf,0 0 0 2.5px #70766a,0 0 0 3px #4f5447}
+@media (max-width: 640px){ .tldr-screens{grid-template-columns:repeat(2,120px);gap:24px;padding:24px} }
 .tldr-actions{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:24px}
 /* same as the homepage "send wish" button; arrow is the hand-drawn one next to LinkedIn */
 .btn-primary{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:0;background:#343434;font-family:var(--helvetica-neue);font-weight:400;font-size:14px;line-height:normal;letter-spacing:-0.42px;color:#fff;text-decoration:none;transition:background .2s ease}
@@ -541,6 +546,12 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 <section id="tldr" class="cs-section">
   <p class="eyebrow">TLDR</p>
   <h2>I designed a fridge finder that shows real-time conditions for Oakland residents who want to donate but don’t know where to start</h2>
+  <div class="tldr-screens">
+    <img src="assets/townshare/full/home-homies.png" alt="Fridge page with its latest status" loading="lazy">
+    <img src="assets/townshare/full/change-location.png" alt="Finding another fridge nearby" loading="lazy">
+    <img src="assets/townshare/full/your-photos.png" alt="Adding photos to a fridge update" loading="lazy">
+    <img src="assets/townshare/full/thank-you.png" alt="Thank-you receipt after posting an update" loading="lazy">
+  </div>
   <div class="prose">
     <p>Good food gets wasted while many people go hungry. Oakland’s community fridges help, so why aren’t more people donating? TownShare helps Oakland residents find community fridges, check their latest condition, and feel confident dropping off food.</p>
   </div>
