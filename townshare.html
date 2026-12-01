@@ -538,6 +538,53 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
   86.67%,100%{transform:translate(39.08cqw,4.87cqw) scale(1)}
 }
 @media (prefers-reduced-motion: reduce){ .kdd-zoom.play .kdd-phone{animation:none} }
+
+/* Design process: challenge label, heading, image in a box styled like the TLDR panel, then body text */
+.challenge-no{margin-bottom:6px;font-size:12px;line-height:16px;color:var(--text-muted)}
+.process-media{margin-top:24px;overflow:hidden;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.process-media{padding:32px 0}
+.process-media img{display:block;width:60%;height:auto;margin:0 auto}
+.cs-panel #process .prose{margin-top:24px}
+.challenge-next{margin-top:72px}
+/* Challenge 02: early vs final side by side, phones framed like the TLDR phones */
+.process-media.compare{display:flex;justify-content:center;gap:64px;padding:48px 24px}
+.compare figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.compare figcaption{font-family:var(--sans);font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+.process-media.compare img{width:170px;margin:0;aspect-ratio:402/874;object-fit:cover;object-position:top;box-sizing:border-box;border:3px solid #000;border-radius:24px;background:#000;box-shadow:0 0 0 1px #c4c8bf,0 0 0 2.5px #70766a,0 0 0 3px #4f5447}
+@media (max-width: 640px){ .process-media.compare{gap:24px} .process-media.compare img{width:130px;border-radius:19px} }
+.compare .phones{display:flex;gap:12px}
+.process-media.compare.flow{gap:48px}
+.process-media.compare.flow img{width:120px;border-radius:18px}
+@media (max-width: 640px){ .process-media.compare.flow{flex-direction:column;align-items:center} .process-media.compare.flow img{width:88px;border-radius:14px} }
+
+
+
+/* Usability testing */
+.cs-panel #usability .prose{margin-top:8px}
+.ut-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0.937%;margin-top:24px}
+.ut-fact{padding:24px;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.ut-fact b{display:block;margin-bottom:6px;font-family:var(--helvetica-neue);font-weight:400;font-size:40px;line-height:1;letter-spacing:-0.03em;color:var(--text-strong)}
+.ut-fact p{font-size:14px;line-height:21.5px;color:var(--body)}
+.ut-fact .ut-label{margin-bottom:6px;font-family:var(--sans);font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+.ut-findings{margin-top:7px} /* same ~7px gap as the bento */
+.cs-panel #usability .ut-changed{margin-top:72px}
+.cs-panel #usability .process-media{margin-top:24px}
+.cs-panel #usability .process-media + .prose{margin-top:16px}
+@media (max-width: 640px){ .ut-facts{grid-template-columns:1fr;row-gap:8px} }
+/* Outcomes: two showcase photos side by side, same ~7px gap and 4px corners as the bento */
+.outcome-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0.937%;margin-top:24px}
+.outcome-photos img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.cs-panel #outcomes .prose{margin-top:8px}
+@media (max-width: 640px){ .outcome-photos{grid-template-columns:1fr;row-gap:8px} }
+.reflect-photo{margin-top:24px}
+.reflect-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.cs-panel #reflections .prose{margin-top:8px}
+/* Explore more: homepage cards, two across */
+.explore-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin-top:0}
+.explore .card{text-decoration:none}
+.cs-panel .explore .title{font-size:15px;line-height:normal;letter-spacing:-0.3px;max-width:none}
+.explore .meta{color:#a6a6a6}
+@media (max-width: 640px){ .explore-cards{grid-template-columns:1fr;row-gap:32px} }
 </style>
 </head>
 <body>
@@ -552,11 +599,11 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
   <a href="#tldr"><i></i><span>tldr</span></a>
   <a href="#my-role"><i></i><span>my role</span></a>
   <a href="#problem"><i></i><span>problem</span></a>
-  <a href="#research"><i></i><span>research</span></a>
-  <a href="#decisions"><i></i><span>design decisions</span></a>
-  <a href="#experience"><i></i><span>final experience</span></a>
-  <a href="#testing"><i></i><span>testing</span></a>
+  <a href="#solution"><i></i><span>design decisions</span></a>
+  <a href="#process"><i></i><span>design process</span></a>
+  <a href="#usability"><i></i><span>usability testing</span></a>
   <a href="#outcomes"><i></i><span>outcomes</span></a>
+  <a href="#reflections"><i></i><span>reflections</span></a>
 </nav>
     </div>
   </aside>
@@ -600,7 +647,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
   </div>
   <div class="tldr-actions">
     <a class="btn-primary" href="https://townshare.lovable.app/" target="_blank" rel="noopener">View live prototype <svg class="hd-arrow" viewBox="0 0 5.38465 5.06286" fill="none" aria-hidden="true"><path d="M0.500057 4.5628C0.507066 4.5521 0.514075 4.5414 1.17169 3.88232C1.82931 3.22323 3.13732 1.91608 4.61986 0.552552" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.43834 0.633406C2.36405 0.631316 4.47282 0.559193 4.81115 0.500001C4.99651 0.595994 4.81427 1.68064 4.45537 3.23496C4.33318 3.79459 4.33269 3.88903 4.33218 3.98633" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="btn-quiet" href="#experience">Skip to solution <span aria-hidden="true">↓</span></a>
+    <a class="btn-quiet" href="#solution">Skip to solution <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
@@ -651,7 +698,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
       <p>How might we make community fridge information more accessible and actionable, so Oakland residents feel confident taking the first step toward donating?</p>
     </div>
   </div>
-  <div class="kdd">
+  <div class="kdd" id="solution">
     <p class="eyebrow">Key design decisions</p>
     <h2>Find nearby community fridges</h2>
     <div class="prose"><p>Location search helps residents discover fridges in their area.</p></div>
@@ -675,351 +722,147 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
   </div>
 </section>
 
-<!-- 3 · Research -->
-<section id="research" class="cs-section">
-  <p class="eyebrow">Research &amp; scope</p>
-  <h2>We started with the whole food system, and research helped us find where to focus.</h2>
-  <p class="lead">The original concept was too broad for a four-week project. Feedback and interviews helped us narrow the audience and opportunity.</p>
-
-  <div class="scope-tiles">
-    <div class="scope-tile past" tabindex="0">
-      <span class="scope-tag">Initial scope</span>
-      <h3>Whole food ecosystem</h3>
-      <div class="groups icons"><div class="icon-item"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 9 5 4h14l1.5 5"/><path d="M3.5 9h17v1a2.8 2.8 0 0 1-5.6 0 2.8 2.8 0 0 1-5.6 0 2.8 2.8 0 0 1-5.8 0z"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-5h4v5"/></svg><span class="group-name">Providers</span></div><span class="group-arrow" aria-hidden="true">→</span><div class="icon-item"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M12 17s-3.2-1.9-3.2-3.8a1.7 1.7 0 0 1 3.2-.8 1.7 1.7 0 0 1 3.2.8C15.2 15.1 12 17 12 17z"/></svg><span class="group-name">Community orgs</span></div><span class="group-arrow" aria-hidden="true">→</span><div class="icon-item"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.2 2.5-5.6 5.5-5.6s5.5 2.4 5.5 5.6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.4c2.7.3 4.9 2.5 4.9 5.6"/></svg><span class="group-name">Consumers</span></div></div>
-      <p>Good food exists but doesn’t reach people who need it.</p>
-    </div>
-    <div class="scope-tile past" tabindex="0">
-      <span class="scope-tag">Pivot</span>
-      <h3>Just providers</h3>
-      <div class="groups icons"><div class="icon-item"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9h11v4.5A5.5 5.5 0 0 1 10.5 19h0A5.5 5.5 0 0 1 5 13.5z"/><path d="M16 10.5h1.3a2.3 2.3 0 0 1 0 4.6H16"/><path d="M8.5 3.5v3M12 3.5v3"/></svg><span class="group-name">Cafes</span></div><span class="group-arrow spacer" aria-hidden="true">→</span><div class="icon-item"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3v18"/><path d="M4.5 3v5a2.5 2.5 0 0 0 5 0V3"/><path d="M17 21V3c-2.2 1.6-3 4.5-3 7.5 0 1.4.9 2.5 3 2.5"/></svg><span class="group-name">Restaurants</span></div><span class="group-arrow spacer" aria-hidden="true">→</span><div class="icon-item"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h16v11H4z"/><path d="M4 9l2.2-4.5h11.6L20 9"/><path d="M9.5 13h5"/></svg><span class="group-name">Food banks</span></div></div>
-      <p>PayPal’s feedback pushed us to pick one group instead.</p>
-    </div>
-    <div class="scope-tile focus">
-      <span class="scope-tag">Where we landed</span>
-      <h3>Just consumers</h3>
-      <div class="groups"><div class="group"><span class="group-name">Consumers</span><div class="cluster n2"><figure class="snap" tabindex="0" aria-label="Welcome to Oakland sign"><div class="snap-img"><img src="assets/townshare/scope/oakland.jpg" alt="Welcome to Oakland sign" loading="lazy"></div></figure><figure class="snap" tabindex="0" aria-label="The Fox Oakland theater sign downtown"><div class="snap-img"><img src="assets/townshare/scope/oakland-fox.jpg" alt="The Fox Oakland theater sign downtown" loading="lazy"></div></figure></div><p class="group-note">Oakland residents</p></div><span class="group-arrow" aria-hidden="true">→</span><div class="group"><span class="group-name">Donation</span><div class="cluster n2 alt"><figure class="snap" tabindex="0" aria-label="Three painted community fridges under a wooden shelter in Oakland"><div class="snap-img"><img src="assets/townshare/scope/fridge-shed.jpg" alt="Three painted community fridges under a wooden shelter in Oakland" loading="lazy"></div></figure><figure class="snap" tabindex="0" aria-label="A graffiti-painted community fridge and pantry shelf"><div class="snap-img"><img src="assets/townshare/scope/fridge.jpg" alt="A graffiti-painted community fridge and pantry shelf" loading="lazy"></div></figure></div><p class="group-note">Community fridges</p></div></div>
-    </div>
+<!-- Design process -->
+<section id="process" class="cs-section">
+  <p class="eyebrow">Design process</p>
+  <p class="challenge-no">Challenge 01</p>
+  <h2>How might we narrow a problem as broad as the food system into one that’s both impactful and feasible?</h2>
+  <div class="process-media">
+    <img src="assets/townshare/impact-feasibility.png" alt="Impact and feasibility grid: households to community fridges was selected; local grocery stores and food banks were hard to reach" loading="lazy">
   </div>
-  <div class="heard-after">
-    <h3>We synthesized our interviews into 9 themes and 1 core problem to find a “why.”</h3>
-    <p>We chose real-time fridge status as our starting point, while supporting discovery and donation guidance through the broader experience.</p>
-  </div>
-  <div class="board">
-    <div class="board-map" role="img" aria-label="Our interview notes grouped into nine themes">
-      <img src="assets/townshare/clear/resynth-1.png" alt="Lack of centralized information cluster" loading="lazy" style="left:4.663cqw;top:38.238cqw;width:32.021cqw;height:28.705cqw">
-      <img src="assets/townshare/clear/resynth-2.png" alt="Personal organization cluster" loading="lazy" style="left:43.834cqw;top:3.005cqw;width:25.389cqw;height:20.933cqw">
-      <img src="assets/townshare/clear/resynth-3.png" alt="Knowledge of what actually happens cluster" loading="lazy" style="left:73.057cqw;top:9.948cqw;width:21.969cqw;height:21.969cqw">
-      <img src="assets/townshare/clear/resynth-4.png" alt="Food going bad before donating cluster" loading="lazy" style="left:43.42cqw;top:48.497cqw;width:23.938cqw;height:17.202cqw">
-      <img src="assets/townshare/clear/resynth-5.png" alt="Incentives cluster" loading="lazy" style="left:7.979cqw;top:4.041cqw;width:14.093cqw;height:11.71cqw">
-      <img src="assets/townshare/clear/resynth-6.png" alt="Distance cluster" loading="lazy" style="left:83.731cqw;top:57.306cqw;width:11.399cqw;height:9.637cqw">
-      <img src="assets/townshare/clear/resynth-highlight.png" alt="Time / convenience cluster" loading="lazy" style="left:16.062cqw;top:12.746cqw;width:25.492cqw;height:23.212cqw">
-      <img src="assets/townshare/clear/resynth-8.png" alt="Social connection cluster" loading="lazy" style="left:50.155cqw;top:26.839cqw;width:21.14cqw;height:20.518cqw">
-      <img src="assets/townshare/clear/resynth-9.png" alt="Easier to donate financially cluster" loading="lazy" style="left:72.332cqw;top:34.922cqw;width:20.207cqw;height:21.14cqw">
-    </div>
-    <div class="board-legend">
-      <span class="board-tag">Lack of centralized information</span>
-      <ul class="subs">
-      <li class="sub"><b>Discovery</b><span>Finding information in the first place</span></li>
-      <li class="sub on"><b>Real-time status</b><span>Getting live, up-to-date information</span></li>
-      <li class="sub"><b>Awareness</b><span>Knowing what resources even exist</span></li>
-      <li class="sub"><b>Donation needs</b><span>Knowing what items are needed</span></li>
-      </ul>
-    </div>
+  <div class="prose">
+    <p>We initially explored food waste and food insecurity across the entire food chain. After our first few interviews, we realized the problem was too broad to design for meaningfully.</p>
+    <p>Through 17 interviews, we narrowed our focus to Oakland residents interested in donating food to community fridges. This gave us a clearer understanding of who we were designing for and what they needed.</p>
   </div>
 
-  <div class="process">
-    <h3>Explore our research in more depth</h3>
-    <div class="tabs" role="tablist" aria-label="Research in more depth">
-      <button role="tab" id="tab-hyp" aria-controls="panel-hyp" aria-selected="true">Original hypothesis</button>
-      <button role="tab" id="tab-piv" aria-controls="panel-piv" aria-selected="false" tabindex="-1">Feedback &amp; pivots</button>
-      <button role="tab" id="tab-int" aria-controls="panel-int" aria-selected="false" tabindex="-1">Interviews</button>
-      <button role="tab" id="tab-syn" aria-controls="panel-syn" aria-selected="false" tabindex="-1">Synthesis</button>
-    </div>
+  <p class="challenge-no challenge-next">Challenge 02</p>
+  <h2>How should we communicate fridge status?</h2>
+  <div class="process-media compare">
+    <figure>
+      <figcaption>Early design</figcaption>
+      <img src="assets/townshare/full/before-home.png" alt="Early fridge page: an Active tag and a single fullness bar reading “Fridge only half full, donate now!”" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>Final design</figcaption>
+      <img src="assets/townshare/full/home-homies.png" alt="Final fridge page: a one-line summary and three color-coded pills for Half Full, Clean, and Malfunctioning" loading="lazy">
+    </figure>
+  </div>
+  <div class="prose">
+    <p>Our early design showed status as a single fullness bar, so donors couldn’t tell whether a fridge was clean or even working. The final design leads with a one-line summary, then splits status into three color-coded pills for fullness, cleanliness, and condition, so people can read a fridge’s state at a glance instead of piecing it together.</p>
+  </div>
 
-    <div class="panel tile" role="tabpanel" id="panel-hyp" aria-labelledby="tab-hyp">
-      <p>Better coordination between restaurants, food banks, and families would redistribute more excess food. Edible food exists, but the people who need it can’t always access it, so we set out to cover the whole ecosystem.</p>
-      <figure><img class="vc" src="assets/townshare/value-chain-original.png" alt="Original value chain spanning the whole food ecosystem" loading="lazy"><figcaption class="caption">Our original value chain, covering the entire ecosystem</figcaption></figure>
-    </div>
-
-    <div class="panel tile" role="tabpanel" id="panel-piv" aria-labelledby="tab-piv" hidden>
-      <div class="panel-figs steps">
-        <figure>
-          <figcaption class="step-text"><b>PayPal review →</b>Pick one specific user, not the whole food system.</figcaption>
-          <div class="fig-box small"><img src="assets/townshare/value-chain-rebuilt.png" alt="Value chain rebuilt around one user using PayPal's framework" loading="lazy"></div>
-        </figure>
-        <figure>
-          <figcaption class="step-text"><b>Mentor feedback →</b>Providers were still too big. We each pitched a stakeholder and dot-voted.</figcaption>
-          <div class="fig-box"><img src="assets/townshare/impact-feasibility.png" alt="Impact vs. feasibility grid with dot votes" loading="lazy"></div>
-        </figure>
+  <p class="challenge-no challenge-next">Challenge 03</p>
+  <h2>How can we simplify check-ins?</h2>
+  <div class="process-media compare flow">
+    <figure>
+      <figcaption>Early flow</figcaption>
+      <div class="phones">
+        <img src="assets/townshare/full/before-test-purpose.png" alt="Early check-in, screen one: purpose of visit" loading="lazy">
+        <img src="assets/townshare/full/before-test-questions.png" alt="Early check-in, screen two: a long list of general questions" loading="lazy">
+        <img src="assets/townshare/full/before-test-items.png" alt="Early check-in, screen three: choose which items you brought" loading="lazy">
       </div>
-      <div class="hyp">
-        <div><b>Old hypothesis</b>Better coordination across the food chain redistributes more food.</div>
-        <div class="new"><b>New hypothesis</b>An easy way to donate to community fridges increases household donations.</div>
+    </figure>
+    <figure>
+      <figcaption>Refined flow</figcaption>
+      <div class="phones">
+        <img src="assets/townshare/full/test-after.png" alt="Refined check-in: three questions on one screen" loading="lazy">
       </div>
-    </div>
-
-    <div class="panel tile" role="tabpanel" id="panel-int" aria-labelledby="tab-int" hidden>
-      <div class="int-facts">
-        <div><b>17</b><span>one-on-one interviews</span></div>
-        <div><b>14</b><span>Oakland residents: 4 fridge donors, 7 other donors, 3 never donated</span></div>
-        <div class="me"><b>6</b><span>interviews I led</span></div>
-      </div>
-      <p>Most knew about free fridges but hesitated, because they didn’t know what was needed or how to donate.</p>
-      <figure>
-        <div class="interviews">
-          <img src="assets/townshare/interview-1.png" alt="Remote interview with a participant" loading="lazy">
-          <img src="assets/townshare/interview-2.png" alt="Remote interview with a participant" loading="lazy">
-          <img src="assets/townshare/interview-3.jpg" alt="Remote interview with a participant, face blurred" loading="lazy">
-        </div>
-        <figcaption class="caption">Remote interviews, transcribed with Otter.ai</figcaption>
-      </figure>
-    </div>
-
-    <div class="panel tile" role="tabpanel" id="panel-syn" aria-labelledby="tab-syn" hidden>
-      <p>Our first Crazy 8s forced one catch-all solution onto many problems. So we regrouped our notes into nine themes and found the common thread: fragmented information.</p>
-      <div class="panel-figs">
-        <figure><div class="fig-box"><img src="assets/townshare/crazy8s-1.jpg" alt="Crazy 8s sketches: map, inventory tracker, list and tile views, photo updates, journey map and guides" loading="lazy"></div></figure>
-        <figure><div class="fig-box"><img src="assets/townshare/crazy8s-2.jpg" alt="Crazy 8s sketches: fridge locator, mutual aid fund, pick-up route, fridge log, reminders, forum and QR check-in" loading="lazy"></div></figure>
-      </div>
-      <p class="caption">Crazy 8s from another teammate and me, before we stepped back</p>
-    </div>
+    </figure>
+  </div>
+  <div class="prose">
+    <p>Our first check-in spread <strong>7</strong> questions across <strong>3</strong> screens: why you were visiting, a long list of general questions, then which items you brought. Testers found it repetitive, so we cut it to <strong>3</strong> questions on a single screen. That’s enough to keep a fridge’s status current without slowing anyone down.</p>
   </div>
 </section>
 
-<!-- 4 · Design decisions -->
-<section id="decisions" class="cs-section">
-  <p class="eyebrow">Key design decisions</p>
-  <h2>Turning uncertainty into an easier donation experience.</h2>
-  <p class="lead">I facilitated Crazy 8s and translated the refined opportunity into user flows, wireframes, and an interactive prototype. Four decisions shaped the experience.</p>
-
-  <article class="decision">
-    <div>
-      <span class="num">01</span>
-      <h3>Meet donors where they are</h3>
-      <p class="why">Scanning the flyer sent people to the App Store. Downloading an app before seeing the fridge was too much to ask.</p>
-      <p class="call"><b>Decision</b>A mobile web experience instead of a downloadable app.</p>
-    </div>
-    <div class="ba qr">
-      <figure class="before">
-        <div class="shot qr-flow">
-          <img class="flyer" src="assets/townshare/s1-qr-flyer.png" alt="QR flyer on the fridge" loading="lazy">
-          <svg class="arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <img class="icon x" src="assets/townshare/s1-app-store.png" alt="App Store" loading="lazy">
-        </div>
-        <figcaption><span class="tag before">Before</span>Scanning the code opened the App Store.</figcaption>
-      </figure>
-      <figure class="after">
-        <div class="shot qr-flow">
-          <img class="flyer" src="assets/townshare/s1-qr-flyer.png" alt="" loading="lazy">
-          <svg class="arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <img class="screen" src="assets/townshare/full/home-homies.png" alt="Fridge page opened in the browser" loading="lazy">
-        </div>
-        <figcaption><span class="tag after">After</span>Scanning the code opens that fridge’s page in the browser. Nothing to download.</figcaption>
-      </figure>
-    </div>
-  </article>
-
-  <article class="decision">
-    <div>
-      <span class="num">02</span>
-      <h3>Make fridge conditions easy to understand</h3>
-      <p class="why">People couldn’t tell if a fridge was worth the trip. We surfaced what donors asked about: open, clean, how full, and working.</p>
-      <p class="call"><b>Decision</b>Lead with the information donors need before the trip.</p>
-    </div>
-    <div class="ba three">
-      <figure class="before">
-        <div class="shot"><img src="assets/townshare/full/before-home.png" alt="Early fridge page showing only whether it was active and how full" loading="lazy"></div>
-        <figcaption><span class="tag before">Before</span>Status showed only whether the fridge was active and how full, and you could set just one “home” fridge.</figcaption>
-      </figure>
-      <figure class="after">
-        <div class="shot"><img src="assets/townshare/full/home-homies.png" alt="Revised fridge page with four status pills" loading="lazy"></div>
-        <figcaption><span class="tag after">After</span>Four status pills answer “is it worth the trip?” at a glance.</figcaption>
-      </figure>
-      <figure class="after">
-        <div class="shot"><img src="assets/townshare/full/change-location.png" alt="Nearby fridge search with distance" loading="lazy"></div>
-        <figcaption><span class="tag after">After</span>Search by location and compare nearby fridges.</figcaption>
-      </figure>
-    </div>
-  </article>
-
-  <article class="decision">
-    <div>
-      <span class="num">03</span>
-      <h3>Make updates simple to contribute</h3>
-      <p class="why">Status only stays current if checking in is quick. We cut the check-in to three questions and swapped preset tags for a photo and caption.</p>
-      <p class="call"><b>Decision</b>Reduce the effort it takes to check in on a fridge.</p>
-    </div>
-    <div class="ba">
-      <figure class="before">
-        <div class="shot"><img src="assets/townshare/full/before-pills.png" alt="Preset pills for describing a donation" loading="lazy"></div>
-        <figcaption><span class="tag before">Before</span>Describe your visit with preset pills.</figcaption>
-      </figure>
-      <figure class="after">
-        <div class="shot"><img src="assets/townshare/full/your-photos.png" alt="Photo upload with a caption" loading="lazy"></div>
-        <figcaption><span class="tag after">After</span>Add a photo and a caption in your own words.</figcaption>
-      </figure>
-    </div>
-  </article>
-
-  <article class="decision">
-    <div>
-      <span class="num">04</span>
-      <h3>Connect donations to community impact</h3>
-      <p class="why">Participants wanted to know where their food went, so the flow no longer ends on a plain “thank you.”</p>
-      <p class="call"><b>Decision</b>Give donors a way to see and share the impact of their contribution.</p>
-    </div>
-    <div class="ba">
-      <figure class="before">
-        <div class="shot"><img src="assets/townshare/full/before-thanks.png" alt="Simple thank-you message ending the flow" loading="lazy"></div>
-        <figcaption><span class="tag before">Before</span>A “thank you for submitting” that ended the flow.</figcaption>
-      </figure>
-      <figure class="after">
-        <div class="shot"><img src="assets/townshare/full/thank-you.png" alt="Receipt that links to the community feed" loading="lazy"></div>
-        <figcaption><span class="tag after">After</span>The receipt links to your update in the community feed.</figcaption>
-      </figure>
-    </div>
-  </article>
-
-  <div class="cuts tile">
-    <div>
-      <h3>What we left out</h3>
-      <p class="small" style="margin-top:10px">Streaks, badges, and notifications all needed an app we’d ruled out, so we kept the focus on the core donation journey.</p>
-    </div>
-    <div class="cuts-imgs">
-      <figure style="margin:0"><img src="assets/townshare/cut-streaks.png" alt="Explored: donation streaks" loading="lazy"><p class="caption">Streaks</p></figure>
-      <figure style="margin:0"><img src="assets/townshare/cut-notifications.png" alt="Explored: push notifications" loading="lazy"><p class="caption">Notifications</p></figure>
-    </div>
-  </div>
-
-  <div class="ownership tile">
-    <h3>Who did what</h3>
-    <p>I led the user journey, wireframes, and prototype. Decisions were a team effort; our UI Lead led visual styling.</p>
-  </div>
-</section>
-
-<!-- 5 · Final experience -->
-<section id="experience" class="cs-section">
-  <p class="eyebrow">The final experience</p>
-  <h2>From finding a fridge to sharing an update</h2>
-  <p class="lead">One connected journey: a donor scans the flyer on a fridge, checks its condition, finds another nearby if needed, then leaves an update for the next person.</p>
-
-  <div class="journey">
-    <div class="step">
-      <div class="shot flyer"><img src="assets/townshare/s1-qr-flyer.png" alt="QR flyer on a community fridge" loading="lazy"></div>
-      <div class="k"><span>01</span><h3>Scan</h3></div>
-    </div>
-    <div class="step">
-      <div class="shot"><img src="assets/townshare/feat-status.png" style="width:96.4%" alt="Fridge status and guidelines" loading="lazy"></div>
-      <div class="k"><span>02</span><h3>Check</h3></div>
-    </div>
-    <div class="step">
-      <div class="shot"><img src="assets/townshare/feat-nearby.png" alt="Nearby fridges" loading="lazy"></div>
-      <div class="k"><span>03</span><h3>Find</h3></div>
-    </div>
-    <div class="step">
-      <div class="shot"><img src="assets/townshare/feat-checkin.png" style="width:96.5%" alt="Three-question check-in" loading="lazy"></div>
-      <div class="k"><span>04</span><h3>Update</h3></div>
-    </div>
-    <div class="step">
-      <div class="shot"><img src="assets/townshare/feat-community.png" style="width:92.1%" alt="Community updates feed" loading="lazy"></div>
-      <div class="k"><span>05</span><h3>Connect</h3></div>
-    </div>
-  </div>
-
-  <div class="walk">
-    <video src="assets/townshare.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Walkthrough of the TownShare prototype"></video>
-    <div>
-      <h3>Prototype walkthrough</h3>
-      <div class="note" style="margin-top:20px">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#6BADDB" stroke-width="1.3"/><path d="M8 7v4.2M8 4.6v.1" stroke="#6BADDB" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <p>This prototype uses sample data. It shows how community-reported status could be surfaced, but isn’t connected to live fridge data or a launched service.</p>
-      </div>
-      <a class="proto-btn" href="https://townshare.lovable.app/" target="_blank" rel="noopener">View live prototype <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · Testing -->
-<section id="testing" class="cs-section">
+<!-- Usability testing -->
+<section id="usability" class="cs-section">
   <p class="eyebrow">Usability testing</p>
-  <h2>We tested whether people could understand the experience and move through it.</h2>
-  <p class="lead">Participants walked through the prototype using a structured script while we observed confusion, hesitation, and unnecessary steps. I facilitated testing and iterated on the experience.</p>
+  <h2>Putting the prototype in front of users</h2>
+  <div class="prose"><p>We facilitated usability testing to understand whether people could navigate the core experience and complete important tasks.</p></div>
 
-  <div class="test">
-    <div class="test-facts">
-      <div class="glance-nums" style="grid-template-columns:1fr 1fr">
-        <div class="stat tile"><b>4</b><p>participants</p></div>
-        <div class="stat tile mine"><b>Me</b><p>as facilitator</p></div>
-      </div>
-      <div class="changes">
-        <p class="chg-label">What changed</p>
-        <div class="chg"><h3>Simplified check-in</h3><p>Questions cut from <em class="n">7</em> to <em class="n">3</em>.</p></div>
-        <div class="chg"><h3>Clearer instructions</h3><p>Improved text clarity and guidance.</p></div>
-        <div class="chg"><h3>Fewer steps</h3><p>Check-in went from <em class="n">3</em> screens to <em class="n">1</em>.</p></div>
-      </div>
-    </div>
-    <div class="change">
-      <div class="ba">
-        <figure class="before">
-          <div class="shot" style="gap:10px"><img src="assets/townshare/full/before-test-purpose.png" alt="Check-in step one: purpose of visit" loading="lazy" style="width:31%"><img src="assets/townshare/full/before-test-questions.png" alt="Check-in step two: a long list of general questions" loading="lazy" style="width:31%"><img src="assets/townshare/full/before-test-items.png" alt="Check-in step three: choose which items you brought" loading="lazy" style="width:31%"></div>
-          <figcaption><span class="tag before">Before testing</span>Three screens of repetitive questions.</figcaption>
-        </figure>
-        <figure class="after">
-          <div class="shot"><img src="assets/townshare/full/test-after.png" alt="Three-question check-in" loading="lazy"></div>
-          <figcaption><span class="tag after">After testing</span>Three questions on one screen.</figcaption>
-        </figure>
-      </div>
-    </div>
+  <div class="ut-facts">
+    <div class="ut-fact"><b>4</b><p>Formal team usability tests</p></div>
+    <div class="ut-fact"><p class="ut-label">My contribution</p><p>Facilitated testing and translated feedback into design improvements.</p></div>
   </div>
 
-  <div class="quote tile">
-    <b>What I’d do differently</b>
-    I sometimes guided participants too much, which may have shaped what they did and said. Next time, I’d definitely use more open-ended prompts and note separately what people do on their own versus after getting help.
+  <div class="finding-cards ut-findings">
+    <div class="finding-card"><h3>Check-ins felt repetitive</h3><p>Seven questions across three screens slowed people down.</p></div>
+    <div class="finding-card"><h3>Tags felt limiting</h3><p>Preset pills couldn’t describe what people actually saw.</p></div>
+    <div class="finding-card"><h3>Impact was invisible</h3><p>Donors wanted to know where their food went.</p></div>
+  </div>
+
+  <h2 class="ut-changed">What we changed</h2>
+  <div class="prose"><p>Two changes came straight from where participants got stuck.</p></div>
+
+  <div class="process-media compare">
+    <figure>
+      <figcaption>Before</figcaption>
+      <img src="assets/townshare/full/before-pills.png" alt="Before: describing a visit with preset pills" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>After</figcaption>
+      <img src="assets/townshare/full/your-photos.png" alt="After: adding a photo and a caption" loading="lazy">
+    </figure>
+  </div>
+  <div class="prose"><p><strong>Photos instead of preset tags.</strong> People can show a fridge’s condition and describe it in their own words.</p></div>
+
+  <div class="process-media compare">
+    <figure>
+      <figcaption>Before</figcaption>
+      <img src="assets/townshare/full/before-thanks.png" alt="Before: a plain thank-you message ended the flow" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>After</figcaption>
+      <img src="assets/townshare/full/thank-you.png" alt="After: a receipt that links to the update in the community feed" loading="lazy">
+    </figure>
+  </div>
+  <div class="prose"><p><strong>A receipt that shows impact.</strong> The flow now ends by linking to your update in the community feed, so donors can see their contribution.</p></div>
+</section>
+
+<!-- Outcomes -->
+<section id="outcomes" class="cs-section">
+  <p class="eyebrow">Outcomes</p>
+  <h2>A focused concept and a testable prototype</h2>
+  <div class="prose"><p>We wrapped up the apprenticeship by presenting TownShare to more than <strong>100</strong> attendees, including families, friends, mentors, and local business leaders.</p></div>
+  <div class="outcome-photos">
+    <img src="assets/townshare/showcase-presenting.jpg" alt="Our team presenting TownShare on stage at the BridgeGood showcase" loading="lazy">
+    <img src="assets/townshare/showcase-cohort.jpg" alt="The apprenticeship cohort holding certificates at the BridgeGood showcase" loading="lazy">
   </div>
 </section>
 
-<!-- 7 · Outcomes -->
-<section id="outcomes" class="cs-section">
-  <p class="eyebrow">Outcomes &amp; reflection</p>
-  <h2>A focused concept and a testable prototype</h2>
-
-  <div class="impact-row">
-    <div class="impact-boxes">
-      <div class="ibox">
-        <div class="ihead"><img src="assets/townshare/icon.png" alt="" loading="lazy" style="width:30px;height:38px"><h3>What we delivered</h3></div>
-        <p>A mobile web prototype for finding fridges, checking status, checking in, and sharing updates.</p>
-      </div>
-      <div class="ibox">
-        <div class="ihead"><img src="assets/townshare/impact-metrics.png" alt="" loading="lazy" style="width:35px;height:34px"><h3>How it landed</h3></div>
-        <p>Mentors and our cohort responded positively. TownShare didn’t launch, so impact wasn’t measured.</p>
-      </div>
-      <div class="ibox">
-        <div class="ihead"><img src="assets/townshare/impact-next.png" alt="" loading="lazy" style="width:33px;height:37px"><h3>Next steps</h3></div>
-        <p>A proposed pilot with 2 fridges and 20 volunteer stewards to test if updates stay accurate.</p>
-      </div>
-    </div>
-    <iframe src="assets/townshare/imessage.html" title="Messages from our cohort after the final presentation" loading="lazy"></iframe>
+<!-- Reflections -->
+<section id="reflections" class="cs-section">
+  <p class="eyebrow">Reflections</p>
+  <h2>A huge shoutout to BRIDGEGOOD, and what I’m taking with me</h2>
+  <div class="prose"><p>I’m so grateful for everything I learned this summer. TownShare taught me how to narrow a broad problem through research, how to balance what a community needs with keeping things simple, and how to turn insights into an end-to-end product experience.</p><p>With more time, I’d run more usability testing and explore further design iterations to better validate our decisions and refine the experience.</p></div>
+  <div class="reflect-photo">
+    <img src="assets/townshare/showcase-certificate.jpg" alt="Me holding my UX Design Apprenticeship certificate with BRIDGEGOOD mentors at the showcase" loading="lazy">
   </div>
+</section>
 
-  <div class="learned">
-    <div>
-      <h3>Narrowing scope is a design skill.</h3>
-      <p>Starting broad helped us understand the ecosystem, but we only made progress once we chose a specific audience and an actionable problem.</p>
-    </div>
-    <div>
-      <h3>The whole journey matters.</h3>
-      <p>A useful feature isn’t enough if the steps before and after it create friction, as the App Store detour showed.</p>
-    </div>
-    <div>
-      <h3>Research should shape the solution.</h3>
-      <p>Interviews surfaced needs beyond our first idea, like convenience, clarity, and connection, and those needs changed what we built.</p>
-    </div>
+<!-- Explore more: the other two case studies, same cards as the homepage -->
+<section class="cs-section explore">
+  <p class="eyebrow">Explore more</p>
+  <div class="explore-cards">
+    <a class="card" href="/beleaf">
+      <div class="media" data-vt="beleaf">
+        <video src="assets/beleaf.mp4" autoplay muted loop playsinline preload="metadata" aria-label="beleaf fall-detection code and sensor test footage"></video>
+      </div>
+      <div class="card-text">
+        <h2 class="title">A wearable fall detection device</h2>
+        <p class="meta">beleaf’23</p>
+      </div>
+    </a>
+    <a class="card" href="/slowfactory">
+      <div class="media" data-vt="slowfactory">
+        <video src="assets/everything-is-political.mp4" autoplay muted loop playsinline preload="metadata" aria-label="EverythingisPolitical app walkthrough: browsing a series, then sorting and filtering articles"></video>
+      </div>
+      <div class="card-text">
+        <h2 class="title">Surfacing buried editorial content</h2>
+        <p class="meta">SlowFactory’26</p>
+      </div>
+    </a>
   </div>
-
-  <nav class="end" aria-label="More work">
-    <a href="./">← Back to work</a>
-    <a href="#overview">Back to top ↑</a>
-  </nav>
 </section>
 
 </main>
