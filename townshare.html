@@ -515,6 +515,29 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 .cs-panel .opportunity .hmw{margin-top:0;display:flex;align-items:center;justify-content:center;padding:72px 40px;text-align:center;background:#f8f8f8;border:0;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
 .cs-panel .opportunity .hmw p{max-width:605px}
 @media (max-width: 640px){ .cs-panel .opportunity .hmw{padding:40px 24px} }
+
+/* Key design decisions: heading, line, and a looping clip in a box styled like the TLDR panel */
+.cs-panel .kdd{margin-top:96px}
+.cs-panel .kdd .prose{margin-top:8px}
+.kdd-media{margin-top:24px;overflow:hidden;background:#f9f9f9;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.kdd-media video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.cs-panel .kdd .kdd-next{margin-top:72px}
+
+/* "Know before you go": a gentle zoom made in CSS. The phone uses the same frame as the TLDR phones and is
+   sized like the phones in the walkthrough clips (~160px wide in the 760px box). Positions are in cqw of the
+   16:9 box so the framing holds at any width. rest: whole phone · pills: the three status pills · notes: the two pink notes */
+.kdd-zoom{position:relative;aspect-ratio:16/9;overflow:hidden;container-type:inline-size}
+.kdd-phone{position:absolute;left:0;top:0;width:21.05cqw;transform-origin:0 0;transform:translate(39.08cqw,4.87cqw) scale(1);will-change:transform;border:3px solid #000;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #c4c8bf,0 0 0 2.5px #70766a,0 0 0 3px #4f5447}
+.kdd-phone img{display:block;width:100%;height:auto;border-radius:21px}
+.kdd-zoom.play .kdd-phone{animation:kdd-zoom 6s linear infinite}
+/* eased like the walkthrough clips: quick zoom-in that settles (ease-out, ~0.9s), smooth pan and zoom-out (ease-in-out) */
+@keyframes kdd-zoom{
+  0%,10%{transform:translate(39.08cqw,4.87cqw) scale(1);animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  25%,40%{transform:translate(33.47cqw,8.03cqw) scale(1.6);animation-timing-function:cubic-bezier(.45,0,.25,1)}
+  55%,71.67%{transform:translate(32.51cqw,-4.71cqw) scale(1.6);animation-timing-function:cubic-bezier(.45,0,.25,1)}
+  86.67%,100%{transform:translate(39.08cqw,4.87cqw) scale(1)}
+}
+@media (prefers-reduced-motion: reduce){ .kdd-zoom.play .kdd-phone{animation:none} }
 </style>
 </head>
 <body>
@@ -626,6 +649,28 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
     <p class="eyebrow">Design opportunity</p>
     <div class="hmw">
       <p>How might we make community fridge information more accessible and actionable, so Oakland residents feel confident taking the first step toward donating?</p>
+    </div>
+  </div>
+  <div class="kdd">
+    <p class="eyebrow">Key design decisions</p>
+    <h2>Find nearby community fridges</h2>
+    <div class="prose"><p>Location search helps residents discover fridges in their area.</p></div>
+    <div class="kdd-media">
+      <video src="assets/townshare.mp4" data-loop-start="0.5" data-loop-end="2.7" muted playsinline preload="metadata" aria-label="A resident opens the location search and switches to a nearby fridge"></video>
+    </div>
+
+    <h2 class="kdd-next">Know before you go</h2>
+    <div class="prose"><p>A clear status hierarchy, last-updated information, and donation guidelines help people assess a fridge before visiting.</p></div>
+    <div class="kdd-media">
+      <div class="kdd-zoom" role="img" aria-label="Zooming into a fridge page: first its three status pills (Half Full, Clean, Malfunctioning), then the What we accept and Community Guidelines notes">
+        <div class="kdd-phone"><img src="assets/townshare/full/home-homies.png" alt="" loading="lazy"></div>
+      </div>
+    </div>
+
+    <h2 class="kdd-next">Keep the community informed</h2>
+    <div class="prose"><p>A simple three-question check-in and photo updates make it easier to share what is happening at a fridge.</p></div>
+    <div class="kdd-media">
+      <video src="assets/townshare.mp4" data-loop-start="5.2" data-loop-end="17.3" muted playsinline preload="metadata" aria-label="A resident answers three check-in questions, adds photos, and posts an update"></video>
     </div>
   </div>
 </section>
@@ -1031,6 +1076,20 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 </script>
 
 <script>
+</script>
+<script>
+// Loop only part of a clip (data-loop-start to data-loop-end, in seconds), and only play while it's on screen
+document.querySelectorAll('video[data-loop-end]').forEach(v => {
+  const start = parseFloat(v.dataset.loopStart || 0), end = parseFloat(v.dataset.loopEnd);
+  v.addEventListener('loadedmetadata', () => { v.currentTime = start; }, {once: true});
+  v.addEventListener('timeupdate', () => { if (v.currentTime >= end || v.currentTime < start) v.currentTime = start; });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, {threshold: .3}).observe(v);
+});
+// Run the "Know before you go" zoom only while it's on screen
+document.querySelectorAll('.kdd-zoom').forEach(z => {
+  new IntersectionObserver(([e]) => z.classList.toggle('play', e.isIntersecting), {threshold: .3}).observe(z);
+});
 </script>
 <script src="assets/site.js"></script>
 </body>
