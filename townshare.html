@@ -518,6 +518,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 
 /* Key design decisions: heading, line, and a looping clip in a box styled like the TLDR panel */
 .cs-panel .kdd{margin-top:96px}
+#solution{scroll-margin-top:120px} /* land like the sections: 24px scroll margin + 96px section padding above the eyebrow */
 .cs-panel .kdd .prose{margin-top:8px}
 .kdd-media{margin-top:24px;overflow:hidden;background:#f9f9f9;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
 .kdd-media video{display:block;width:100%;height:auto;aspect-ratio:16/9}
@@ -545,6 +546,8 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 .process-media{padding:32px 0}
 .process-media img{display:block;width:60%;height:auto;margin:0 auto}
 .cs-panel #process .prose{margin-top:24px}
+.cs-panel #process > .eyebrow{margin-bottom:32px}
+.cs-panel #process .process-media + .prose{margin-top:16px} /* caption under the box, like What we changed */
 .challenge-next{margin-top:72px}
 /* Challenge 02: early vs final side by side, phones framed like the TLDR phones */
 .process-media.compare{display:flex;justify-content:center;gap:64px;padding:48px 24px}
@@ -566,10 +569,12 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 .ut-fact b{display:block;margin-bottom:6px;font-family:var(--helvetica-neue);font-weight:400;font-size:40px;line-height:1;letter-spacing:-0.03em;color:var(--text-strong)}
 .ut-fact p{font-size:14px;line-height:21.5px;color:var(--body)}
 .ut-fact .ut-label{margin-bottom:6px;font-family:var(--sans);font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
-.ut-findings{margin-top:7px} /* same ~7px gap as the bento */
+.ut-findings{margin-top:24px}
 .cs-panel #usability .ut-changed{margin-top:72px}
 .cs-panel #usability .process-media{margin-top:24px}
 .cs-panel #usability .process-media + .prose{margin-top:16px}
+.cs-panel #usability .prose + .process-media{margin-top:56px} /* more room between the two before/after pairs */
+.cs-panel #usability .ut-changed + .prose + .process-media{margin-top:24px}
 @media (max-width: 640px){ .ut-facts{grid-template-columns:1fr;row-gap:8px} }
 /* Outcomes: two showcase photos side by side, same ~7px gap and 4px corners as the bento */
 .outcome-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0.937%;margin-top:24px}
@@ -585,6 +590,9 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 .cs-panel .explore .title{font-size:15px;line-height:normal;letter-spacing:-0.3px;max-width:none}
 .explore .meta{color:#a6a6a6}
 @media (max-width: 640px){ .explore-cards{grid-template-columns:1fr;row-gap:32px} }
+/* contents links glide to their section instead of jumping */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 </style>
 </head>
 <body>
@@ -703,7 +711,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
     <h2>Find nearby community fridges</h2>
     <div class="prose"><p>Location search helps residents discover fridges in their area.</p></div>
     <div class="kdd-media">
-      <video src="assets/townshare.mp4" data-loop-start="0.5" data-loop-end="2.7" muted playsinline preload="metadata" aria-label="A resident opens the location search and switches to a nearby fridge"></video>
+      <video src="assets/townshare.mp4" data-loop-start="0" data-loop-end="2.7" muted playsinline preload="metadata" aria-label="A resident opens the location search and switches to a nearby fridge"></video>
     </div>
 
     <h2 class="kdd-next">Know before you go</h2>
@@ -731,8 +739,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
     <img src="assets/townshare/impact-feasibility.png" alt="Impact and feasibility grid: households to community fridges was selected; local grocery stores and food banks were hard to reach" loading="lazy">
   </div>
   <div class="prose">
-    <p>We initially explored food waste and food insecurity across the entire food chain. After our first few interviews, we realized the problem was too broad to design for meaningfully.</p>
-    <p>Through 17 interviews, we narrowed our focus to Oakland residents interested in donating food to community fridges. This gave us a clearer understanding of who we were designing for and what they needed.</p>
+    <p><strong>From the whole food system to fridge donors.</strong> Our mentors told us the full food chain was too broad, so we mapped our options on an impact and feasibility grid and voted to focus on Oakland residents who want to donate to community fridges.</p>
   </div>
 
   <p class="challenge-no challenge-next">Challenge 02</p>
@@ -748,7 +755,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
     </figure>
   </div>
   <div class="prose">
-    <p>Our early design showed status as a single fullness bar, so donors couldn’t tell whether a fridge was clean or even working. The final design leads with a one-line summary, then splits status into three color-coded pills for fullness, cleanliness, and condition, so people can read a fridge’s state at a glance instead of piecing it together.</p>
+    <p><strong>Three status pills instead of one bar.</strong> Fullness, cleanliness, and condition each get a color-coded pill, so people can read a fridge’s state at a glance.</p>
   </div>
 
   <p class="challenge-no challenge-next">Challenge 03</p>
@@ -770,7 +777,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
     </figure>
   </div>
   <div class="prose">
-    <p>Our first check-in spread <strong>7</strong> questions across <strong>3</strong> screens: why you were visiting, a long list of general questions, then which items you brought. Testers found it repetitive, so we cut it to <strong>3</strong> questions on a single screen. That’s enough to keep a fridge’s status current without slowing anyone down.</p>
+    <p><strong>Three questions on one screen.</strong> We cut the check-in from 7 questions across 3 screens, so people can update a fridge without slowing down.</p>
   </div>
 </section>
 
@@ -778,12 +785,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 <section id="usability" class="cs-section">
   <p class="eyebrow">Usability testing</p>
   <h2>Putting the prototype in front of users</h2>
-  <div class="prose"><p>We facilitated usability testing to understand whether people could navigate the core experience and complete important tasks.</p></div>
-
-  <div class="ut-facts">
-    <div class="ut-fact"><b>4</b><p>Formal team usability tests</p></div>
-    <div class="ut-fact"><p class="ut-label">My contribution</p><p>Facilitated testing and translated feedback into design improvements.</p></div>
-  </div>
+  <div class="prose"><p>We ran <strong>4</strong> usability tests to understand whether people could navigate the core experience. I facilitated testing and translated feedback into design improvements. We found:</p></div>
 
   <div class="finding-cards ut-findings">
     <div class="finding-card"><h3>Check-ins felt repetitive</h3><p>Seven questions across three screens slowed people down.</p></div>
