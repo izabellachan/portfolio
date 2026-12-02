@@ -665,6 +665,8 @@ html{scroll-behavior:smooth}
 .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
 .face.back{transform:rotateY(180deg)}
 .face .ph{width:100%;aspect-ratio:956/688;border-radius:4px;background:var(--ph)}
+/* response drawings are tightly cropped, so shrink them to leave the same white space as the problem drawings on the front */
+.problem-cards .face.back img{width:56%;max-height:56%;object-fit:contain}
 /* Problem -> Design opportunity: the block pins while you scroll through it (its height is the scroll distance).
    JS sets --p (0..1); the text swaps around the middle and the cards flip one by one after it. */
 .story::after{content:"";display:block;height:500px} /* spacer: the block stays pinned for this much scrolling */
@@ -790,10 +792,10 @@ html{scroll-behavior:smooth}
         </div>
       </div>
       <div class="problem-cards flip-cards">
-        <figure class="flip" style="--ph:#f6d9d6"><div class="flip-in"><div class="face front"><img src="assets/beleaf/problem-1-clean.png" alt=""></div><div class="face back"><div class="ph" aria-hidden="true"></div></div></div><figcaption><span class="cap-front">Emergency support arrives too late</span><span class="cap-back">Automatic motion sensing</span></figcaption></figure>
-        <figure class="flip" style="--ph:#dbe7f2"><div class="flip-in"><div class="face front"><img src="assets/beleaf/problem-2-clean.png" alt=""></div><div class="face back"><div class="ph" aria-hidden="true"></div></div></div><figcaption><span class="cap-front">Safety systems feel clinical or intrusive</span><span class="cap-back">A wearable that asks for nothing</span></figcaption></figure>
-        <figure class="flip" style="--ph:#f3e3f0"><div class="flip-in"><div class="face front"><img src="assets/beleaf/problem-3-clean.png" alt=""></div><div class="face back"><div class="ph" aria-hidden="true"></div></div></div><figcaption><span class="cap-front">Caregivers struggle with uncertainty</span><span class="cap-back">A text to a chosen contact</span></figcaption></figure>
-        <figure class="flip" style="--ph:#dfe9d5"><div class="flip-in"><div class="face front"><img src="assets/beleaf/problem-4-clean.png" alt=""></div><div class="face back"><div class="ph" aria-hidden="true"></div></div></div><figcaption><span class="cap-front">Response delayed if phone isn’t nearby</span><span class="cap-back">Detection and an alert on the wearable</span></figcaption></figure>
+        <figure class="flip" style="--ph:#f6d9d6"><div class="flip-in"><div class="face front"><img src="assets/beleaf/problem-1-clean.png" alt=""></div><div class="face back"><img src="assets/beleaf/response-1.png" alt="A person moving, with motion waves around them"></div></div><figcaption><span class="cap-front">Emergency support arrives too late</span><span class="cap-back">Automatic motion sensing</span></figcaption></figure>
+        <figure class="flip" style="--ph:#dbe7f2"><div class="flip-in"><div class="face front"><img src="assets/beleaf/problem-2-clean.png" alt=""></div><div class="face back"><img src="assets/beleaf/response-2.png" alt="The wearable sounding an alarm"></div></div><figcaption><span class="cap-front">Safety systems feel clinical or intrusive</span><span class="cap-back">A wearable that asks for nothing</span></figcaption></figure>
+        <figure class="flip" style="--ph:#f3e3f0"><div class="flip-in"><div class="face front"><img src="assets/beleaf/problem-3-clean.png" alt=""></div><div class="face back"><img src="assets/beleaf/response-3.png" alt="A phone with a text message"></div></div><figcaption><span class="cap-front">Caregivers struggle with uncertainty</span><span class="cap-back">A text to a chosen contact</span></figcaption></figure>
+        <figure class="flip" style="--ph:#dfe9d5"><div class="flip-in"><div class="face front"><img src="assets/beleaf/problem-4-clean.png" alt=""></div><div class="face back"><img src="assets/beleaf/response-4.png" alt="A person falling, with the wearable sending an alert"></div></div><figcaption><span class="cap-front">Response delayed if phone isn’t nearby</span><span class="cap-back">Detection and an alert on the wearable</span></figcaption></figure>
       </div>
     </div>
   </div>
