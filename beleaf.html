@@ -3,675 +3,985 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>izabella chan · BELEAF</title>
-<meta name="description" content="BELEAF: exploring a wearable fall-alert concept and companion app. A product design case study by Izabella Chan.">
+<title>izabella chan · beleaf</title>
+<meta name="description" content="beleaf: a wearable fall-alert concept and companion app. A product design case study by Izabella Chan.">
 <script src="assets/cursor.js"></script>
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&amp;family=Schoolbell&amp;family=Lexend:wght@700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&amp;family=Archivo:wght@700&amp;family=DM+Sans:wght@400&amp;family=Schoolbell&amp;display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/vt.js"></script>
 <style>
-/* BELEAF case study (draft redesign). Same system as townshare.html; the accent is the same blue as TownShare. */
-:root{--bl:#6BADDB;--bl-wash:rgba(107,173,219,.08);--bl-line:rgba(107,173,219,.35);--bl-ink:var(--accent-text);--body:var(--text-muted)}
-body{margin:0;background:var(--canvas);color:var(--body);font-family:var(--sans);letter-spacing:-0.03em;-webkit-font-smoothing:antialiased}
+/* TownShare case study (draft redesign). Built on the site tokens in assets/site.css.
+   Accent: TownShare blue #6BADDB for marks and fills; --accent-text (#276a9b) for small blue text so it stays readable. */
+:root{--ts:#6BADDB;--ts-wash:rgba(107,173,219,.08);--ts-ink:var(--accent-text);--body:var(--text-muted)}
+/* Type + colour borrowed from cherryhu.com/loom: Switzer body, white page, black headings, greys as black at 80% / 60%.
+   Her 35–45% labels fail contrast, so labels use the 60% grey (5.7:1) instead. */
+:root{--switzer:"Switzer",sans-serif;--text-strong:#000000;--text:#333333;--text-muted:#666666;--text-label:#666666;--body:#666666}
+body{margin:0;background:var(--canvas);color:var(--body);font-family:var(--switzer);letter-spacing:normal;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
 p{margin:0}
 
 .logo-stamp{display:flex;align-items:center;justify-content:center;position:fixed;top:21.575px;left:20px;z-index:6;width:29.205px;height:28.057px}
 .logo-stamp img{display:block;width:27.744px;height:26.524px;object-fit:cover;object-position:top;transform:rotate(-3.25deg)}
-.logo-stamp:focus-visible{outline:2px solid var(--bl);outline-offset:4px}
+.logo-stamp:focus-visible{outline:2px solid var(--ts);outline-offset:4px}
 
+/* side nav: a short line per section, the current one longer with its label */
 .cs-nav{position:fixed;left:20px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:4px}
 .cs-nav a{display:flex;align-items:center;gap:12px;height:16px;padding:4px 0;text-decoration:none;color:var(--text);font-family:"Schoolbell",cursive;font-size:12px}
 .cs-nav a i{display:block;width:16px;height:1px;background:#959595;transition:width .25s ease}
 .cs-nav a span{opacity:0;white-space:nowrap;transition:opacity .25s ease}
 .cs-nav a:hover span,.cs-nav a[aria-current="true"] span{opacity:1}
 .cs-nav a[aria-current="true"] i{width:24px;background:var(--text)}
-.cs-nav a:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.cs-nav a:focus-visible{outline:2px solid var(--ts);outline-offset:2px}
 
 .cs{max-width:1028px;margin:0 auto;padding:96px 32px 120px}
 .cs-section{padding-top:120px;scroll-margin-top:24px}
 
 /* type */
-.eyebrow{display:flex;align-items:center;gap:4px;margin-bottom:16px;font-weight:500;font-size:11px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--bl-ink)}
-.eyebrow::before{content:"["}
-.eyebrow::after{content:"]"}
-h1,h2,h3{margin:0;font-family:var(--helvetica-neue);font-weight:400;color:var(--text-strong);letter-spacing:-0.03em}
-h1{font-size:44px;line-height:1.08;max-width:760px}
-h2{font-size:30px;line-height:1.15;max-width:720px}
-h3{font-size:19px;line-height:1.3}
+/* section eyebrows: same as the homepage .label and the facts labels */
+.eyebrow{display:flex;align-items:center;margin-bottom:16px;font-weight:400;font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+.eyebrow,.tag,.facts dt,.scope-tag,.group-name,.sub-eyebrow,.board-tag,.step-text b,.hyp b,.step p.scr,.sub::before,.qr-flow .x::after{font-family:var(--sans)}
+h1,h2,h3{margin:0;font-family:var(--helvetica-neue);font-weight:400;color:var(--text-strong)}
+h1{font-size:44px;line-height:1.08;letter-spacing:-0.035em;max-width:760px}
+h2{font-size:30px;line-height:1.15;letter-spacing:-0.03em;max-width:720px}
+h3{font-size:19px;line-height:1.3;letter-spacing:-0.02em}
 .lead{max-width:640px;margin-top:20px;font-size:17px;line-height:1.55;color:var(--text)}
 .prose{max-width:640px;display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:1.6}
 .prose strong,.lead strong{font-weight:500;color:var(--text-strong)}
+.small{font-size:13px;line-height:1.5}
 .caption{margin-top:10px;font-size:12px;line-height:1.4;color:var(--text-muted)}
 .tag{display:inline-block;padding:3px 8px;border-radius:2px;font-weight:500;font-size:10px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
-.tag.gray{background:var(--surface-sunken);color:var(--text-muted)}
-.tag.green{background:var(--bl-wash);color:var(--bl-ink)}
+.tag.before{background:var(--surface-sunken);color:var(--text-muted)}
+.tag.after{background:var(--ts-wash);color:var(--ts-ink)}
 
+/* surfaces */
 .tile{background:var(--surface);border:1px solid #ececec;border-radius:var(--radius-md)}
-.ts-media{outline:1px solid #ececec;outline-offset:-1px}
-.note{display:flex;gap:12px;padding:18px 20px;border-radius:var(--radius-md);background:var(--surface-sunken);font-size:13px;line-height:1.5}
-.note svg{flex:none;margin-top:2px}
-.note b{font-weight:500;color:var(--text-strong)}
+.shot{display:flex;align-items:center;justify-content:center;padding:28px;background:var(--surface);border:1px solid #ececec;border-radius:var(--radius-md);overflow:hidden}
+.shot img{max-height:420px;width:auto;object-fit:contain}
+.figure-wide img{width:100%;height:auto;border-radius:var(--radius-sm)}
 
 /* hero */
+/* hero bento from the original case study: tiles placed in % of its width (cqw) */
+.ts-media{outline:1px solid #ececec;outline-offset:-1px}
 .hero-row{display:flex;align-items:flex-end;gap:32px;margin-bottom:40px}
 .hero-row .hero-art{flex:0 1 747px;min-width:0;margin:0}
 .hero-meta{flex:1 1 0;min-width:180px;display:flex;flex-direction:column;gap:24px}
-.wordmark{display:flex;align-items:flex-end;gap:8px}
-.wordmark img{width:48px;height:46px;object-fit:contain}
-.wordmark span{font-family:"Lexend",sans-serif;font-weight:700;font-size:24px;line-height:1.2;letter-spacing:0;color:#000}
-.facts{margin:0;display:flex;flex-direction:column;gap:18px}
-.facts dt{margin-bottom:4px;font-weight:400;font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:var(--text-label)}
-.facts dd{margin:0;font-size:14px;line-height:1.45;color:var(--text-strong)}
-.hero-chip{position:absolute;z-index:2;padding:3px 7px;border-radius:2px;background:rgba(255,255,255,.92);font-weight:500;font-size:9px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.hero-logo{width:100%;max-width:220px;height:auto}
 .title-row{display:flex;align-items:flex-start;gap:32px}
 .title-row h1{flex:0 1 747px;min-width:0}
 .title-meta{flex:1 1 0;min-width:180px;padding-top:6px;display:flex;justify-content:flex-end}
-
-/* "What I owned" note card */
-.role-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid #e2e2e2;border-radius:4px;background:#fff;color:var(--text-strong);cursor:pointer;transition:border-color .2s}
-.role-btn:hover,.role-btn[aria-expanded="true"]{border-color:var(--bl)}
+.facts{margin:0;display:flex;flex-direction:column;gap:18px}
+.facts dt{margin-bottom:4px;font-weight:400;font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+.facts dd{margin:0;font-size:14px;line-height:1.45;color:var(--text)}
+.role-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid #e2e2e2;border-radius:4px;background:#fff;color:var(--text-strong);cursor:pointer;transition:transform .2s,border-color .2s,color .2s}
+.role-btn:hover,.role-btn[aria-expanded="true"]{border-color:var(--ts)}
 .role-btn .ic{display:flex}
-.role-btn:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.role-btn:focus-visible{outline:2px solid var(--ts);outline-offset:2px}
 .role-pop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(250,250,250,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .25s ease}
 .role-pop[hidden]{display:none}
 .role-pop.open{opacity:1}
+@media (prefers-reduced-motion:reduce){.role-pop,.role,.role li,.role .aside{transition:none}.role .squiggle path,.role .chk path{stroke-dashoffset:0;animation:none!important}}
 .role{position:relative;width:min(520px,100%);max-height:calc(100vh - 48px);overflow:auto;padding:40px 40px 32px;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 24px 60px rgba(38,38,38,.12);transform-origin:var(--ox,50%) var(--oy,0);transform:scale(.2) rotate(-6deg);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.25,1.15),opacity .25s ease}
 .role-pop.open .role{transform:rotate(-1deg);opacity:1}
 .role-x{position:absolute;top:14px;right:14px;width:30px;height:30px;border:0;border-radius:4px;background:transparent;font-size:20px;line-height:1;color:var(--text-label);cursor:pointer}
 .role-x:hover{background:#f4f4f4;color:var(--text-strong)}
-.role h3{position:relative;display:inline-block;margin:0 0 22px;font-family:"Schoolbell",cursive;font-weight:400;font-size:30px;line-height:1.1;letter-spacing:0}
-.role .squiggle{position:absolute;left:-2px;bottom:-9px;width:calc(100% + 6px);height:10px;color:var(--bl)}
+.role h3{position:relative;display:inline-block;margin:0 0 22px;font-family:"Schoolbell",cursive;font-weight:400;font-size:30px;line-height:1.1;letter-spacing:0;color:var(--text-strong)}
+.role .squiggle{position:absolute;left:-2px;right:-4px;bottom:-9px;width:calc(100% + 6px);height:10px;color:var(--ts)}
 .role .squiggle path,.role .chk path{stroke-dasharray:1;stroke-dashoffset:1}
 .role-pop.open .squiggle path{animation:icon-draw .6s .3s ease-out forwards}
 .role ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
 .role li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;line-height:1.45;color:var(--text-strong)}
-.role li b{font-weight:500;color:var(--bl-ink)}
-.role .chk{width:18px;height:18px;margin-top:1px;color:var(--bl)}
+.role li b{font-weight:500;color:var(--ts-ink)}
+.role .chk{width:18px;height:18px;margin-top:1px;color:var(--ts)}
 .role li,.role .aside{opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease;transition-delay:calc(.45s + var(--i) * 90ms)}
 .role-pop.open .role li,.role-pop.open .role .aside{opacity:1;transform:none}
 .role-pop.open .chk path{animation:icon-draw .35s ease-out forwards;animation-delay:calc(.55s + var(--i) * 90ms)}
-.role .aside{margin-top:24px;font-size:13px;line-height:1.5;color:var(--text-muted)}
-.role .aside span{margin-right:4px;font-family:"Schoolbell",cursive;font-size:15px;letter-spacing:.03em;color:var(--bl-ink)}
+.role .aside{margin-top:24px;padding-top:0;font-size:13px;line-height:1.5;color:var(--text-muted)}
+.role .aside span{margin-right:4px;font-family:"Schoolbell",cursive;font-size:15px;letter-spacing:.03em;color:var(--ts-ink)}
 
-/* 02 why: the gap between a fall and someone knowing */
-.why-row{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
-.gap-card{padding:44px 36px 40px;background:#F8F8F8;border-radius:12px;outline:1px solid #ECECEC;outline-offset:-1px}
-.gap-line{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:0;padding-top:24px}
-.gap-dot{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;width:84px;text-align:center;font-size:12px;line-height:1.3;color:var(--text-strong)}
-.gap-dot i{position:relative;z-index:1;width:12px;height:12px;border-radius:50%;background:var(--text-strong);box-shadow:0 0 0 4px #F8F8F8}
-.gap-dot.fin i{background:var(--bl)}
-.gap-span{position:relative;height:12px}
-.gap-span::before{content:"";position:absolute;left:-36px;right:-36px;top:50%;border-top:1.5px dashed #c9c9c9}
-.gap-span::after{content:"";position:absolute;left:-36px;top:calc(50% - 1px);height:3px;width:0;background:var(--bl);border-radius:2px;transition:width 1.6s cubic-bezier(.45,0,.25,1) .3s}
-.gap-card.seen .gap-span::after{width:calc(100% + 72px)}
-.gap-label{position:absolute;left:50%;top:-30px;transform:translateX(-50%) rotate(-2deg);font-family:"Schoolbell",cursive;font-size:15px;letter-spacing:0;color:var(--bl-ink);white-space:nowrap}
-.gap-q{margin-top:28px;text-align:center;font-family:var(--helvetica-neue);font-size:20px;line-height:1.35;letter-spacing:-0.03em;color:var(--text-strong)}
+/* problem */
+h2.wide{max-width:900px}
+.problem-row{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+/* fridge photo sits tilted inside a card with a handwritten note, like the About page */
+.photo-card{position:relative;margin:0;container-type:inline-size}
+.photos{position:relative;height:70cqw}
+.photo{position:absolute;overflow:hidden;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.06);transform:rotate(var(--r));transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.photo:hover{transform:rotate(var(--rh)) scale(1.03);z-index:2}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+/* back photo: 62cqw wide at 4:3, so its bottom sits at 2 + 46.5 = 48.5cqw (+7px for the tilt; the note sits 16px under it) */
+.photo.back{--r:-2deg;--rh:-3.5deg;left:0;top:2cqw;width:62cqw;aspect-ratio:4/3}
+.photo.front{--r:3deg;--rh:4.5deg;left:44cqw;top:30cqw;width:44cqw;aspect-ratio:496/426;z-index:1}
+.photo-note{position:absolute;left:2cqw;top:calc(48.5cqw + 23px);margin:0;font-family:"Schoolbell",cursive;font-size:12px;line-height:1.15;letter-spacing:0;color:var(--text-strong);transform:rotate(-2deg)}
+.photo-note .ink{display:block;white-space:nowrap;clip-path:inset(-30% 100% -30% 0)}
+.photo-arrow{position:absolute;left:calc(2cqw + 104px);top:calc(48.5cqw + 9px);width:24px;height:24px;overflow:visible;transform:scaleX(-1)}
+.photo-arrow path{stroke:var(--text-strong);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+/* the caption writes one line at a time, then the arrow draws */
+.photo-card.seen .photo-note .ink{animation:write .7s linear .2s forwards}
+.photo-card.seen .photo-note .ink + .ink{animation-duration:.45s;animation-delay:.95s}
+.photo-card.seen .photo-arrow path{animation:icon-draw .45s cubic-bezier(.45,0,.25,1) 1.5s forwards}
+.photo-card.seen .photo-arrow path + path{animation-delay:1.9s;animation-duration:.25s}
+@keyframes write{to{clip-path:inset(-30% 0 -30% 0)}}
+@media (prefers-reduced-motion: reduce){.photo,.photo:hover{transition:none}.photo-note .ink{clip-path:none}.photo-arrow path{stroke-dashoffset:0}.photo-card.seen .photo-note .ink,.photo-card.seen .photo-arrow path{animation:none}}
+.stat{padding:22px 22px 20px;text-align:left}
+.stat b{display:block;margin-bottom:8px;font-family:var(--helvetica-neue);font-weight:400;font-size:40px;line-height:1;letter-spacing:-0.04em;color:var(--text-strong)}
+.stat p{font-size:13px;line-height:1.45}
+.hmw{margin-top:32px;padding:36px 40px;border-radius:var(--radius-md);background:var(--ts-wash);border:1px solid rgba(107,173,219,.35)}
+.hmw .eyebrow{margin-bottom:12px}
+.hmw .eyebrow::before,.hmw .eyebrow::after{display:none}
+.hmw p:not(.eyebrow){font-family:var(--helvetica-neue);font-size:24px;line-height:1.3;letter-spacing:-0.025em;color:var(--text-strong)}
 
-/* 03 problem */
-.int-facts{margin-top:40px;display:flex;flex-wrap:wrap;gap:20px 64px}
+/* research */
+/* scope: three tiles in the hero bento's style (#F8F8F8, 12px corners, #ECECEC stroke). The photo groups
+   shrink as the scope narrows; hover a photo to see who it is (the last tile keeps its captions visible). */
+.scope-tiles{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto auto;grid-auto-flow:column;gap:12px}
+/* the two earlier stages stack small on the left; where we landed (Pivot 02) gets the big tile on the right */
+.scope-tile.past{gap:4px;padding:16px 18px}
+.scope-tile.past .groups{padding:10px 0 12px;gap:8px}
+.scope-tile.past .cluster{--s:40px}
+.scope-tile.past .group-name{font-size:9px}
+.scope-tile.past h3{font-size:16px}
+/* earlier stages: the reason is hidden until you hover (or focus) the tile; it fades in where the icons were */
+.scope-tile.past{position:relative;outline-offset:-1px;cursor:default}
+.scope-tile.past p{position:absolute;left:18px;right:18px;top:58px;bottom:16px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.5;color:var(--text-strong);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.scope-tile.past .groups{transition:opacity .25s ease}
+.scope-tile.past:hover .groups,.scope-tile.past:focus-visible .groups{opacity:0}
+.scope-tile.past:hover p,.scope-tile.past:focus-visible p{opacity:1}
+.scope-tile.past:focus-visible{outline:2px solid var(--ts)}
+/* earlier stages use simple line icons so the photos in Pivot 02 carry the attention */
+.groups.icons{gap:18px;padding:14px 0 16px}
+/* fixed item width + a spacer where Pivot 01 has no arrow, so both icon rows line up */
+.icon-item{width:104px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.group-arrow.spacer{visibility:hidden}
+.icon-item svg{width:28px;height:28px;stroke:var(--text-muted);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.icon-item .group-name{order:-1}
+.groups.icons .group-arrow{margin-top:18px}
+.scope-tile.past .scope-tag{color:var(--text-label)}
+.scope-tile.focus{grid-row:1 / span 2;outline-color:var(--ts)}
+.scope-tile.focus h3{font-size:22px}
+.scope-tile.focus p{font-size:14px}
+.scope-tile.focus .cluster{--s:96px}
+.scope-tile.focus .groups{gap:20px}
+.scope-tile.focus .group-note{font-size:14px}
+.scope-tile.focus .group{gap:18px}
+.scope-tile.focus .group-arrow{margin-top:-8px}
+/* the fridge pair tilts the other way so the two clusters don't look identical */
+.cluster.alt .snap:nth-child(1){--r:4deg;top:0}
+.cluster.alt .snap:nth-child(2){--r:-3deg;top:calc(var(--s) * .08);z-index:1}
+.scope-tile{display:flex;flex-direction:column;gap:8px;padding:20px 20px 22px;background:#F8F8F8;border-radius:12px;outline:1px solid #ECECEC;outline-offset:-1px}
+.scope-tag{font-weight:500;font-size:10px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--ts-ink)}
+.scope-tile h3{font-size:18px}
+.scope-tile p{font-size:13px;line-height:1.5}
+.groups{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 0 18px}
+.group{display:flex;flex-direction:column;align-items:center;gap:8px}
+.group-name{font-weight:500;font-size:10px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label);white-space:nowrap}
+.group-arrow{margin-top:18px;color:var(--text-label)}
+.group-note{font-family:"Schoolbell",cursive;font-size:12px;line-height:1;letter-spacing:0;color:var(--text-strong);white-space:nowrap}
+/* in the last tile, hovering a photo lifts it in front so the one underneath can be seen */
+/* photo clusters scale with --s (photo size) */
+.cluster{--s:52px;position:relative;height:calc(var(--s) * 1.3)}
+.cluster.n3{width:calc(var(--s) * 2.2)}
+.cluster.n2{width:calc(var(--s) * 1.7)}
+.cluster.n1{width:calc(var(--s) + 4px)}
+.snap{position:absolute;top:calc(var(--s) * .12);left:0;width:var(--s);margin:0;outline:none;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.snap:nth-child(1){--r:-5deg}
+.snap:nth-child(2){--r:3deg;left:calc(var(--s) * .6);top:0;z-index:1}
+.snap:nth-child(3){--r:6deg;left:calc(var(--s) * 1.16);top:calc(var(--s) * .18);z-index:2}
+.cluster.n2 .snap:nth-child(2){left:calc(var(--s) * .66)}
+.snap-img{position:relative;width:var(--s);height:var(--s);overflow:hidden;border-radius:4px;background:#ececea;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.snap-img img{display:block;width:100%;height:100%;object-fit:cover}
+/* until a photo is added, its slot shows the file name to drop in */
+.snap-img:not(:has(img))::after{content:attr(data-todo);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;font-size:7px;line-height:1.2;text-align:center;word-break:break-all;color:#a9a9a6}
+.snap:hover,.snap:focus-visible{transform:rotate(0deg) scale(1.12);z-index:5}
+.snap:focus-visible .snap-img{outline:2px solid var(--ts);outline-offset:2px}
+.snap-tip{position:absolute;left:50%;top:calc(100% + 8px);padding:0;white-space:nowrap;font-family:"Schoolbell",cursive;font-size:12px;line-height:1;letter-spacing:0;color:var(--text-strong);transform:translateX(-50%) translateY(-3px);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.snap:hover .snap-tip,.snap:focus-visible .snap-tip{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion: reduce){.snap,.snap-tip{transition:none}}
+
+.glance-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.glance-nums .stat b{font-size:34px}
+.mine{outline:1.5px solid var(--ts);outline-offset:-1.5px}
+.mine .who{display:inline-block;margin-top:8px}
+.interviews{display:grid;grid-template-columns:667fr 1156fr 1436fr;gap:12px}
+.interviews img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius-md);filter:grayscale(.15)}
+
+.insight .n{font-family:var(--helvetica-neue);font-size:13px;color:var(--ts-ink)}
+
+
+.sub-eyebrow{margin:72px 0 16px;font-weight:500;font-size:11px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+/* synthesis: the nine theme clusters from FigJam (placed as on the original board, pink removed) in a bento-style box,
+   with the chosen theme broken into its four parts on the right; real-time status (where we started) in blue */
+.board{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px;align-items:center;padding:20px 24px;background:#F8F8F8;border-radius:12px;outline:1px solid #ECECEC;outline-offset:-1px}
+.board-map{position:relative;aspect-ratio:965/688;container-type:inline-size}
+.board-map img{position:absolute;display:block;object-fit:contain}
+.board-legend{display:flex;flex-direction:column;gap:16px}
+.board-tag{font-weight:500;font-size:10px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--ts-ink)}
+.subs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;counter-reset:sub}
+.sub{display:grid;grid-template-columns:28px minmax(0,1fr);row-gap:2px;counter-increment:sub}
+.sub::before{content:counter(sub,decimal-leading-zero);grid-row:span 2;padding-top:3px;font-size:11px;font-weight:500;letter-spacing:.02em;color:var(--text-label)}
+.sub b{font-family:var(--helvetica-neue);font-weight:400;font-size:16px;letter-spacing:-0.03em;color:var(--text-strong)}
+.sub span{font-size:13px;line-height:1.45}
+.sub.on::before,.sub.on b{color:var(--ts-ink)}
+.sub.on b::after{content:"starting point";margin-left:8px;padding:2px 7px;border-radius:2px;background:var(--ts-wash);font-family:var(--sans);font-weight:500;font-size:10px;letter-spacing:.02em;vertical-align:2px;color:var(--ts-ink)}
+.heard-after{margin:72px 0 20px;display:flex;flex-direction:column;gap:8px;max-width:760px}
+.heard-after h3{font-size:20px}
+.heard-after p{font-size:15px;line-height:1.6}
+.process{margin-top:72px}
+.process > h3{font-size:20px}
+.tabs{margin:14px 0 12px;display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{padding:10px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);font-family:var(--sans);font-size:13px;letter-spacing:-0.03em;color:var(--text);transition:border-color .2s ease,background .2s ease,color .2s ease}
+.tabs button:hover{border-color:#cfcfcf}
+.tabs button[aria-selected="true"]{border-color:var(--ts);background:var(--ts-wash);color:var(--ts-ink);font-weight:500}
+.tabs button:focus-visible{outline:2px solid var(--ts);outline-offset:2px}
+.panel{padding:24px 24px 26px;display:flex;flex-direction:column;gap:14px}
+.panel[hidden]{display:none}
+.panel h3{font-size:20px}
+.panel > p{font-size:15px;line-height:1.6}
+.panel > p.caption{margin-top:-4px;font-size:12px;line-height:1.4;color:var(--text-muted)}
+.panel figure{margin:6px 0 0}
+/* interviews: three big numbers instead of a paragraph */
+.int-facts{display:flex;flex-wrap:wrap;gap:20px 64px}
 .int-facts div{display:flex;flex-direction:column;gap:4px}
 .int-facts b{font-family:var(--helvetica-neue);font-weight:400;font-size:32px;line-height:1;letter-spacing:-0.03em;color:var(--text-strong)}
 .int-facts span{max-width:260px;font-size:13px;line-height:1.45}
-.themes{margin-top:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:th}
-.theme{display:flex;flex-direction:column;counter-increment:th}
-.theme .art{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;padding:18px;background:#fff;border-radius:12px;outline:1px solid #ECECEC;outline-offset:-1px}
-.theme .art img{width:100%;height:auto}
-.theme h3{margin-top:16px;font-size:16px}
-.theme h3::before{content:counter(th,decimal-leading-zero);display:block;margin-bottom:6px;font-size:12px;color:var(--bl-ink)}
-.theme p{margin-top:6px;font-size:13px;line-height:1.5}
-.limit{margin-top:24px;max-width:760px}
+.int-facts .me b{color:var(--ts-ink)}
+.panel .interviews{max-width:900px}
+.panel figure > img{width:100%;height:auto;border-radius:var(--radius-sm)}
+/* value chain: the image's own #F8F8F8 extended with extra padding so the text has room to breathe */
+.panel figure > img.vc{box-sizing:border-box;padding:80px 112px;background:#F8F8F8;border-radius:12px}
+/* feedback panel: two equal columns that line up with the hypothesis cards above; both images sit in same-height
+   #F8F8F8 boxes, the value chain smaller and centered so it gets white space around it */
+.panel-figs{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.panel-figs figure{display:flex;flex-direction:column}
+.panel-figs .fig-box{flex:1;display:flex;align-items:center;justify-content:center;background:#F8F8F8;border-radius:12px;overflow:hidden}
+.panel-figs .fig-box img{display:block;width:100%;height:auto}
+.panel-figs .fig-box.small{padding:16px}
+.panel-figs .fig-box.small img{width:100%}
+/* each pivot step sits right above the image that shows it */
+.step-text{margin-bottom:10px;font-size:14px;line-height:1.45;color:var(--text)}
+.step-text b{display:block;margin-bottom:2px;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ts-ink)}
+.hyp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hyp div{padding:14px 16px;border-radius:var(--radius-sm);background:var(--surface-sunken);font-size:13px;line-height:1.5;color:var(--text-muted)}
+.hyp .new{background:var(--ts-wash);color:var(--text-strong)}
+.hyp b{display:block;margin-bottom:4px;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
+.hyp .new b{color:var(--ts-ink)}
 
-/* 04 direction: need → response */
-.map{margin-top:40px;display:flex;flex-direction:column;gap:10px}
-.map-head,.map-row{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1.15fr);align-items:stretch}
-.map-head{padding:0 4px 4px;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
-.map-head span:last-child{grid-column:3;color:var(--bl-ink)}
-.map-row .need,.map-row .resp{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:var(--radius-md);font-size:15px;line-height:1.4}
-.map-row .need{background:#F5F5F5;color:var(--text)}
-.map-row .resp{background:var(--bl-wash);border:1px solid var(--bl-line);font-family:var(--helvetica-neue);font-size:17px;letter-spacing:-0.03em;color:var(--text-strong)}
-.map-row .resp small{display:block;margin-top:3px;font-family:var(--sans);font-size:12px;line-height:1.4;color:var(--text-muted)}
-.map-row .arr{display:flex;align-items:center;justify-content:center;color:#bdbdbd}
-.map-row .k{flex:none;font-size:12px;color:var(--text-label)}
-.map-row{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i) * 110ms)}
-.map.seen .map-row{opacity:1;transform:none}
+/* decisions */
+.decision{margin-top:96px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:48px;align-items:start}
+.decision:first-of-type{margin-top:48px}
+.decision > div:first-child{position:sticky;top:40px}
+.ba.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.decision .num{display:block;font-family:var(--helvetica-neue);font-size:12px;line-height:1.2;letter-spacing:-0.03em;color:var(--ts-ink)}
+.decision h3{margin-top:10px;font-size:22px}
+.decision .why{margin-top:14px;font-size:14px;line-height:1.6}
+.decision .call{margin-top:20px;padding:16px 18px;border-radius:var(--radius-md);background:var(--ts-wash);border:1px solid rgba(107,173,219,.35);font-family:var(--helvetica-neue);font-size:17px;line-height:1.4;letter-spacing:-0.03em;color:var(--text-strong)}
+.decision .call b{display:block;margin-bottom:4px;font-family:var(--sans);font-weight:500;font-size:10px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--ts-ink)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.ba figure{margin:0;display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+.ba .shot{flex:1;min-height:340px;padding:24px 20px}
+.ba .shot img{max-height:380px}
+.decision img[src*="/full/"],.change img[src*="/full/"],.decision .qr-flow .flyer{border-radius:8px}
+.decision img[src*="/full/before"],.change img[src*="/full/before"]{outline:1px solid #ececec;outline-offset:-1px}
+.ba figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:10px;font-size:12px;line-height:1.45;color:var(--text-muted)}
+.ba-wide{grid-column:1 / -1}
+/* QR flow strip used in decision 01 */
+.qr-flow{display:flex;align-items:center;justify-content:center;gap:14px;flex:1;min-height:340px;padding:24px 18px}
+.qr-flow img{height:auto}
+.qr-flow .flyer{width:38%}
+.qr-flow .icon{width:22%}
+.qr-flow .screen{width:40%}
+.qr-flow .arrow{flex:none;width:18px;height:18px;color:#bdbdbd}
+.qr-flow .x{position:relative}
+.qr-flow .x::after{content:"download first";position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);white-space:nowrap;font-size:10px;color:var(--text-muted)}
+.cuts{margin-top:64px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.cuts-imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cuts-imgs img{width:100%;height:auto;border-radius:var(--radius-sm);opacity:.75;filter:grayscale(.4)}
+.cuts-imgs img[src*="streaks"]{outline:1px solid #e2e2e2;outline-offset:-1px}
+.ownership{margin-top:12px;padding:24px 28px;display:grid;grid-template-columns:200px 1fr;gap:24px;font-size:14px;line-height:1.6}
+.ownership h3{font-size:15px}
 
-/* 05 system */
-.flow{margin-top:40px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;align-items:stretch}
-.node{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 16px 18px;margin-right:22px;background:var(--surface);border:1px solid #ececec;border-radius:var(--radius-md)}
-.node:last-child{margin-right:0;background:var(--bl-wash);border-color:var(--bl-line)}
-.node:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:12px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M1 6h9M6.5 2.5 10 6l-3.5 3.5%27 stroke=%27%23bdbdbd%27 stroke-width=%271.3%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/12px no-repeat;transform:translateY(-50%)}
-.node .k{font-size:11px;color:var(--bl-ink)}
-.node h3{font-size:15px;line-height:1.25}
-.node p{font-size:12px;line-height:1.45}
-.node .part{margin-top:auto;padding-top:6px;font-weight:500;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
-.sys{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px;align-items:center}
-.parts{display:flex;flex-direction:column;gap:18px}
-.parts div{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px}
-.parts .ico{grid-row:span 2;width:28px;height:28px;border-radius:6px;background:var(--bl-wash);display:flex;align-items:center;justify-content:center;color:var(--bl-ink)}
-.parts h3{font-size:15px}
-.parts p{font-size:13px;line-height:1.5}
-.circuit{margin:0}
-.circuit img{width:100%;height:auto;border-radius:12px}
-/* detection logic: illustrative walk-through of the three conditions */
-.logic{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:center}
-.logic h3{font-size:20px}
-.logic .prose{margin-top:12px;font-size:14px}
-.conds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.cond{padding:16px;border-radius:var(--radius-md);background:var(--surface);border:1px solid #ececec;transition:background .3s,border-color .3s}
-.cond b{display:block;font-family:var(--helvetica-neue);font-weight:400;font-size:16px;letter-spacing:-0.03em;color:var(--text-strong)}
-.cond span{display:block;margin-top:4px;font-size:12px;line-height:1.4}
-.cond.on{background:var(--bl-wash);border-color:var(--bl)}
-.cond.off{background:#fbf3f2;border-color:#e3b4ae}
-.result{margin-top:10px;padding:14px 16px;border-radius:var(--radius-md);background:#F5F5F5;font-size:13px;line-height:1.5;color:var(--text);min-height:21px}
-.sim-btns{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-.sim-btns button{padding:9px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);font-family:var(--sans);font-size:13px;letter-spacing:-0.03em;color:var(--text);cursor:pointer;transition:border-color .2s}
-.sim-btns button:hover{border-color:var(--bl)}
-.sim-btns button:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
-.demo{margin-top:64px;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px;align-items:center}
-.demo video{width:100%;height:auto;border-radius:var(--radius-md);background:#111;outline:1px solid #ececec;outline-offset:-1px}
-.demo h3{font-size:18px}
-.demo p{margin-top:10px;font-size:14px;line-height:1.55}
+/* final experience */
+.journey{margin-top:48px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:st}
+.step{display:flex;flex-direction:column}
+.step .shot{aspect-ratio:1/1;padding:16px 10px 0;align-items:flex-start}
+.step .shot img{width:100%;max-height:none;height:auto}
+.step .shot.flyer{align-items:center;padding:16px}
+.step .shot.flyer img{width:auto;height:100%}
+.step .k{margin-top:16px;display:flex;align-items:baseline;gap:8px}
+.step .k span{font-family:var(--helvetica-neue);font-size:12px;color:var(--ts-ink)}
+.step .k h3{font-size:16px}
+.step p{margin-top:6px;font-size:13px;line-height:1.5}
+.step p.scr{margin-top:8px;font-weight:500;font-size:10px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
+.step p.scr+p{margin-top:4px}
+.walk{margin-top:40px;display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:24px;align-items:center}
+.walk video{width:100%;height:auto;border-radius:var(--radius-md);background:#F2F2F0;outline:1px solid #ececec;outline-offset:-1px}
+.proto-btn{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:14px 20px;border-radius:var(--radius-md);background:var(--ts-wash);border:1px solid rgba(107,173,219,.35);font-family:var(--helvetica-neue);font-weight:400;font-size:16px;letter-spacing:-0.03em;color:var(--ts-ink);text-decoration:none;transition:background .15s,border-color .15s}
+.proto-btn:hover{background:rgba(107,173,219,.16);border-color:var(--ts)}
+.proto-btn:focus-visible{outline:2px solid var(--ts);outline-offset:2px}
+.note{display:flex;gap:12px;padding:18px 20px;border-radius:var(--radius-md);background:var(--surface-sunken);font-size:13px;line-height:1.5}
+.note svg{flex:none;margin-top:2px}
 
-/* interactive recreation of the bare test screen used in the demo */
-.tryit{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:40px;align-items:center}
-.tryit h3{font-size:18px}
-.tryit p{margin-top:10px;font-size:14px;line-height:1.55}
-.tryit-box{margin:0;padding:24px 0 20px;background:#F8F8F8;border-radius:12px;outline:1px solid #ECECEC;outline-offset:-1px;text-align:center}
-.tryit-box iframe{display:block;width:100%;height:442px;border:0}
+/* testing */
+.test{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:40px;align-items:stretch}
+.test-facts{position:sticky;top:40px;align-self:start;display:flex;flex-direction:column;gap:12px}
+.changes{margin-top:20px;display:flex;flex-direction:column;gap:24px}
+.chg{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:12px;row-gap:2px;align-content:center}
+.chg::before{content:"";grid-row:span 2;width:24px;height:24px;border-radius:6px;background:var(--ts-wash) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M2.5 6.2l2.3 2.3 4.7-5%27 stroke=%27%23276a9b%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/12px no-repeat}
+.changes .chg-label{margin-bottom:-4px;font-family:var(--sans);font-weight:500;font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
+.changes h3{font-size:15px;letter-spacing:-0.03em}
+.changes .n{font-style:normal;color:var(--ts-ink)}
+.changes p{font-size:13px;line-height:1.45}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5}
+.list li{position:relative;padding-left:18px}
+.list li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:1px;background:var(--ts)}
+.change .ba{grid-template-columns:2fr 1fr}
+.change .ba .shot{min-height:400px}
+.quote{margin-top:48px;padding:24px 28px;font-family:var(--helvetica-neue);font-size:17px;line-height:1.5;letter-spacing:-0.015em;color:var(--text)}
+.quote b{display:block;margin-bottom:8px;font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
 
-/* 06 app */
-.figma-tag{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:7px 12px;border-radius:4px;border:1px dashed #c9c9c9;font-size:12px;color:var(--text)}
-.figma-tag i{width:7px;height:7px;border-radius:50%;background:#c9c9c9}
-.app{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:center}
-.screens{display:flex;flex-direction:column;gap:6px}
-.scr{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:12px;width:100%;margin:0;padding:16px 18px;border:1px solid transparent;border-radius:var(--radius-md);background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:background .25s,border-color .25s}
-.scr .n{grid-row:span 2;padding-top:2px;font-size:12px;color:var(--text-label)}
-.scr b{font-family:var(--helvetica-neue);font-weight:400;font-size:17px;letter-spacing:-0.03em;color:var(--text-strong)}
-.scr .d{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s ease,opacity .3s ease}
-.scr .d > span{overflow:hidden}
-.scr .d p{padding-top:6px;font-size:13px;line-height:1.5}
-.scr .d em{font-style:normal;display:block;margin-top:8px;font-family:"Schoolbell",cursive;font-size:14px;letter-spacing:.02em;color:var(--bl-ink)}
-.scr[aria-pressed="true"]{background:var(--surface);border-color:#ececec}
-.scr[aria-pressed="true"] .n{color:var(--bl-ink)}
-.scr[aria-pressed="true"] .d{grid-template-rows:1fr;opacity:1}
-.scr:focus-visible{outline:2px solid var(--bl);outline-offset:-2px}
-.stage{position:relative;aspect-ratio:1/1.02;background:#F3F3F1;border-radius:20px;outline:1px solid #ECECEC;outline-offset:-1px;container-type:inline-size;overflow:hidden}
-.phone{position:absolute;left:50%;top:7cqw;width:43cqw;transform:translateX(-50%);aspect-ratio:1063/2166}
-.phone .scrn{position:absolute;left:4.6%;top:2%;width:90.8%;height:96.2%;background:#000;border-radius:5.4cqw;overflow:hidden}
-.phone video{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:opacity .2s ease}
-.phone img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.stage .tag{position:absolute;left:16px;top:16px}
-.stills{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.still{display:flex;align-items:center;justify-content:center;padding:28px 20px;background:#F8F8F8;border-radius:12px;outline:1px solid #ECECEC;outline-offset:-1px}
-.still img,.still video{height:340px;width:auto;border-radius:18px}
-/* the full walkthrough plays in the same phone frame as the screens above */
-.phone.mini{position:relative;left:auto;top:auto;transform:none;width:auto;height:340px}
-.phone.mini .scrn{border-radius:14.5% / 6.7%}
-.still .phone.mini img{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
-.still .phone.mini video{width:100%;height:100%;border-radius:0}
-.still-cap{margin-top:10px;font-size:12px;line-height:1.45;color:var(--text-muted)}
-.principles{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;counter-reset:pr}
-.principles div{counter-increment:pr}
-.principles div::before{content:counter(pr,decimal-leading-zero);display:block;margin-bottom:10px;font-size:12px;color:var(--bl-ink)}
-.principles h3{font-size:17px}
-.principles p{margin-top:8px;font-size:14px;line-height:1.6}
-
-/* 07 testing */
-.story{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:48px;align-items:start}
-.story > div:first-child{position:sticky;top:40px}
-.story .num{display:block;font-size:12px;color:var(--bl-ink)}
-.story h3{margin-top:10px;font-size:22px}
-.pr{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:stretch}
-.pr > div{padding:20px 22px;border-radius:var(--radius-md);font-size:14px;line-height:1.55}
-.pr .p{background:#F5F5F5;color:var(--text)}
-.pr .r{background:var(--bl-wash);border:1px solid var(--bl-line);color:var(--text-strong)}
-.pr b{display:block;margin-bottom:6px;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
-.pr .r b{color:var(--bl-ink)}
-.pr .arr{display:flex;align-items:center;justify-content:center;color:#bdbdbd;padding:0;background:none}
-.ledger{margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ledger .tile{padding:24px 26px}
-.ledger h3{font-size:16px}
-.ledger ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
-.ledger li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.5;color:var(--text-strong)}
-.ledger .no li{color:var(--text)}
-.ledger li svg{margin-top:2px}
-
-/* 08 outcome */
-.deliv{margin-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.dv .m{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#F8F8F8;border-radius:12px;outline:1px solid #ECECEC;outline-offset:-1px}
-.dv .m img{max-height:82%;width:auto}
-.dv .m video{width:100%;height:100%;object-fit:cover}
-.dv h3{margin-top:14px;font-size:15px}
-.dv p{margin-top:4px;font-size:13px;line-height:1.45}
-.interest{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:16px;align-items:stretch}
-.big{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:28px;border-radius:var(--radius-md);background:var(--bl-wash);border:1px solid var(--bl-line)}
-.big .num{font-family:var(--helvetica-neue);font-size:72px;line-height:.95;letter-spacing:-0.05em;color:var(--text-strong)}
-.big .num small{font-size:34px;color:var(--text-muted)}
-.big .q{font-family:var(--helvetica-neue);font-size:17px;line-height:1.4;letter-spacing:-0.03em;color:var(--text-strong)}
-.big .q b{display:block;margin-bottom:6px;font-family:var(--sans);font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--bl-ink)}
-.big p.s{font-size:12px;line-height:1.5;color:var(--text-muted)}
-.interest iframe{width:100%;height:461px;border:0;border-radius:10px;display:block}
-.tryon{margin-top:12px;display:grid;grid-template-columns:1.2fr repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
-.tryon > *{display:flex;align-items:flex-end;justify-content:center;height:230px;padding:14px 8px 0;background:#F8F8F8;border-radius:12px;outline:1px solid #ECECEC;outline-offset:-1px;overflow:hidden}
-.tryon > div:first-child{flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:20px;background:transparent;outline:0}
-.tryon > div:first-child h3{font-size:16px}
-.tryon > div:first-child p{margin-top:6px;font-size:13px;line-height:1.45}
-.tryon img{height:100%;width:auto;max-width:none}
-.learned{margin-top:96px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;counter-reset:lrn}
+/* outcomes */
+.impact-row{margin-top:48px;display:flex;align-items:stretch;gap:16px}
+.impact-boxes{flex:0 0 333px;display:flex;flex-direction:column;gap:16px}
+.ibox{flex:1;display:flex;flex-direction:column;gap:16px;min-height:144px;padding:24px 25px 20px;background:#F5F5F5;border-radius:8px}
+.ihead{display:flex;align-items:center;gap:12px}
+.ihead img{flex:none;display:block;object-fit:contain}
+.ihead h3{font-family:var(--sans);font-weight:400;font-size:14px;line-height:1.2;color:var(--text-strong)}
+.ibox p{font-size:12px;line-height:1.45;color:var(--text-muted)}
+.impact-row iframe{flex:1 1 615px;min-width:0;height:476px;border:0;border-radius:10px;display:block}
+.out{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.out .tile{padding:24px;display:flex;flex-direction:column;gap:12px}
+.out h3{font-size:16px}
+.out p,.out li{font-size:14px;line-height:1.55}
+.out .future{border-style:dashed;border-color:#cfdfeb;background:transparent}
+.feedback{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center;padding:24px}
+.feedback iframe{width:100%;height:420px;border:0;border-radius:10px;display:block}
+.learned{margin-top:72px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;counter-reset:lrn}
 .learned div{counter-increment:lrn}
-.learned div::before{content:counter(lrn,decimal-leading-zero);display:block;margin-bottom:10px;font-size:12px;color:var(--bl-ink)}
+.learned div::before{content:counter(lrn,decimal-leading-zero);display:block;margin-bottom:10px;font-family:var(--helvetica-neue);font-size:12px;letter-spacing:-0.03em;color:var(--ts-ink)}
 .learned h3{font-size:17px}
 .learned p{margin-top:10px;font-size:14px;line-height:1.6}
-.next{margin-top:56px;padding:32px 36px;border-radius:var(--radius-md);background:var(--bl-wash);border:1px solid var(--bl-line)}
-.next .eyebrow{margin-bottom:12px}
-.next .eyebrow::before,.next .eyebrow::after{display:none}
-.next ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:nx}
-.next li{counter-increment:nx;font-family:var(--helvetica-neue);font-size:17px;line-height:1.4;letter-spacing:-0.03em;color:var(--text-strong)}
-.next li::before{content:counter(nx);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:10px;border-radius:50%;background:#fff;border:1px solid var(--bl-line);font-family:var(--sans);font-size:11px;color:var(--bl-ink);vertical-align:2px}
 .end{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-size:13px}
 .end a{color:var(--text);text-decoration:none}
 .end a:hover{color:var(--text-strong)}
 
-@media (prefers-reduced-motion:reduce){
-  .role-pop,.role,.role li,.role .aside,.map-row,.gap-span::after,.cs-nav a i,.cs-nav a span{transition:none}
-  .role .squiggle path,.role .chk path{stroke-dashoffset:0;animation:none!important}
-  .map-row{opacity:1;transform:none}
-}
+
+/* Helvetica letter spacing matches the homepage name and tagline: -0.03em */
+h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h3,.ownership h3,.step .k h3,.test-facts h3,.walk h3,.feedback h3,.glance h3,.focus h3,.cuts h3,.stat b,.glance-nums .stat b,.needs b,.hmw p:not(.eyebrow),.decision .call,.quote,.insight .n,.decision .num,.step .k span{letter-spacing:-0.03em}
+
 @media (max-width: 1180px){ .cs-nav{display:none} }
 @media (max-width: 900px){
+  .decision > div:first-child,.test-facts{position:static}
   .cs{padding:88px 24px 96px}
   h1{font-size:36px} h2{font-size:26px}
   .cs-section{padding-top:96px}
   .hero-row{flex-direction:column;align-items:stretch}
-  .hero-row .hero-art{flex:none}
-  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px}
   .title-row{gap:16px} .title-meta{flex:none;min-width:0}
+  .hero-row .hero-art{flex:none}
+  .hero-logo{max-width:180px}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px}
+  .role,.ownership{grid-template-columns:1fr;gap:14px}
   .role{padding:36px 24px 26px} .role h3{font-size:26px}
-  .why-row,.sys,.logic,.demo,.tryit,.app,.story,.interest{grid-template-columns:minmax(0,1fr);gap:28px}
-  .story > div:first-child{position:static}
-  .themes{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .flow{grid-template-columns:minmax(0,1fr);gap:22px}
-  .node{margin-right:0}
-  .node:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-17px;transform:translateX(-50%) rotate(90deg)}
-  .deliv{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stills{grid-template-columns:repeat(3,minmax(200px,1fr));overflow-x:auto;margin-right:-24px;padding-right:24px;scrollbar-width:none}
-  .learned,.principles,.next ol,.ledger{grid-template-columns:minmax(0,1fr)}
-  .tryon{grid-template-columns:repeat(5,minmax(110px,1fr));overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}
-  .tryon > div:first-child{display:none}
+  .impact-row{flex-direction:column;align-items:stretch} .impact-boxes{flex:none}
+  .problem-row,.decision,.test,.cuts,.walk,.feedback{grid-template-columns:minmax(0,1fr);gap:28px}
+  .out,.learned{grid-template-columns:minmax(0,1fr)}
+  .board{grid-template-columns:minmax(0,1fr)}
+  .scope-tiles{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+  .cluster{--s:60px}
+  .scope-tile.focus{grid-row:auto}
+  .scope-tile.focus .cluster{--s:72px}
+  .panel-figs,.hyp{grid-template-columns:minmax(0,1fr)}
+  .int-facts{flex-direction:column;gap:14px}
+  .panel figure > img.vc{padding:20px 16px}
+  .journey{grid-template-columns:repeat(5,minmax(160px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-24px;padding-right:24px;scrollbar-width:none}
+  .journey::-webkit-scrollbar{display:none}
+  .step{scroll-snap-align:start}
 }
 @media (max-width: 640px){
+  .interviews{grid-template-columns:667fr 1156fr}
+  .interviews img:nth-child(3){grid-column:1 / -1}
   .cs{padding:80px 16px 80px}
   .logo-stamp{top:17.575px;left:16px}
   h1{font-size:30px} h2{font-size:23px}
   .lead{font-size:16px}
   .facts{grid-template-columns:1fr 1fr}
-  .gap-card{padding:36px 18px 30px}
-  .gap-dot{width:68px}
-  .gap-q{font-size:18px}
-  .map-head{display:none}
-  .map-row{grid-template-columns:minmax(0,1fr);gap:4px}
-  .map-row .arr{height:20px;transform:rotate(90deg)}
-  .pr{grid-template-columns:minmax(0,1fr)}
-  .pr .arr{height:28px;transform:rotate(90deg)}
-  .conds{grid-template-columns:minmax(0,1fr)}
-  .still img,.still video,.phone.mini{height:300px}
-  .phone{top:11cqw}
-  .stills{margin-right:-16px;padding-right:16px}
-  .tryon{margin-right:-16px;padding-right:16px}
-  .interest iframe{height:420px}
-  .big .num{font-size:60px}
-  .next{padding:26px 22px}
+  .role ul{grid-template-columns:minmax(0,1fr)}
+  .glance-nums{grid-template-columns:1fr 1fr}
+  .ba,.ba.three,.change .ba{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .ba.three .before,.ba.qr figure{grid-column:1 / -1}
+  .ba .shot{min-height:0;padding:14px 10px}
+  .ba .shot img{max-height:300px}
+  .change{padding:16px}
+  .hmw{padding:26px 22px} .hmw p:not(.eyebrow){font-size:20px}
+  .journey{margin-right:-16px;padding-right:16px}
   .end{flex-direction:column}
 }
+@media (prefers-reduced-motion: reduce){ .cs-nav a i,.cs-nav a span{transition:none} }
+
+/* ===== layout prototype: homepage sidebar on the grey canvas, case study in the white panel ===== */
+/* one plain page like evanyudis.com: no panels, a fixed left column for back + contents, a centered 654px reading column */
+.page{display:block;padding:0;min-height:0}
+.page > .side{position:fixed;top:96px;left:max(24px,calc(50vw - 640px));width:176px;max-height:calc(100vh - 120px);gap:0}
+.cs-panel{background:none;border:0;border-radius:0}
+/* reading column 760px wide */
+.cs-panel .cs{max-width:760px;margin:0 auto;padding:96px 24px 112px;box-sizing:content-box}
+.cs-panel .cs-section{padding-top:96px}
+/* table of contents: uppercase, same style as the LET'S CONNECT label; current section dark */
+.toc{display:flex;flex-direction:column;width:100%}
+.toc .cs-nav{position:static;transform:none;display:flex;flex-direction:column;gap:10px;width:100%}
+.toc .cs-nav a{display:block;height:auto;padding:0;color:#c8c8c8;font-family:var(--sans);font-weight:400;font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;transition:color .2s ease}
+.toc .cs-nav a i{display:none}
+.toc .cs-nav a span{opacity:1}
+.toc .cs-nav a:hover,.toc .cs-nav a[aria-current="true"]{color:var(--text-strong)}
+/* home: the clover stamp from the homepage */
+.toc-home{margin-bottom:40px}
+@media (max-width: 1240px){ .page > .side{display:none} }
+/* contents list pinned near the left edge; the case study column stays centred */
+@media (min-width: 1241px){ .page > .side{left:48px} }
+
+@media (max-width: 640px){ .cs-panel .cs{padding:40px 16px 64px} }
+
+/* type scale after charleshonig.design: 46 title, 24 headings, 16/26 body, 14 small */
+/* Helvetica sizes after cherryhu.com/loom: 24 title, 20 headings, 16 card titles */
+.cs-panel h1{font-size:24px;line-height:1.4;letter-spacing:-0.01em}
+.cs-panel h2,.cs-panel h2.wide{font-size:20px;line-height:1.4;letter-spacing:-0.01em;max-width:605px}
+.cs-panel h3,.cs-panel .scope-tile h3,.cs-panel .scope-tile.focus h3,.cs-panel .scope-tile.past h3{font-size:16px;line-height:1.3;letter-spacing:-0.01em}
+.cs-panel .lead,.cs-panel .prose,.cs-panel .prose p,.cs-panel .panel > p,.cs-panel .decision .why,.cs-panel .heard-after p{font-size:14px;line-height:21.5px;max-width:605px} /* body line length capped like cherryhu.com */
+.cs-panel .learned p{max-width:605px}
+.cs-panel .hmw p:not(.eyebrow){font-size:20px;line-height:1.4;letter-spacing:-0.01em}
+.cs-panel .stat b,.cs-panel .int-facts b{font-size:46px;line-height:1.1}
+.cs-panel .small,.cs-panel .out p,.cs-panel .out li,.cs-panel .learned p,.cs-panel .stat p,.cs-panel .int-facts span,.cs-panel .step-text,.cs-panel .scope-tile p{font-size:14px;line-height:1.5}
+.cs-panel .caption{font-size:13px}
+.cs-panel .learned{grid-template-columns:1fr;gap:28px}
+.cs-panel .learned h3{font-size:16px}
+.cs-panel .role h3{font-size:20px;line-height:1.1;letter-spacing:0}
+/* hero bento: 4px corners (tiles have inline 12px, video 10px) */
+.cs-panel .ts-hero-stage .ts-media{border-radius:4px !important}
+.cs-panel .ts-hero-stage .ts-media video{border-radius:3px !important}
+/* single reading column: side-by-side blocks stack */
+.cs-panel .hero-row{flex-direction:column;align-items:stretch;gap:24px;margin:24px 0 0}
+.cs-panel .title-row h1{flex:1 1 auto}
+.cs-panel .title-meta{flex:none;min-width:0}
+.cs-panel #overview > .lead{margin-top:8px;color:var(--body)}
+.cs-panel .hero-row .hero-art{flex:none;width:100%}
+.cs-panel .hero-meta{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:16px 32px}
+.cs-panel .hero-meta .hero-logo{display:none}
+.cs-panel .facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 32px;width:100%}
+.cs-panel .decision{grid-template-columns:1fr;gap:24px;margin-top:72px}
+.cs-panel .test,.cs-panel .walk{grid-template-columns:1fr}
+.cs-panel .impact-row{flex-direction:column}
+.cs-panel .impact-row iframe{flex:none;width:100%}
+@media (max-width: 640px){ .cs-panel h1{font-size:24px} }
+
+/* TLDR + My role */
+.cs-panel #tldr .prose,.cs-panel #my-role .prose{margin-top:16px}
+/* TLDR: four screens of the flow on a full-width grey panel */
+.tldr-screens{display:grid;grid-template-columns:repeat(4,120px);justify-content:center;gap:24px;margin-top:24px;padding:72px 40px;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px} /* same as the bento tiles */
+/* newer phone frame, sampled from the hero mockup: black bezel, titanium band with a light inner edge */
+.tldr-screens img{width:100%;height:auto;aspect-ratio:402/874;object-fit:cover;object-position:top;box-sizing:border-box;border:3px solid #000;border-radius:18px;background:#000;box-shadow:0 0 0 1px #c4c8bf,0 0 0 2.5px #70766a,0 0 0 3px #4f5447}
+@media (max-width: 640px){ .tldr-screens{grid-template-columns:repeat(2,120px);gap:24px;padding:24px} }
+.cs-panel #tldr .tldr-screens + .prose{margin-top:32px}
+/* problem: bigger photos, narrower paragraph */
+@media (min-width: 901px){ .cs-panel .problem-row{grid-template-columns:432px minmax(0,1fr);gap:0} } /* photo block has its own empty edge on the right, so no extra gap */
+.tldr-actions{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:24px}
+/* same as the homepage "send wish" button; arrow is the hand-drawn one next to LinkedIn */
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:0;background:#343434;font-family:var(--helvetica-neue);font-weight:400;font-size:14px;line-height:normal;letter-spacing:-0.42px;color:#fff;text-decoration:none;transition:background .2s ease}
+.btn-primary:hover{background:#1f1f1f}
+.btn-primary .hd-arrow{width:7px;height:6.6px;overflow:visible}
+/* on hover the arrow redraws itself, shaft then head, like the homepage icons */
+.btn-primary:hover .hd-arrow path{stroke-dasharray:1;animation:icon-draw .22s linear both}
+.btn-primary:hover .hd-arrow path + path{animation-duration:.28s;animation-delay:.22s}
+@media (prefers-reduced-motion: reduce){ .btn-primary:hover .hd-arrow path{animation:none} }
+.btn-quiet{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1.2;color:var(--text-muted);text-decoration:none;transition:color .15s}
+.btn-quiet:hover{color:var(--text-strong)}
+.btn-primary:focus-visible,.btn-quiet:focus-visible{outline:2px solid var(--ts);outline-offset:2px}
+.owned{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:6px;list-style:none}
+.owned li{position:relative}
+.owned li::before{content:"–";position:absolute;left:-16px}
+
+/* Key findings: heading + three cards styled like the bento tiles */
+.cs-panel .findings{margin-top:96px}
+.cs-panel .findings .prose{margin-top:16px}
+/* box size after leifcaratiquit.com/mellow: square cards, 24px gaps, 24px padding, text centred */
+.finding-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0.937%;row-gap:8px;margin-top:24px} /* same gap as the bento tiles (0.937% of the width, about 7px) */
+.finding-card{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(50% - 36px) 24px 24px;text-align:center;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+/* text sizes after cherryhu.com/loom insight cards: 16/20.8 title, 14/21.56 body */
+.cs-panel .finding-card h3{font-size:16px;line-height:20.8px}
+.finding-card p{margin-top:8px;font-size:14px;line-height:21.56px;color:var(--body)}
+@media (max-width: 640px){ .finding-cards{grid-template-columns:1fr} .finding-card{aspect-ratio:auto;min-height:0;padding:32px 24px} }
+
+/* Design opportunity: eyebrow outside, question inside a box styled like the TLDR phone panel */
+.cs-panel .opportunity{margin-top:96px}
+.cs-panel .opportunity .hmw{margin-top:0;display:flex;align-items:center;justify-content:center;padding:72px 40px;text-align:center;background:#f8f8f8;border:0;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.cs-panel .opportunity .hmw p{max-width:605px}
+@media (max-width: 640px){ .cs-panel .opportunity .hmw{padding:40px 24px} }
+
+/* Key design decisions: heading, line, and a looping clip in a box styled like the TLDR panel */
+.cs-panel .kdd{margin-top:96px}
+#solution{scroll-margin-top:120px} /* land like the sections: 24px scroll margin + 96px section padding above the eyebrow */
+.cs-panel .kdd .prose{margin-top:8px}
+.kdd-media{margin-top:24px;overflow:hidden;background:#f9f9f9;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.kdd-media video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.cs-panel .kdd .kdd-next{margin-top:72px}
+
+/* "Know before you go": a gentle zoom made in CSS. The phone uses the same frame as the TLDR phones and is
+   sized like the phones in the walkthrough clips (~160px wide in the 760px box). Positions are in cqw of the
+   16:9 box so the framing holds at any width. rest: whole phone · pills: the three status pills · notes: the two pink notes */
+.kdd-zoom{position:relative;aspect-ratio:16/9;overflow:hidden;container-type:inline-size}
+.kdd-phone{position:absolute;left:0;top:0;width:21.05cqw;transform-origin:0 0;transform:translate(39.08cqw,4.87cqw) scale(1);will-change:transform;border:3px solid #000;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #c4c8bf,0 0 0 2.5px #70766a,0 0 0 3px #4f5447}
+.kdd-phone img{display:block;width:100%;height:auto;border-radius:21px}
+.kdd-zoom.play .kdd-phone{animation:kdd-zoom 6s linear infinite}
+/* eased like the walkthrough clips: quick zoom-in that settles (ease-out, ~0.9s), smooth pan and zoom-out (ease-in-out) */
+@keyframes kdd-zoom{
+  0%,10%{transform:translate(39.08cqw,4.87cqw) scale(1);animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  25%,40%{transform:translate(33.47cqw,8.03cqw) scale(1.6);animation-timing-function:cubic-bezier(.45,0,.25,1)}
+  55%,71.67%{transform:translate(32.51cqw,-4.71cqw) scale(1.6);animation-timing-function:cubic-bezier(.45,0,.25,1)}
+  86.67%,100%{transform:translate(39.08cqw,4.87cqw) scale(1)}
+}
+@media (prefers-reduced-motion: reduce){ .kdd-zoom.play .kdd-phone{animation:none} }
+
+/* Design process: challenge label, heading, image in a box styled like the TLDR panel, then body text */
+.challenge-no{margin-bottom:6px;font-size:12px;line-height:16px;color:var(--text-muted)}
+.process-media{margin-top:24px;overflow:hidden;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.process-media{padding:32px 0}
+.process-media img{display:block;width:60%;height:auto;margin:0 auto}
+.cs-panel #process .prose{margin-top:24px}
+.cs-panel #process > .eyebrow{margin-bottom:32px}
+.cs-panel #process .process-media + .prose{margin-top:16px} /* caption under the box, like What we changed */
+.challenge-next{margin-top:72px}
+/* Challenge 02: early vs final side by side, phones framed like the TLDR phones */
+.process-media.compare{display:flex;justify-content:center;gap:64px;padding:48px 24px}
+.compare figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.compare figcaption{font-family:var(--sans);font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+.process-media.compare img{width:170px;margin:0;aspect-ratio:402/874;object-fit:cover;object-position:top;box-sizing:border-box;border:3px solid #000;border-radius:24px;background:#000;box-shadow:0 0 0 1px #c4c8bf,0 0 0 2.5px #70766a,0 0 0 3px #4f5447}
+@media (max-width: 640px){ .process-media.compare{gap:24px} .process-media.compare img{width:130px;border-radius:19px} }
+.compare .phones{display:flex;gap:12px}
+.process-media.compare.flow{gap:48px}
+.process-media.compare.flow img{width:120px;border-radius:18px}
+@media (max-width: 640px){ .process-media.compare.flow{flex-direction:column;align-items:center} .process-media.compare.flow img{width:88px;border-radius:14px} }
+
+
+
+/* Usability testing */
+.cs-panel #usability .prose{margin-top:8px}
+.ut-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0.937%;margin-top:24px}
+.ut-fact{padding:24px;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.ut-fact b{display:block;margin-bottom:6px;font-family:var(--helvetica-neue);font-weight:400;font-size:40px;line-height:1;letter-spacing:-0.03em;color:var(--text-strong)}
+.ut-fact p{font-size:14px;line-height:21.5px;color:var(--body)}
+.ut-fact .ut-label{margin-bottom:6px;font-family:var(--sans);font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+.ut-findings{margin-top:24px}
+.cs-panel #usability .ut-changed{margin-top:72px}
+.cs-panel #usability .process-media{margin-top:24px}
+.cs-panel #usability .process-media + .prose{margin-top:16px}
+.cs-panel #usability .prose + .process-media{margin-top:56px} /* more room between the two before/after pairs */
+.cs-panel #usability .ut-changed + .prose + .process-media{margin-top:24px}
+@media (max-width: 640px){ .ut-facts{grid-template-columns:1fr;row-gap:8px} }
+/* Outcomes: two showcase photos side by side, same ~7px gap and 4px corners as the bento */
+.outcome-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0.937%;margin-top:24px}
+.outcome-photos img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.op-crop{overflow:hidden;border-radius:4px} /* lets a photo be zoomed/shifted inside its frame */
+.cs-panel #outcomes .prose{margin-top:8px}
+@media (max-width: 640px){ .outcome-photos{grid-template-columns:1fr;row-gap:8px} }
+.reflect-photo{margin-top:24px}
+.reflect-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.cs-panel #reflections .prose{margin-top:8px}/* Explore more: homepage cards, two across */
+.explore-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin-top:0}
+.explore .card{text-decoration:none}
+.cs-panel .explore .title{font-size:15px;line-height:1.35;letter-spacing:-0.3px;max-width:none;white-space:normal}
+.explore .meta{color:#a6a6a6}
+@media (max-width: 640px){ .explore-cards{grid-template-columns:1fr;row-gap:32px} }
+/* contents links glide to their section instead of jumping */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+/* beleaf-only additions on the shared layout */
+/* phone frame around each recording; the recording is zoomed in a little so its light edge lines stay hidden */
+.tl-phone{aspect-ratio:402/874;overflow:hidden;box-sizing:border-box;border:3px solid #000;border-radius:18px;background:#000;box-shadow:0 0 0 1px #c4c8bf,0 0 0 2.5px #70766a,0 0 0 3px #4f5447}
+.tl-phone video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.kdd-media.dark{background:#111}
+.kdd-media.dark video{aspect-ratio:auto;height:auto} /* box takes the video's own shape, so no black side bars */
+/* Interactive circuit: invisible hotspots over the diagram (positions are % of the 900x594 image) */
+.circuit-box{padding:56px 24px 48px}
+.circuit{position:relative;max-width:500px;margin:0 auto}
+.circuit > img,.circuit-art{display:block;width:100%;height:auto}
+.part.buzzer{border-radius:50%}
+.part{position:absolute;padding:0;border:0;border-radius:6px;background:transparent;cursor:pointer;outline:1.5px solid transparent;outline-offset:2px;transition:outline-color .2s ease,box-shadow .2s ease}
+/* stacking: Simulate button (0) < breadboard (1) < the parts sitting on it (2), so every part stays hoverable
+   and the breadboard's card still opens on top of the button */
+.part.board{z-index:1} .part:not(.board){z-index:2}
+.part:hover,.part:focus-visible,.part.lit{outline:2px solid #8ec9f0;background:rgba(142,201,240,.16);box-shadow:0 0 18px 4px rgba(142,201,240,.55)}
+.part .tip{position:absolute;left:50%;bottom:calc(100% + 10px);z-index:3;width:200px;padding:10px 12px;border-radius:4px;background:#fff;outline:1px solid #ececec;box-shadow:0 6px 18px rgba(0,0,0,.12);font-size:13px;line-height:1.4;text-align:left;color:var(--text-muted);opacity:0;transform:translate(-50%,4px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.part .tip b{display:block;margin-bottom:2px;font-family:var(--helvetica-neue);font-weight:400;font-size:14px;color:var(--text-strong)}
+.part:hover .tip,.part:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+.part.board .tip{bottom:auto;top:calc(100% + 10px)}
+.waves{position:absolute;inset:0;pointer-events:none}
+.waves i{position:absolute;inset:0;border:1.5px solid #f5c542;border-radius:50%;opacity:0}
+.buzzer.ring .waves i{animation:ring .9s ease-out infinite}
+.buzzer.ring .waves i:nth-child(2){animation-delay:.3s} .buzzer.ring .waves i:nth-child(3){animation-delay:.6s}
+@keyframes ring{from{transform:scale(.9);opacity:.9}to{transform:scale(2.2);opacity:0}}
+.circuit-bar{display:flex;align-items:center;justify-content:center;margin-top:36px}
+.circuit-status{font-size:13px;line-height:1.4;text-align:center;color:var(--text-muted)}
+/* breadboard right edge = x 810 of the 10–820 viewBox (1.2% in from the right); black wire bottom = y 538 of 105–550 (2.7% up) */
+.sim-btn{position:absolute;right:1.2%;bottom:2.7%;z-index:0;border:0;cursor:pointer}
+.sim-btn:disabled{opacity:.85;cursor:default}
+/* hand-drawn click icon; redraws itself on hover like the other hand-drawn arrows */
+.click-ic{width:18px;height:18px;margin-right:-1px;overflow:visible;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.sim-btn:hover .click-ic path{stroke-dasharray:1;animation:icon-draw .35s linear both}
+.sim-btn:hover .click-ic path + path{animation-duration:.12s;animation-delay:.35s}
+.sim-btn:hover .click-ic path + path + path{animation-delay:.45s}
+.sim-btn:hover .click-ic path + path + path + path{animation-delay:.55s}
+@media (prefers-reduced-motion: reduce){ .sim-btn:hover .click-ic path{animation:none} }
+@media (prefers-reduced-motion: reduce){ .buzzer.ring .waves i{animation:none;opacity:.6;transform:scale(1.4)} .part .tip{transition:none} }
+@media (max-width: 640px){ .part .tip{width:160px} .circuit-bar{flex-direction:column;gap:10px} }
+.finding-cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.finding-cards.four .finding-card{padding:calc(50% - 47px) 16px 16px}
+.finding-cards.three{margin-top:24px}
+/* Challenge 03: HC-06 vs HC-05 */
+#process .process-media.hc-vs{display:flex;align-items:center;justify-content:center;gap:56px;padding:48px 24px}
+.hc-vs figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+/* same label style as the other image labels in this case study (Home / Calendar) */
+.hc-vs figcaption{font-family:var(--sans);font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+#process .process-media.hc-vs figure img{width:auto;max-width:none;height:150px;margin:0;border-radius:0}
+.hc-vs figure{flex:none}
+.hc-vs .vs{margin-top:24px;font-family:var(--sans);font-size:11px;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+@media (max-width: 640px){ #process .process-media.hc-vs{gap:24px} #process .process-media.hc-vs figure img{height:140px} }
+/* Challenge 01 conditions: shorter boxes, text centred top to bottom */
+.finding-cards.three .finding-card{aspect-ratio:auto;height:136px;padding:24px;justify-content:center}
+/* Problem cards with the hand-drawn illustrations: drawing on top, text under it */
+/* Problem: drawing in a square tile (bento style), body-text caption under the tile.
+   multiply drops the drawings' white backing into the tile grey. */
+.problem-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0.937%;row-gap:24px;margin-top:24px}
+.problem-cards figure{margin:0}
+.problem-cards .tile{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:16px;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.problem-cards img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.problem-cards figcaption{margin-top:10px;padding-right:20px;font-size:13px;line-height:1.4;color:var(--text-muted)} /* same as .caption; right padding keeps neighbouring captions well apart */
+@media (max-width: 900px){ .problem-cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* Design opportunity flip cards: same squares + captions as the problem cards above.
+   The square flips (problem drawing -> response placeholder) and the caption cross-fades, once the card passes ~60% of the screen. */
+.cs-panel .opportunity .prose{margin-top:8px}
+.flip{perspective:900px}
+.flip-in{position:relative;aspect-ratio:1/1;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.face.back{transform:rotateY(180deg)}
+.face .ph{width:100%;aspect-ratio:956/688;border-radius:4px;background:var(--ph)}
+/* Problem -> Design opportunity: the block pins while you scroll through it (its height is the scroll distance).
+   JS sets --p (0..1); the text swaps around the middle and the cards flip one by one after it. */
+.story::after{content:"";display:block;height:500px} /* spacer: the block stays pinned for this much scrolling */
+.story-pin{position:sticky;top:max(96px,calc(50vh - 230px))}
+.story-heads{display:grid}
+.story-head{grid-area:1/1;transition:opacity .5s ease,transform .5s ease}
+.story-head .prose{margin-top:8px}
+.story-head.is-b{opacity:0;transform:translateY(8px);pointer-events:none}
+.story.swap .story-head.is-a{opacity:0;transform:translateY(-8px);pointer-events:none}
+.story.swap .story-head.is-b{opacity:1;transform:none;pointer-events:auto}
+#opportunity{scroll-margin-top:120px}
+@media (prefers-reduced-motion: reduce){ .story-head{transition:none} }
+.flip figcaption{display:grid}
+.flip figcaption span{grid-area:1/1;transition:opacity .4s ease .2s}
+.flip .cap-back,.flip.on .cap-front{opacity:0}
+.flip.on .cap-back{opacity:1}
+@media (prefers-reduced-motion: reduce){ .flip-in,.flip figcaption span{transition:none} }
+.cs-panel #problem > .prose{margin-top:8px}
+.finding-cards.four .finding-card.art{aspect-ratio:auto;justify-content:flex-start;padding:16px 16px 24px}
+.finding-card.art img{display:block;width:100%;height:auto;aspect-ratio:956/688;object-fit:contain;margin-bottom:12px}
+#process .process-media:not(.compare){padding:32px 0}
+#process .process-media:not(.compare) img{width:60%;margin:0 auto;display:block;border-radius:4px}
+.cs-panel #process .finding-cards + .prose{margin-top:16px}
+.process-media.tryon{display:flex;justify-content:center;align-items:flex-end;gap:24px;padding:48px 24px}
+.process-media.tryon img{height:150px;width:auto;margin:0} /* margin:0 overrides the shared "margin:0 auto" that was spreading them apart */
+.cs-panel #outcomes .process-media + .prose{margin-top:16px}
+.cs-panel #usability .ut-points{margin-top:16px}
+@media (max-width: 900px){ .finding-cards.four{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:7px} }
+@media (max-width: 640px){ .process-media.tryon{flex-wrap:wrap} .process-media.tryon img{height:180px} }
 </style>
 </head>
 <body>
-<a class="logo-stamp" href="./" aria-label="Home"><img src="assets/logo-stamp.png" alt=""></a>
 
-<nav class="cs-nav" aria-label="Case study sections">
+
+<div class="page">
+  <aside class="side">
+    <div class="toc">
+      <a class="logo toc-home" href="./" aria-label="Home"><img src="assets/logo-stamp.png" alt=""></a>
+      <nav class="cs-nav" aria-label="Case study sections">
   <a href="#overview"><i></i><span>overview</span></a>
-  <a href="#why"><i></i><span>why</span></a>
+  <a href="#tldr"><i></i><span>tldr</span></a>
+  <a href="#my-role"><i></i><span>my role</span></a>
   <a href="#problem"><i></i><span>problem</span></a>
-  <a href="#direction"><i></i><span>direction</span></a>
-  <a href="#system"><i></i><span>wearable system</span></a>
-  <a href="#app"><i></i><span>companion app</span></a>
-  <a href="#testing"><i></i><span>debugging &amp; testing</span></a>
-  <a href="#outcome"><i></i><span>outcome</span></a>
+  <a href="#solution"><i></i><span>design decisions</span></a>
+  <a href="#process"><i></i><span>design process</span></a>
+  <a href="#usability"><i></i><span>testing</span></a>
+  <a href="#outcomes"><i></i><span>outcomes</span></a>
+  <a href="#reflections"><i></i><span>reflections</span></a>
 </nav>
+    </div>
+  </aside>
 
+  <div class="cs-panel">
 <main class="cs">
 
-<!-- 01 · Hero -->
+<!-- Overview -->
 <header id="overview" class="cs-section" style="padding-top:0">
-  <div class="hero-row">
-    <div class="hero-art"><div style="position: relative; width: 100%; aspect-ratio: 747 / 470; container-type: inline-size; overflow: hidden"><div class="ts-media" style="position: absolute; left: 0; top: 0; width: 21.553cqw; height: 16.867cqw; background: #F8F8F8; border-radius: 12px"><img src="assets/beleaf/hero-1.png" alt="BELEAF circuit diagram" style="position: absolute; left: 9.94%; top: 16.67%; width: 79.5%; height: 67.46%; object-fit: contain"></div><div class="ts-media" style="position: absolute; left: 23.293cqw; top: 0; width: 21.553cqw; height: 16.867cqw; background: #F8F8F8; border-radius: 12px"><img src="assets/beleaf/hero-2.png" alt="Arduino and wiring inside the wearable housing" style="position: absolute; left: 13.66%; top: 16.67%; width: 72.05%; height: 66.67%; border-radius: 4px; object-fit: contain"></div><div class="ts-media" style="position: absolute; left: 0; top: 18.608cqw; width: 44.712cqw; height: 44.311cqw; background: #F8F8F8; border-radius: 12px"><img src="assets/beleaf/hero-phone-1.png" alt="Companion app home screen, Figma design" style="position: absolute; left: 17.66%; top: 15.71%; width: 31.44%; height: 68.58%; border-radius: 13px; object-fit: contain"><img src="assets/beleaf/hero-phone-2.png" alt="Companion app calendar screen, Figma design" style="position: absolute; left: 51.5%; top: 16.31%; width: 30.84%; height: 67.37%; border-radius: 13px; object-fit: contain"></div><div class="ts-media" style="position: absolute; left: 46.319cqw; top: 0; width: 53.681cqw; height: 29.853cqw; border-radius: 12px; overflow: hidden; background: #111" data-vt="beleaf"><video src="assets/beleaf.mp4" autoplay muted loop playsinline preload="auto" aria-label="Detection code running during a sensor test" style="width: 100%; height: 100%; object-fit: cover"></video></div><div class="ts-media" style="position: absolute; left: 46.319cqw; top: 31.593cqw; width: 53.681cqw; height: 31.325cqw; border-radius: 12px; overflow: hidden; background: #111"><video src="assets/beleaf/app-demo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Basic functional demo of the prototype" style="width: 100%; height: 100%; object-fit: cover"></video></div></div></div>
-    <div class="hero-meta">
-      <div class="wordmark"><img src="assets/beleaf/logo-icon.png" alt=""><span>BELEAF</span></div>
-      <dl class="facts">
-        <div><dt>Timeline</dt><dd>1 week</dd></div>
-        <div><dt>Team</dt><dd>Just the 2 of us</dd></div>
-        <div><dt>My focus</dt><dd>Companion app UI/UX</dd></div>
-        <div><dt>Tools</dt><dd>Python, Arduino (C++), MIT App Inventor, Figma</dd></div>
-        <div><dt>Hardware</dt><dd>MPU-6050, piezo buzzer, HC-06 Bluetooth</dd></div>
-      </dl>
-    </div>
-  </div>
-
+  <p class="eyebrow">beleaf’23</p>
   <div class="title-row">
-    <h1>Exploring a wearable to help close the gap after a fall</h1>
-    <div class="title-meta"><button class="role-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="role-pop" aria-label="What I owned on this project"><span class="ic"><svg width="20" height="18" viewBox="0 0 14.2514 12.8232" fill="none" aria-hidden="true"><path d="M0.5 5.62379C0.975428 5.62332 1.89582 5.54895 2.63547 5.2649" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.63547 5.2649C2.89551 5.16503 3.13321 5.03925 3.32138 4.88165C4.17686 4.16516 4.58113 2.96729 4.86437 2.12396C5.07364 1.50083 4.94675 0.998223 4.78062 0.696345C4.61966 0.403862 4.0791 0.496185 3.55765 0.603515C2.9262 0.733489 2.54609 1.5098 2.2794 2.09225C1.97174 2.76419 2.13541 3.69004 2.41175 4.70102C2.46791 4.90648 2.54412 5.09366 2.63547 5.2649Z" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.63547 5.2649C3.01381 5.97412 3.6519 6.40992 4.20105 6.73848C4.85861 7.13189 5.75393 6.9488 6.71951 6.69175C7.2482 6.55101 7.69852 6.20827 8.09339 5.77468" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.09339 5.77468C8.61849 5.19807 9.04556 4.46079 9.42852 3.82418C9.89596 3.04714 9.88336 2.12394 9.69144 1.5309C9.61136 1.28345 9.22378 1.41188 9.05243 1.4435C8.65357 1.51712 8.33606 2.00425 8.03216 2.51801C7.72323 3.04028 7.78025 4.40053 7.90012 5.34486C7.92092 5.50877 7.99076 5.64986 8.09339 5.77468Z" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.09339 5.77468C8.33758 6.07169 8.76743 6.27653 9.16407 6.47716C9.80393 6.8008 10.9914 6.79564 11.8606 6.71479C12.4057 6.43626 12.8713 6.01315 13.514 5.17956C13.6432 4.99651 13.6964 4.90493 13.7513 4.81058" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.996806 9.86932C1.0001 9.8726 1.00338 9.87589 1.03267 9.83753C1.06195 9.79917 1.11713 9.71905 1.11134 9.64584C1.10554 9.57263 1.0371 9.50875 0.882332 9.44293" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.8393 9.3561C11.8364 9.3561 11.8505 9.34088 11.878 9.30942" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.878 9.30942C11.9078 9.27528 11.9533 9.22199 12.0097 9.14828C12.0607 9.08162 12.0466 8.99033 12.0171 8.98282C11.9876 8.97531 11.9285 9.04535 11.8981 9.12302C11.8745 9.18315 11.8692 9.24658 11.878 9.30942Z" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.878 9.30942C11.8806 9.32777 11.8844 9.34606 11.8892 9.3642C11.9108 9.44452 11.954 9.51944 12.031 9.6053" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.16035 10.8647C6.72892 10.8647 5.79432 10.8906 5.71426 10.9872C5.37531 11.3962 5.67598 12.0053 5.768 12.0817C5.89532 12.1501 6.10395 12.2243 6.33709 12.2894C6.436 12.3131 6.49551 12.3181 6.55683 12.3232" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+    <h1>A wearable fall detection device</h1>
   </div>
-  <p class="lead">A wearable fall-alert concept and companion-app experience exploring how motion sensing and emergency notifications could help caregivers know when an older family member may need assistance.</p>
 
-  <div class="role-pop" id="role-pop" hidden>
-  <div class="role" role="dialog" aria-modal="true" aria-labelledby="role-title" tabindex="-1">
-    <button class="role-x" type="button" aria-label="Close">×</button>
-    <h3 id="role-title">What I owned!
-      <svg class="squiggle" viewBox="0 0 160 10" fill="none" aria-hidden="true" preserveAspectRatio="none"><path d="M2 6.5c14-4 26 2.5 40-1s25-3 39 .5 26 3 40-.5 24-3 37 0" pathLength="1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </h3>
-    <ul>
-      <li style="--i:0"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Designed the companion app’s screens and flows in Figma</span></li>
-      <li style="--i:1"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Interviewed <b>6</b> caregivers and family members with my partner</span></li>
-      <li style="--i:2"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Built, wired, and debugged the wearable together</span></li>
-      <li style="--i:3"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tested the alert flow end to end, from sensor to text</span></li>
-    </ul>
-    <p class="aside" style="--i:4"><span>team of two ~</span> We contributed equally across the whole project. My primary focus was the companion app’s UI/UX.</p>
-  </div>
+  <div class="hero-row">
+    <div class="hero-art"><div class="ts-stage ts-hero-stage" style="position: relative; width: 100%; aspect-ratio: 747 / 470; container-type: inline-size; overflow: hidden"><div class="ts-media" style="position: absolute; left: 0; top: 0; width: 21.553cqw; height: 16.867cqw; background: #F8F8F8; border-radius: 12px"><img src="assets/beleaf/hero-1.png" alt="BELEAF circuit diagram" style="position: absolute; left: 9.94%; top: 16.67%; width: 79.5%; height: 67.46%; object-fit: contain"></div><div class="ts-media" style="position: absolute; left: 23.293cqw; top: 0; width: 21.553cqw; height: 16.867cqw; background: #F8F8F8; border-radius: 12px"><img src="assets/beleaf/hero-2.png" alt="Arduino and wiring inside the wearable housing" style="position: absolute; left: 13.66%; top: 16.67%; width: 72.05%; height: 66.67%; border-radius: 4px; object-fit: contain"></div><div class="ts-media" style="position: absolute; left: 0; top: 18.608cqw; width: 44.712cqw; height: 44.311cqw; background: #F8F8F8; border-radius: 12px"><img src="assets/beleaf/hero-phone-1.png" alt="Companion app home screen, Figma design" style="position: absolute; left: 17.66%; top: 15.71%; width: 31.44%; height: 68.58%; border-radius: 13px; object-fit: contain"><img src="assets/beleaf/hero-phone-2.png" alt="Companion app calendar screen, Figma design" style="position: absolute; left: 51.5%; top: 16.31%; width: 30.84%; height: 67.37%; border-radius: 13px; object-fit: contain"></div><div class="ts-media" style="position: absolute; left: 46.319cqw; top: 0; width: 53.681cqw; height: 29.853cqw; border-radius: 12px; overflow: hidden; background: #111" data-vt="beleaf"><video src="assets/beleaf.mp4" autoplay muted loop playsinline preload="auto" aria-label="Detection code running during a sensor test" style="width: 100%; height: 100%; object-fit: cover"></video></div><div class="ts-media" style="position: absolute; left: 46.319cqw; top: 31.593cqw; width: 53.681cqw; height: 31.325cqw; border-radius: 12px; overflow: hidden; background: #111"><video src="assets/beleaf/app-demo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Basic functional demo of the prototype" style="width: 100%; height: 100%; object-fit: cover"></video></div></div></div>
+    <div class="hero-meta">
+      <dl class="facts">
+      <div><dt>Timeline</dt><dd>1 week</dd></div>
+      <div><dt>Team</dt><dd>2 designers</dd></div>
+      <div><dt>My role</dt><dd>Companion app UI/UX</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Arduino (C++), Python,<br>MIT App Inventor</dd></div>
+    </dl>
+    </div>
   </div>
 </header>
 
-<!-- 02 · Why -->
-<section id="why" class="cs-section">
-  <p class="eyebrow">Why I started this project</p>
-  <h2>It started with my grandmother.</h2>
-  <div class="why-row">
-    <div class="prose">
-      <p>My grandmother fell in her backyard. What stayed with me wasn’t the fall itself. It was the time between the fall and someone finding out, when she needed help but no one knew yet.</p>
-      <p>I wanted to explore whether a simple wearable could help close that gap <strong>without making older adults feel monitored or less independent.</strong></p>
-    </div>
-    <figure class="gap-card" style="margin:0" aria-label="Timeline: a fall happens, then a gap, then someone finds out">
-      <div class="gap-line">
-        <div class="gap-dot"><i></i>A fall happens</div>
-        <div class="gap-span"><span class="gap-label">the gap</span></div>
-        <div class="gap-dot fin"><i></i>Someone finds out</div>
-      </div>
-      <p class="gap-q">Could a wearable make that stretch of time shorter?</p>
-    </figure>
+<!-- TLDR -->
+<section id="tldr" class="cs-section">
+  <p class="eyebrow">TLDR</p>
+  <h2>I designed a wearable fall detection device and companion app, built to give seniors immediate help and families peace of mind</h2>
+  <div class="tldr-screens">
+    <div class="tl-phone"><video src="assets/beleaf/onboarding.mov" autoplay muted loop playsinline preload="metadata" aria-label="Onboarding, one task per screen"></video></div>
+    <div class="tl-phone"><video src="assets/beleaf/sos.mov" autoplay muted loop playsinline preload="metadata" aria-label="Emergency SOS"></video></div>
+    <div class="tl-phone"><video src="assets/beleaf/profile.mov" autoplay muted loop playsinline preload="metadata" aria-label="Profile and emergency contacts"></video></div>
+    <div class="tl-phone"><video src="assets/beleaf/calendar.mov" autoplay muted loop playsinline preload="metadata" aria-label="Calendar reminders"></video></div>
+  </div>
+  <div class="prose">
+    <p>My grandmother fell in her backyard, and what stayed with me was the time before anyone knew. beleaf explores how a motion-sensing wearable could close that gap by alerting a chosen contact, without making older adults feel monitored.</p>
+  </div>
+  <div class="tldr-actions">
+    <a class="btn-primary" href="#solution">Skip to solution <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
-<!-- 03 · Problem -->
+<!-- My role -->
+<section id="my-role" class="cs-section">
+  <p class="eyebrow">My role</p>
+  <h2>I owned the companion app, and built the wearable with my partner</h2>
+  <div class="prose">
+    <ul class="owned">
+      <li>Designed the companion app’s screens and flows in Figma</li>
+      <li>Built, wired, and debugged the wearable together</li>
+      <li>Tested the alert flow end to end, from sensor to text</li>
+    </ul>
+    <p>We were a team of two and contributed equally across the project. My primary focus was the companion app’s UI/UX.</p>
+  </div>
+</section>
+
+<!-- Problem -->
 <section id="problem" class="cs-section">
-  <p class="eyebrow">Understanding the problem</p>
-  <h2>Safety is not just about detecting a fall. It’s about what happens next.</h2>
-  <p class="lead">We interviewed caregivers and family members about how they look out for older relatives, and where that support breaks down.</p>
-
-  <div class="int-facts">
-    <div><b>6</b><span>interviews with caregivers and family members</span></div>
-    <div><b>4</b><span>themes that came up across conversations</span></div>
-  </div>
-
-  <div class="themes">
-    <div class="theme">
-      <div class="art"><img src="assets/beleaf/problem-1-clean.png" alt="" loading="lazy"></div>
-      <h3>Help can arrive too late</h3>
-      <p>The risk isn’t only the fall. It’s how long someone waits before anyone knows.</p>
-    </div>
-    <div class="theme">
-      <div class="art"><img src="assets/beleaf/problem-2-clean.png" alt="" loading="lazy"></div>
-      <h3>Safety tools can feel intrusive</h3>
-      <p>Devices that feel clinical or watchful risk being left in a drawer.</p>
-    </div>
-    <div class="theme">
-      <div class="art"><img src="assets/beleaf/problem-3-clean.png" alt="" loading="lazy"></div>
-      <h3>Caregivers are left uncertain</h3>
-      <p>Family members can’t always tell whether a relative is okay right now.</p>
-    </div>
-    <div class="theme">
-      <div class="art"><img src="assets/beleaf/problem-4-clean.png" alt="" loading="lazy"></div>
-      <h3>A phone may not be within reach</h3>
-      <p>After a fall, reaching a phone to call for help may not be possible.</p>
+  <!-- Problem -> Design opportunity as one pinned scroll moment: the text cross-fades and the same four cards flip in place -->
+  <div class="story">
+    <div class="story-pin">
+      <div class="story-heads">
+        <div class="story-head is-a">
+          <p class="eyebrow">The problem</p>
+          <h2 class="wide">The danger isn’t only the fall, it’s the wait</h2>
+          <div class="prose"><p>The longer it takes for someone to find out, the riskier a fall becomes. Four problems kept coming up:</p></div>
+        </div>
+        <div class="story-head is-b" id="opportunity">
+          <p class="eyebrow">Design opportunity</p>
+          <h2>What we heard, and how we responded</h2>
+          <div class="prose"><p>Each problem pointed to a response in the wearable or the app.</p></div>
+        </div>
+      </div>
+      <div class="problem-cards flip-cards">
+        <figure class="flip" style="--ph:#f6d9d6"><div class="flip-in"><div class="face front"><img src="assets/beleaf/problem-1-clean.png" alt=""></div><div class="face back"><div class="ph" aria-hidden="true"></div></div></div><figcaption><span class="cap-front">Emergency support arrives too late</span><span class="cap-back">Automatic motion sensing</span></figcaption></figure>
+        <figure class="flip" style="--ph:#dbe7f2"><div class="flip-in"><div class="face front"><img src="assets/beleaf/problem-2-clean.png" alt=""></div><div class="face back"><div class="ph" aria-hidden="true"></div></div></div><figcaption><span class="cap-front">Safety systems feel clinical or intrusive</span><span class="cap-back">A wearable that asks for nothing</span></figcaption></figure>
+        <figure class="flip" style="--ph:#f3e3f0"><div class="flip-in"><div class="face front"><img src="assets/beleaf/problem-3-clean.png" alt=""></div><div class="face back"><div class="ph" aria-hidden="true"></div></div></div><figcaption><span class="cap-front">Caregivers struggle with uncertainty</span><span class="cap-back">A text to a chosen contact</span></figcaption></figure>
+        <figure class="flip" style="--ph:#dfe9d5"><div class="flip-in"><div class="face front"><img src="assets/beleaf/problem-4-clean.png" alt=""></div><div class="face back"><div class="ph" aria-hidden="true"></div></div></div><figcaption><span class="cap-front">Response delayed if phone isn’t nearby</span><span class="cap-back">Detection and an alert on the wearable</span></figcaption></figure>
+      </div>
     </div>
   </div>
 
-  <div class="note" style="margin-top:24px">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#6BADDB" stroke-width="1.3"/><path d="M8 7v4.2M8 4.6v.1" stroke="#6BADDB" stroke-width="1.5" stroke-linecap="round"/></svg>
-    <p><b>Research limitation.</b> We spoke with caregivers and family members, not older adults themselves. These themes are synthesized from those conversations, and validating the experience directly with older adults is still a next step.</p>
+  <div class="kdd" id="solution">
+    <p class="eyebrow">Key design decisions</p>
+    <h2>Detect falls automatically</h2>
+    <div class="prose"><p>A motion sensor watches for falls, so an alert doesn’t depend on the person asking for help.</p></div>
+    <div class="kdd-media dark">
+      <video src="assets/beleaf.mp4" muted loop playsinline preload="metadata" data-loop-start="0" data-loop-end="999" aria-label="Detection code running during a simulated fall-like movement"></video>
+    </div>
+
+    <h2 class="kdd-next">Alert on the device itself</h2>
+    <div class="prose"><p>A buzzer on the wearable sounds right away, with no phone in hand needed.</p></div>
+    <!-- Interactive circuit: hover (or tab to) a part to see what it does; click the buzzer to hear it; simulate a fall to light the path -->
+    <div class="process-media circuit-box">
+      <div class="circuit">
+        <!-- Clean drawing of the circuit (no notes, transparent background). viewBox is cropped to the drawing (x 10–820, y 105–550); hotspot positions below are % of it. -->
+        <svg class="circuit-art" viewBox="10 105 810 445" role="img" aria-label="Circuit: an Arduino Uno wired through a breadboard to an MPU-6050 motion sensor, a piezo buzzer, and an HC-06 Bluetooth module">
+          <defs>
+            <pattern id="holes" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" fill="#c9c9c3"/></pattern>
+            <pattern id="pins" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="5" height="5" fill="#3a3a3a"/></pattern>
+          </defs>
+          <!-- breadboard -->
+          <rect x="430" y="170" width="380" height="250" rx="8" fill="#f2f2ee" stroke="#d6d6cf" stroke-width="2"/>
+          <line x1="446" y1="186" x2="794" y2="186" stroke="#e0565b" stroke-width="2"/><line x1="446" y1="196" x2="794" y2="196" stroke="#4a7fd1" stroke-width="2"/>
+          <line x1="446" y1="394" x2="794" y2="394" stroke="#e0565b" stroke-width="2"/><line x1="446" y1="404" x2="794" y2="404" stroke="#4a7fd1" stroke-width="2"/>
+          <rect x="446" y="206" width="348" height="84" fill="url(#holes)"/><rect x="446" y="300" width="348" height="84" fill="url(#holes)"/>
+          <rect x="446" y="291" width="348" height="8" fill="#e6e6e0"/>
+          <!-- Arduino Uno -->
+          <rect x="22" y="262" width="52" height="40" rx="3" fill="#b9bcc0" stroke="#8d9094" stroke-width="2"/>
+          <rect x="30" y="352" width="44" height="34" rx="4" fill="#2b2b2b"/>
+          <rect x="60" y="200" width="300" height="210" rx="10" fill="#1f73b7"/>
+          <rect x="60" y="200" width="300" height="210" rx="10" fill="none" stroke="#155a91" stroke-width="2"/>
+          <rect x="170" y="206" width="180" height="12" fill="url(#pins)"/><rect x="195" y="392" width="72" height="12" fill="url(#pins)"/><rect x="285" y="392" width="56" height="12" fill="url(#pins)"/>
+          <rect x="190" y="320" width="140" height="26" rx="2" fill="#262626"/>
+          <circle cx="88" cy="226" r="7" fill="#d84a4a" stroke="#a63434" stroke-width="2"/>
+          <circle cx="112" cy="370" r="11" fill="#dfe3e6"/><circle cx="140" cy="370" r="11" fill="#dfe3e6"/>
+          <text x="210" y="290" fill="#fff" font-family="Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="1">UNO</text>
+          <!-- wires (drawn under the parts they plug into) -->
+          <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M215 404 V524 H482 V266" stroke="#e0565b"/>
+            <path d="M232 404 V536 H470 V266" stroke="#3a3a3a"/>
+            <path d="M300 404 V500 H495 V266" stroke="#f0913a"/>
+            <path d="M315 404 V512 H510 V266" stroke="#9a5cc6"/>
+            <path d="M300 206 V150 H628 V205" stroke="#4db06a"/>
+            <path d="M652 205 V168 H790 V194" stroke="#3a3a3a"/>
+            <path d="M330 206 V135 H730 V222" stroke="#f2c230"/>
+            <path d="M342 206 V122 H746 V222" stroke="#36b3b0"/>
+          </g>
+          <!-- MPU-6050 -->
+          <rect x="465" y="214" width="80" height="50" rx="5" fill="#4b4fb8" stroke="#363a92" stroke-width="2"/>
+          <rect x="492" y="226" width="26" height="26" rx="2" fill="#1f1f2a"/>
+          <rect x="470" y="257" width="70" height="6" fill="url(#pins)"/>
+          <!-- piezo buzzer -->
+          <line x1="628" y1="205" x2="628" y2="214" stroke="#9a9a9a" stroke-width="3"/><line x1="652" y1="205" x2="652" y2="214" stroke="#9a9a9a" stroke-width="3"/>
+          <circle cx="640" cy="250" r="38" fill="#1e1e1e"/><circle cx="640" cy="250" r="28" fill="none" stroke="#3a3a3a" stroke-width="2"/><circle cx="640" cy="250" r="5" fill="#d9a73b"/>
+          <!-- HC-06 Bluetooth -->
+          <rect x="718" y="222" width="44" height="116" rx="4" fill="#2d5fae" stroke="#21488a" stroke-width="2"/>
+          <rect x="726" y="236" width="28" height="66" rx="2" fill="#e9eef7"/>
+          <rect x="722" y="222" width="36" height="7" fill="url(#pins)"/>
+        </svg>
+        <button type="button" class="part board" data-part="board" style="left:51.85%;top:14.6%;width:46.9%;height:56.2%"><span class="tip"><b>Breadboard</b>Connects every part. Red wires carry 5V power, black wires complete the circuit.</span></button>
+        <button type="button" class="part" data-part="arduino" style="left:1.5%;top:21.3%;width:41.7%;height:47.2%"><span class="tip"><b>Arduino Uno</b>The brain. It reads the sensor and decides when a fall has happened.</span></button>
+        <button type="button" class="part" data-part="sensor" style="left:55.6%;top:23.1%;width:11%;height:13%"><span class="tip"><b>MPU-6050</b>A gyroscope and accelerometer that read motion and orientation.</span></button>
+        <button type="button" class="part buzzer" data-part="buzzer" style="left:72.6%;top:23.1%;width:10.4%;height:18.9%"><span class="waves" aria-hidden="true"><i></i><i></i><i></i></span><span class="tip"><b>Piezo buzzer</b>Sounds an alarm on the device when a fall is detected. Click to hear it.</span></button>
+        <button type="button" class="part" data-part="bt" style="left:86.8%;top:25.4%;width:6.7%;height:27.9%"><span class="tip"><b>HC-06 Bluetooth</b>Passes the alert to a phone, which texts a chosen contact.</span></button>
+        <!-- sits under the breadboard's right edge, its bottom level with the lowest (black) wire -->
+        <button type="button" class="btn-primary sim-btn" id="sim-fall">Simulate a fall</button>
+      </div>
+      <div class="circuit-bar">
+        <p class="circuit-status" id="sim-status" aria-live="polite">Hover over a part to see what it does, or simulate a fall.</p>
+      </div>
+    </div>
+
+    <h2 class="kdd-next">Notify a chosen contact</h2>
+    <div class="prose"><p>When a fall is detected, a text goes to a number picked ahead of time.</p></div>
+    <div class="kdd-media dark">
+      <video src="assets/beleaf/app-demo.mp4" muted loop playsinline preload="metadata" data-loop-start="0" data-loop-end="999" aria-label="Functional demo: the alert arriving as a text on a phone"></video>
+    </div>
   </div>
 </section>
 
-<!-- 04 · Direction -->
-<section id="direction" class="cs-section">
-  <p class="eyebrow">From insights to product direction</p>
-  <h2>The experience needed to offer support without adding another step in an emergency.</h2>
-  <p class="lead">Each theme pointed to a product response. Together they shaped what the wearable should do on its own, and what the app should handle beforehand.</p>
-
-  <div class="map">
-    <div class="map-head"><span>What we heard</span><span></span><span>How we responded</span></div>
-    <div class="map-row" style="--i:0">
-      <div class="need"><span class="k">01</span>Concern about delayed help</div>
-      <div class="arr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="resp"><div>Explore automatic motion sensing<small>So an alert doesn’t depend on the person asking for help.</small></div></div>
-    </div>
-    <div class="map-row" style="--i:1">
-      <div class="need"><span class="k">02</span>A phone may not be accessible</div>
-      <div class="arr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="resp"><div>Put detection and a local alert in the wearable<small>A buzzer on the device itself, no phone in hand needed.</small></div></div>
-    </div>
-    <div class="map-row" style="--i:2">
-      <div class="need"><span class="k">03</span>Caregiver uncertainty</div>
-      <div class="arr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="resp"><div>Explore a notification to a designated contact<small>Sent to a number chosen ahead of time.</small></div></div>
-    </div>
-    <div class="map-row" style="--i:3">
-      <div class="need"><span class="k">04</span>The need for independence</div>
-      <div class="arr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="resp"><div>Keep the wearable experience simple<small>Setup lives in the app, so the device itself asks for nothing day to day.</small></div></div>
-    </div>
+<!-- Design process -->
+<section id="process" class="cs-section">
+  <p class="eyebrow">Design process</p>
+  <p class="challenge-no">Challenge 01</p>
+  <h2>How do we tell a fall apart from sitting down fast?</h2>
+  <div class="finding-cards three">
+    <div class="finding-card"><h3>Impact</h3><p>A spike in movement.</p></div>
+    <div class="finding-card"><h3>Orientation</h3><p>A shift to lying down.</p></div>
+    <div class="finding-card"><h3>Persistence</h3><p>Holds for 10 seconds or more.</p></div>
   </div>
-</section>
+  <div class="prose"><p><strong>Three conditions, in order.</strong> The code only registers a fall when all three happen, because a false alarm would cost the device people’s trust.</p></div>
 
-<!-- 05 · Wearable system -->
-<section id="system" class="cs-section">
-  <p class="eyebrow">Exploring the wearable system</p>
-  <h2>Turning motion data into an alert.</h2>
-  <p class="lead">Three small components do the work. Here’s the path from a movement to a text on a caregiver’s phone.</p>
-
-  <div class="flow">
-    <div class="node"><span class="k">01</span><h3>Motion sensor</h3><p>Continuously reads movement and orientation.</p><span class="part">MPU-6050</span></div>
-    <div class="node"><span class="k">02</span><h3>Detection in code</h3><p>Checks the readings against fall-like conditions.</p><span class="part">Arduino (C++)</span></div>
-    <div class="node"><span class="k">03</span><h3>Buzzer alert</h3><p>Sounds a local alarm on the device.</p><span class="part">Piezo buzzer</span></div>
-    <div class="node"><span class="k">04</span><h3>Bluetooth handoff</h3><p>Passes the event to a Python script.</p><span class="part">HC-06 + Python</span></div>
-    <div class="node"><span class="k">05</span><h3>Text sent</h3><p>A designated contact is notified.</p><span class="part">Text alert</span></div>
-  </div>
-
-  <div class="sys">
-    <div class="parts">
-      <div><span class="ico"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M6 1v2M10 1v2M6 13v2M10 13v2M1 6h2M1 10h2M13 6h2M13 10h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><h3>MPU-6050</h3><p>Accelerometer and gyroscope that read motion and orientation.</p></div>
-      <div><span class="ico"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6h2.5L9 3v10L5.5 10H3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><h3>Piezo buzzer</h3><p>A local, immediate alarm on the wearable.</p></div>
-      <div><span class="ico"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 5 11 11l-3 2.5v-11L11 5l-6.5 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>HC-06 Bluetooth</h3><p>The link that hands a detected event off to send the alert.</p></div>
-    </div>
-    <figure class="circuit"><img src="assets/beleaf/circuit.png" alt="Annotated circuit diagram: Arduino Uno, breadboard, MPU-6050, piezo buzzer, and HC-06 Bluetooth module" loading="lazy"><figcaption class="caption">Our annotated circuit diagram</figcaption></figure>
-  </div>
-
-  <div class="logic">
-    <div>
-      <h3>How the detection conditions worked</h3>
-      <div class="prose">
-        <p>A quick sit-down and a fall can look alike in raw motion data. So the code only registered a fall when three conditions happened in order. A false alarm would cost the device trust, the same concern caregivers raised.</p>
-      </div>
-    </div>
-    <div>
-      <div class="conds">
-        <div class="cond" id="c-impact"><b>Impact</b><span>A spike in movement</span></div>
-        <div class="cond" id="c-orient"><b>Orientation</b><span>A shift to lying down</span></div>
-        <div class="cond" id="c-hold"><b>Persistence</b><span>Holds for 10s or more</span></div>
-      </div>
-      <p class="result" id="sim-out" aria-live="polite">Pick a scenario to walk through the logic.</p>
-      <div class="sim-btns"><button type="button" data-sim="fall">Walk through a fall</button><button type="button" data-sim="sit">Walk through sitting down fast</button></div>
-      <p class="caption">An illustration of the logic we wrote, not a measured result.</p>
-    </div>
-  </div>
-
-  <div class="demo">
-    <video src="assets/beleaf.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Detection code and a simulated fall-like movement during testing"></video>
-    <div>
-      <span class="tag gray">Basic functional demo</span>
-      <h3 style="margin-top:12px">Testing with simulated movements</h3>
-      <p>We tested basic, simulated fall-like movements. We didn’t formally measure detection accuracy, so this shows the system working, not how reliably it detects real falls.</p>
-    </div>
-  </div>
-
-  <div class="tryit">
-    <div>
-      <span class="tag gray">Test interface</span>
-      <h3 style="margin-top:12px">The screen we actually tested with</h3>
-      <p>To run the demo, we used a bare-bones phone screen to connect over Bluetooth, save a contact number, and turn the device on or off. Here’s an interactive recreation of it. It’s a testing tool, not the companion app designed below.</p>
-    </div>
-    <figure class="tryit-box">
-      <iframe id="app-proto" src="assets/beleaf/app.html" title="Interactive recreation of our basic test interface" loading="lazy"></iframe>
-      <figcaption class="caption">Try it out!</figcaption>
+  <p class="challenge-no challenge-next">Challenge 02</p>
+  <h2>How do we keep the UI intuitive for seniors?</h2>
+  <div class="process-media compare">
+    <figure>
+      <figcaption>Home</figcaption>
+      <img src="assets/beleaf/hero-phone-1.png" alt="Home screen with a large power control and today’s date" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>Calendar</figcaption>
+      <img src="assets/beleaf/hero-phone-2.png" alt="Calendar screen with upcoming appointments" loading="lazy">
     </figure>
   </div>
+  <div class="prose"><p><strong>Setup lives in the app.</strong> Pairing, contacts, and a manual SOS are handled beforehand, so the device asks for nothing day to day and the biggest control is always the easiest to hit.</p></div>
+
+  <p class="challenge-no challenge-next">Challenge 03</p>
+  <h2>How do we get data from the Arduino to a computer?</h2>
+  <!-- HC-06 vs HC-05: cutouts of the two modules, labels set in the site fonts -->
+  <div class="process-media hc-vs">
+    <figure><figcaption>HC-05</figcaption><img src="assets/beleaf/hc-05.png" alt="HC-05 Bluetooth module, the one we planned on but couldn’t get" loading="lazy"></figure>
+    <span class="vs" aria-hidden="true">vs</span>
+    <figure><figcaption>HC-06</figcaption><img src="assets/beleaf/hc-06.png" alt="HC-06 Bluetooth module, the one we used" loading="lazy"></figure>
+  </div>
+  <div class="prose"><p><strong>Research before committing.</strong> We planned around an HC-05 Bluetooth module, but none were in stock, leaving us no way to send data from the Arduino. Digging further, we found the HC-06 was available, and learned to research every part thoroughly before jumping to a plan.</p></div>
 </section>
 
-<!-- 06 · Companion app -->
-<section id="app" class="cs-section">
-  <p class="eyebrow">Designing the companion app</p>
-  <h2>A companion experience for setup and emergency contacts.</h2>
-  <p class="lead">This was my main focus. The wearable should ask for nothing in the moment, so the app handles everything beforehand: pairing, contacts, and a manual SOS. Every screen aims for clarity, speed, and calm in a stressful situation.</p>
+<!-- Testing -->
+<section id="usability" class="cs-section">
+  <p class="eyebrow">Testing</p>
+  <h2>Getting the detection and alert flow to work</h2>
+  <div class="prose"><p>Most of the week went into making the pieces work together. We tested with simulated fall-like movements and found:</p></div>
 
-  <div class="app">
-    <div class="screens" role="group" aria-label="App screens">
-      <button type="button" class="scr" data-v="onboarding" aria-pressed="true"><span class="n">01</span><b>Onboarding</b><span class="d"><span><p>One task per screen instead of one long form, so less tech-confident users aren’t overwhelmed.</p><em>fewer choices at once</em></span></span></button>
-      <button type="button" class="scr" data-v="sos" aria-pressed="false"><span class="n">02</span><b>Emergency SOS</b><span class="d"><span><p>The SOS control is the largest, most central element, so it’s easy to hit in a hurry.</p><em>biggest target wins</em></span></span></button>
-      <button type="button" class="scr" data-v="profile" aria-pressed="false"><span class="n">03</span><b>Profile &amp; contacts</b><span class="d"><span><p>Patient details and the emergency contact can be edited anytime, so alerts reach the right person.</p><em>contacts change, so should the app</em></span></span></button>
-      <button type="button" class="scr" data-v="calendar" aria-pressed="false"><span class="n">04</span><b>Calendar</b><span class="d"><span><p>An idea we explored but didn’t take further: caregiver-managed reminders for medications and appointments.</p><em>a stretch idea</em></span></span></button>
-    </div>
-    <div class="stage">
-      <span class="tag gray">Figma prototype</span>
-      <div class="phone"><div class="scrn"><video id="ui-video" src="assets/beleaf/onboarding.mov" autoplay muted loop playsinline preload="metadata" aria-label="Onboarding screens, Figma prototype"></video></div><img src="assets/beleaf/ui-frame.png" alt=""></div>
-    </div>
-  </div>
-
-  <div class="stills">
-    <figure style="margin:0"><div class="still"><img src="assets/beleaf/hero-phone-1.png" alt="Home screen with a large power control and today’s date" loading="lazy"></div><figcaption class="still-cap">Home: device status at a glance</figcaption></figure>
-    <figure style="margin:0"><div class="still"><img src="assets/beleaf/hero-phone-2.png" alt="Calendar screen with upcoming appointments" loading="lazy"></div><figcaption class="still-cap">Calendar: an explored stretch idea</figcaption></figure>
-    <figure style="margin:0"><div class="still"><div class="phone mini"><div class="scrn"><video src="assets/beleaf/app-walkthrough.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Walkthrough of the Figma prototype: onboarding, SOS, profile, and calendar"></video></div><img src="assets/beleaf/ui-frame.png" alt=""></div></div><figcaption class="still-cap">Clickable Figma walkthrough</figcaption></figure>
-  </div>
-
-  <div class="note" style="margin-top:24px">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#6BADDB" stroke-width="1.3"/><path d="M8 7v4.2M8 4.6v.1" stroke="#6BADDB" stroke-width="1.5" stroke-linecap="round"/></svg>
-    <p><b>Not implemented.</b> With one week, we prioritized getting the hardware and alert flow working. These screens and flows exist in Figma only. We didn’t build them in MIT App Inventor.</p>
+  <div class="ut-facts">
+    <div class="ut-fact"><p class="ut-label">What we verified</p><p>The prototype responded to simulated fall-like movements, and the text alert reached a test contact.</p></div>
+    <div class="ut-fact"><p class="ut-label">What we didn’t measure</p><p>Detection accuracy, real-world falls, or use by older adults.</p></div>
   </div>
 </section>
 
-<!-- 07 · Debugging & testing -->
-<section id="testing" class="cs-section">
-  <p class="eyebrow">Debugging and testing</p>
-  <h2>Getting the prototype’s detection and alert flow to work.</h2>
-  <p class="lead">Most of the week went into making the pieces talk to each other reliably. Two problems shaped that work.</p>
+<!-- Outcomes -->
+<section id="outcomes" class="cs-section">
+  <p class="eyebrow">Outcomes</p>
+  <h2>An early prototype that helped us explore the full system</h2>
+  <div class="prose"><p>We asked our cohort whether they’d want to use the device and give it to an older family member, and <strong>18 of 20</strong> said yes. It’s early concept feedback from classmates, not proof of adoption or improved safety.</p></div>
+  <div class="process-media tryon">
+    <img src="assets/beleaf/tryon-3.png" alt="A classmate wearing the prototype across the chest" loading="lazy">
+    <img src="assets/beleaf/tryon-2.png" alt="A classmate wearing the prototype" loading="lazy">
+    <img src="assets/beleaf/tryon-4.png" alt="A classmate wearing the prototype" loading="lazy">
+    <img src="assets/beleaf/tryon-1.png" alt="A classmate wearing the prototype" loading="lazy">
+    <img src="assets/beleaf/tryon-5.png" alt="A classmate wearing the prototype" loading="lazy">
+  </div>
+  <div class="prose"><p><strong>Try-on.</strong> Classmates wore the prototype to see how it sat on the body.</p></div>
+</section>
 
-  <article class="story">
-    <div><span class="num">01</span><h3>Bluetooth instability</h3></div>
-    <div class="pr">
-      <div class="p"><b>Problem</b>The HC-06 kept dropping its connection, so alerts didn’t always get through.</div>
-      <div class="arr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="r"><b>Response</b>We explored alternative Bluetooth solutions and worked around the connection issues to keep the alert path running.</div>
-    </div>
-  </article>
-  <article class="story">
-    <div><span class="num">02</span><h3>False sensor triggers</h3></div>
-    <div class="pr">
-      <div class="p"><b>Problem</b>The sensor sometimes registered ordinary movement as a fall.</div>
-      <div class="arr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="r"><b>Response</b>We worked through the code to find the conditions that caused miscalculated falls.</div>
-    </div>
-  </article>
-
-  <div class="ledger">
-    <div class="tile">
-      <h3>What we verified</h3>
-      <ul>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" stroke="#6BADDB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>The prototype responded to basic simulated fall-like movements.</li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" stroke="#6BADDB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>The text alert reached a designated test contact.</li>
-      </ul>
-    </div>
-    <div class="tile no">
-      <h3>What we didn’t measure</h3>
-      <ul>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 8h8" stroke="#bdbdbd" stroke-width="1.6" stroke-linecap="round"/></svg>Detection accuracy or the number of trials</li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 8h8" stroke="#bdbdbd" stroke-width="1.6" stroke-linecap="round"/></svg>Real-world falls, or use by older adults</li>
-      </ul>
-    </div>
+<!-- Reflections -->
+<section id="reflections" class="cs-section">
+  <p class="eyebrow">Reflections</p>
+  <h2>What I’m taking with me</h2>
+  <div class="prose">
+    <p>For a safety product, reliability is the experience: one false alarm or dropped connection breaks trust faster than any screen can win it back. Next time, I’d bring older adults and caregivers in from the start, then test the wearable and app with them.</p>
+  </div>
+  <!-- two photos side by side, same grid and 4px corners as TownShare's outcome photos -->
+  <div class="outcome-photos">
+    <div class="op-crop"><img src="assets/beleaf/team-photo.jpg" alt="Six of us from the cohort standing together in front of a giant boulder sculpture" loading="lazy" style="object-position:50% 100%;transform:scale(1.16);transform-origin:76% 100%"></div>
+    <div class="op-crop"><img src="assets/beleaf/showcase-photo.jpg" alt="Me and my partner holding our certificates with our instructor after presenting" loading="lazy" style="object-position:50% 45%"></div>
   </div>
 </section>
 
-<!-- 08 · Outcome -->
-<section id="outcome" class="cs-section">
-  <p class="eyebrow">Outcome and reflection</p>
-  <h2>An early prototype that helped us explore the full system.</h2>
-
-  <div class="deliv">
-    <div class="dv"><div class="m"><img src="assets/beleaf/tryon-device.png" alt="The taped wearable prototype next to a test phone" loading="lazy"></div><h3>Wearable prototype</h3><p>Motion sensing with a local buzzer.</p></div>
-    <div class="dv"><div class="m"><video src="assets/beleaf/app-demo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Basic functional demo showing the alert arriving on a phone"></video></div><h3>Notification workflow</h3><p>Sent a text to a test contact.</p></div>
-    <div class="dv"><div class="m"><img src="assets/beleaf/hero-phone-1.png" alt="" loading="lazy" style="border-radius:10px"></div><h3>Companion app designs</h3><p>Figma screens and flows.</p></div>
-    <div class="dv"><div class="m"><video src="assets/beleaf.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video demonstrating basic functionality"></video></div><h3>Demo video</h3><p>Shows the basic functionality.</p></div>
+<!-- Explore more: the other two case studies, same cards as the homepage -->
+<section class="cs-section explore">
+  <p class="eyebrow">Explore more</p>
+  <div class="explore-cards">
+    <a class="card" href="/townshare">
+      <div class="media" data-vt="townshare">
+        <video src="assets/townshare.mp4" autoplay muted loop playsinline preload="metadata" aria-label="TownShare walkthrough: choosing a fridge and posting a status update with photos"></video>
+      </div>
+      <div class="card-text">
+        <h2 class="title">Connecting Oakland donors to community fridges</h2>
+        <p class="meta">TownShare’26</p>
+      </div>
+    </a>
+    <a class="card" href="/slowfactory">
+      <div class="media" data-vt="slowfactory">
+        <video src="assets/everything-is-political.mp4" autoplay muted loop playsinline preload="metadata" aria-label="EverythingisPolitical app walkthrough: browsing a series, then sorting and filtering articles"></video>
+      </div>
+      <div class="card-text">
+        <h2 class="title">Surfacing buried editorial content</h2>
+        <p class="meta">SlowFactory’26</p>
+      </div>
+    </a>
   </div>
-
-  <div class="interest">
-    <div class="big">
-      <span class="tag green" style="align-self:flex-start">Initial cohort interest</span>
-      <div class="num">18<small>/20</small></div>
-      <div class="q"><b>We asked our cohort</b>Would you want to use this device and give it to an older family member?</div>
-      <p class="s">18 of 20 said yes. This is early concept feedback from classmates, not evidence of adoption, usability, or improved safety.</p>
-    </div>
-    <iframe src="assets/beleaf/imessage.html" title="Messages from our cohort" loading="lazy"></iframe>
-  </div>
-
-  <div class="tryon">
-    <div><h3>Try-on</h3><p>Classmates wore the prototype to see how it sat on the body.</p></div>
-    <div><img src="assets/beleaf/tryon-3.png" alt="A classmate wearing the prototype across the chest" loading="lazy"></div>
-    <div><img src="assets/beleaf/tryon-2.png" alt="A classmate wearing the prototype" loading="lazy"></div>
-    <div><img src="assets/beleaf/tryon-4.png" alt="A classmate wearing the prototype" loading="lazy"></div>
-    <div><img src="assets/beleaf/tryon-1.png" alt="A classmate wearing the prototype" loading="lazy"></div>
-    <div><img src="assets/beleaf/tryon-5.png" alt="A classmate wearing the prototype" loading="lazy"></div>
-  </div>
-
-  <div class="learned">
-    <div>
-      <h3>Reliability is the experience.</h3>
-      <p>A dropped connection or a false alarm breaks trust faster than any screen can rebuild it. For safety products, the invisible parts are the UX.</p>
-    </div>
-    <div>
-      <h3>Design across hardware and software.</h3>
-      <p>Deciding what lives on the wearable versus the app shaped both. Keeping the device simple is what gave the app its job: setup before anything happens.</p>
-    </div>
-    <div>
-      <h3>Research with the people who’d wear it.</h3>
-      <p>Caregivers gave us the problem. Older adults need to be in the room for the next round, since they’re the ones who decide whether it gets worn.</p>
-    </div>
-  </div>
-
-  <div class="next">
-    <p class="eyebrow">What’s next</p>
-    <ol>
-      <li>Test the wearable with older adults in supervised scenarios</li>
-      <li>Evaluate detection behavior across more kinds of movement</li>
-      <li>Implement the companion app and test it with users</li>
-    </ol>
-  </div>
-
-  <nav class="end" aria-label="More work">
-    <a href="./">← Back to work</a>
-    <a href="#overview">Back to top ↑</a>
-  </nav>
 </section>
-
 </main>
+  </div>
+</div>
 
 <script>
 // Highlight the section in view in the side nav
@@ -690,115 +1000,111 @@ h3{font-size:19px;line-height:1.3}
   addEventListener('resize', update);
   update();
 })();
-// Reveal-on-scroll for the gap timeline and the insight map
+// Problem -> Design opportunity: while the block is pinned, swap the text at 40% of the way through,
+// then flip the four cards one after another (50%, 60%, 70%, 80%). Scrolling back up reverses it.
 (() => {
-  const els = document.querySelectorAll('.gap-card, .map');
-  if (!('IntersectionObserver' in window)) return els.forEach(e => e.classList.add('seen'));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: 0.4 });
-  els.forEach(e => io.observe(e));
-})();
-// Only decode the videos that are on screen, so the page stays smooth
-(() => {
-  if (!('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver(es => es.forEach(({ target, isIntersecting }) => {
-    if (isIntersecting) target.play().catch(() => {}); else target.pause();
-  }), { rootMargin: '200px 0px' });
-  document.querySelectorAll('video').forEach(v => io.observe(v));
-})();
-// The test-interface recreation stacks on narrow screens; grow its frame to fit (442px is the desktop height)
-(() => {
-  const proto = document.getElementById('app-proto');
-  if (!proto) return;
-  const fit = () => {
-    const wrap = proto.contentDocument && proto.contentDocument.getElementById('app-wrap');
-    if (wrap) proto.style.height = `${Math.max(442, Math.ceil(wrap.getBoundingClientRect().height) + 8)}px`;
+  const story = document.querySelector('.story');
+  if (!story) return;
+  const pin = story.querySelector('.story-pin');
+  const cards = [...story.querySelectorAll('.flip')];
+  const update = () => {
+    const top = parseFloat(getComputedStyle(pin).top) || 0;
+    const travel = story.offsetHeight - pin.offsetHeight;
+    const p = Math.min(1, Math.max(0, (top - story.getBoundingClientRect().top) / travel));
+    story.classList.toggle('swap', p > 0.4);
+    cards.forEach((c, i) => c.classList.toggle('on', p > 0.5 + i * 0.1));
   };
-  proto.addEventListener('load', () => {
-    fit();
-    const wrap = proto.contentDocument && proto.contentDocument.getElementById('app-wrap');
-    if ('ResizeObserver' in window && wrap) new ResizeObserver(fit).observe(wrap);
+  addEventListener('scroll', update, { passive: true }); // cheap enough to run on every scroll event
+  addEventListener('resize', update);
+  update();
+})();
+// Interactive circuit: a buzzer beep made in the browser (no sound file), and a "simulate a fall" walk-through
+(() => {
+  const circuit = document.querySelector('.circuit');
+  if (!circuit) return;
+  const status = document.getElementById('sim-status');
+  const btn = document.getElementById('sim-fall');
+  const part = n => circuit.querySelector(`[data-part="${n}"]`);
+  const buzzer = part('buzzer');
+  let ctx;
+  // three short beeps, like a piezo alarm; sound only ever plays after a click
+  const beep = (count = 3) => new Promise(done => {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    const t0 = ctx.currentTime + 0.02;
+    for (let i = 0; i < count; i++) {
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = t0 + i * 0.28;
+      o.type = 'square'; o.frequency.value = 2300;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.06, t + 0.01);
+      g.gain.setValueAtTime(0.06, t + 0.15); g.gain.linearRampToValueAtTime(0, t + 0.17);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.2);
+    }
+    buzzer.classList.add('ring');
+    setTimeout(() => { buzzer.classList.remove('ring'); done(); }, count * 280 + 300);
+  });
+  buzzer.addEventListener('click', () => { status.textContent = 'Beep beep beep: the alarm sounds right on the device.'; beep(); });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let running = false;
+  btn.addEventListener('click', async () => {
+    if (running) return;
+    running = true; btn.disabled = true;
+    const light = n => { circuit.querySelectorAll('.lit').forEach(e => e.classList.remove('lit')); if (n) part(n).classList.add('lit'); };
+    light('sensor'); status.textContent = '1. The MPU-6050 feels a sudden impact, then a shift to lying down.'; await wait(1400);
+    light('arduino'); status.textContent = '2. The Arduino checks the readings and confirms a fall.'; await wait(1400);
+    light('buzzer'); status.textContent = '3. The buzzer sounds an alarm on the device.'; await beep(3);
+    light('bt'); status.textContent = '4. The HC-06 passes the alert over Bluetooth to the phone.'; await wait(1400);
+    light(null); status.textContent = '5. A text goes to the chosen emergency contact. ✓';
+    running = false; btn.disabled = false;
   });
 })();
-// App screens: each one plays its own Figma recording in the phone frame
+// Research process tabs
 (() => {
-  const btns = [...document.querySelectorAll('.scr')], video = document.getElementById('ui-video');
-  const names = { onboarding: 'Onboarding', sos: 'Emergency SOS', profile: 'Profile and contacts', calendar: 'Calendar' };
-  btns.forEach(b => b.addEventListener('click', () => {
-    if (b.getAttribute('aria-pressed') === 'true') return;
-    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    video.style.opacity = '0';
-    setTimeout(() => {
-      const show = () => { video.style.opacity = '1'; video.play().catch(() => {}); };
-      video.addEventListener('loadeddata', show, { once: true });
-      setTimeout(show, 800);
-      video.src = `assets/beleaf/${b.dataset.v}.mov`;
-      video.setAttribute('aria-label', `${names[b.dataset.v]} screens, Figma prototype`);
-    }, reduce ? 0 : 200);
-  }));
-})();
-// Detection logic walk-through: the three conditions light up in order
-(() => {
-  const c = ['c-impact', 'c-orient', 'c-hold'].map(id => document.getElementById(id));
-  const out = document.getElementById('sim-out');
-  let timers = [];
-  document.querySelectorAll('[data-sim]').forEach(b => b.addEventListener('click', () => {
-    timers.forEach(clearTimeout);
-    c.forEach(x => x.className = 'cond');
-    const fall = b.dataset.sim === 'fall';
-    out.textContent = fall ? 'Walking through a fall…' : 'Walking through a fast sit-down…';
-    timers = [
-      setTimeout(() => c[0].classList.add('on'), 200),
-      setTimeout(() => c[1].classList.add('on'), 800),
-      setTimeout(() => {
-        c[2].classList.add(fall ? 'on' : 'off');
-        out.textContent = fall
-          ? 'All three conditions are met, so the buzzer sounds and the text alert is sent.'
-          : 'The position doesn’t hold for 10 seconds, so the logic doesn’t register a fall.';
-      }, 1400)
-    ];
-  }));
-})();
-// "What I owned" note from the about icon next to the title
-(() => {
-  const btn = document.querySelector('.role-btn'), pop = document.getElementById('role-pop');
-  const box = pop.querySelector('.role'), x = pop.querySelector('.role-x');
-  const open = () => {
-    pop.hidden = false;
-    const b = btn.getBoundingClientRect();
-    box.style.setProperty('--ox', (b.left + b.width / 2 - box.offsetLeft) + 'px');
-    box.style.setProperty('--oy', (b.top + b.height / 2 - box.offsetTop) + 'px');
-    requestAnimationFrame(() => pop.classList.add('open'));
-    btn.setAttribute('aria-expanded', 'true');
-    box.focus();
+  const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+  const select = t => {
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
   };
-  const close = () => {
-    pop.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-    setTimeout(() => { pop.hidden = true; }, 300);
-    btn.focus();
-  };
-  // draw the icon stroke by stroke, like the homepage nav icons
-  const ic = btn.querySelector('.ic'), paths = [...ic.querySelectorAll('path')];
-  const lens = paths.map(p => p.getTotalLength()), total = lens.reduce((a, b) => a + b, 0);
-  let t = 0;
-  paths.forEach((p, i) => {
-    p.style.animationDelay = (t / total) * 900 + 'ms';
-    p.style.animationDuration = (lens[i] / total) * 900 + 'ms';
-    t += lens[i];
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const n = tabs[(i + d + tabs.length) % tabs.length];
+      select(n); n.focus();
+    });
   });
-  const draw = () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    ic.classList.remove('drawing'); void ic.offsetWidth; ic.classList.add('drawing');
-  };
-  setTimeout(draw, 400);
-  btn.addEventListener('mouseenter', draw);
-  btn.addEventListener('focus', draw);
-  btn.addEventListener('click', open);
-  x.addEventListener('click', close);
-  pop.addEventListener('click', e => { if (e.target === pop) close(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) close(); });
+})();
+// Fridge photo note writes itself in when it scrolls into view
+(() => {
+  const card = document.querySelector('.photo-card');
+  if (!card) return;
+  if (!('IntersectionObserver' in window)) return card.classList.add('seen');
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { card.classList.add('seen'); io.disconnect(); } }, { threshold: 0.5 });
+  io.observe(card);
 })();
 </script>
+
+<script>
+</script>
+<script>
+// Loop only part of a clip (data-loop-start to data-loop-end, in seconds), and only play while it's on screen
+document.querySelectorAll('video[data-loop-end]').forEach(v => {
+  const start = parseFloat(v.dataset.loopStart || 0), end = parseFloat(v.dataset.loopEnd);
+  v.addEventListener('loadedmetadata', () => { v.currentTime = start; }, {once: true});
+  v.addEventListener('timeupdate', () => { if (v.currentTime >= end || v.currentTime < start) v.currentTime = start; });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, {threshold: .3}).observe(v);
+});
+// Run the "Know before you go" zoom only while it's on screen
+document.querySelectorAll('.kdd-zoom').forEach(z => {
+  new IntersectionObserver(([e]) => z.classList.toggle('play', e.isIntersecting), {threshold: .3}).observe(z);
+});
+</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
