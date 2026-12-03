@@ -68,14 +68,14 @@ body.about{background:var(--canvas)}
 .film-label{position:absolute;top:0;transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none;transition:left .3s cubic-bezier(.22,1,.36,1)}
 .film-label b{display:block;font-family:var(--helvetica);font-weight:400;font-size:12px;letter-spacing:-0.03em;color:var(--text-strong)}
 .film-label span{display:block;font-family:"Instrument Sans",sans-serif;font-size:11px;letter-spacing:-0.03em;color:var(--text-label)}
-.hint{position:absolute;left:24px;bottom:3.6cqh;z-index:5;font-family:"Instrument Sans",sans-serif;font-size:11px;letter-spacing:-0.03em;color:var(--text-label);transition:opacity .4s ease}
-.hint.off{opacity:0}
+.story-panel .hint{position:absolute;left:24px;bottom:3.6cqh;z-index:5;font-family:"Instrument Sans",sans-serif;font-size:11px;letter-spacing:-0.03em;color:var(--text-label);transition:opacity .4s ease}
+.story-panel .hint.off{opacity:0}
 /* small screens: the notes now shrink with the photos (above), so they keep their Figma spacing instead of crowding them;
    and the "scroll or drag" hint steps aside once the panel is too narrow for it to clear the filmstrip */
-@container (max-width: 560px){ .hint{display:none} }
+@container (max-width: 560px){ .story-panel .hint{display:none} }
 @media (max-width: 640px){
   .story-panel{position:relative;top:auto;flex:none;align-self:stretch;height:78vh;min-height:480px}
-  .hint{display:none}
+  .story-panel .hint{display:none}
   .film{gap:3px}
   .film button{height:16px;border-radius:3px}
   .film button.on{height:26px}
