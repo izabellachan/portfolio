@@ -3,798 +3,1005 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>izabella chan · Everything Is Political</title>
-<meta name="description" content="Everything Is Political: redesigning content discovery for Slow Factory's editorial platform. A product design case study by Izabella Chan.">
-<script>document.documentElement.classList.add('js')</script>
+<title>izabella chan · SlowFactory</title>
+<meta name="description" content="SlowFactory: an Explore experience that surfaces buried editorial content in Everything Is Political. A product design case study by Izabella Chan.">
 <script src="assets/cursor.js"></script>
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&amp;family=Schoolbell&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&amp;family=Archivo:wght@700&amp;family=DM+Sans:wght@400&amp;family=Schoolbell&amp;display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/vt.js"></script>
 <style>
-/* Everything Is Political case study. Same system as beleaf.html / townshare.html; the accent is the same blue as the other case studies. */
-:root{--sf:#6BADDB;--sf-ink:var(--accent-text);--sf-wash:rgba(107,173,219,.08);--sf-line:rgba(107,173,219,.35);--body:var(--text-muted);--stage:#F3F3F1}
-body{margin:0;background:var(--canvas);color:var(--body);font-family:var(--sans);letter-spacing:-0.03em;-webkit-font-smoothing:antialiased}
+/* TownShare case study (draft redesign). Built on the site tokens in assets/site.css.
+   Accent: TownShare blue #6BADDB for marks and fills; --accent-text (#276a9b) for small blue text so it stays readable. */
+:root{--ts:#6BADDB;--ts-wash:rgba(107,173,219,.08);--ts-ink:var(--accent-text);--body:var(--text-muted)}
+/* Type + colour borrowed from cherryhu.com/loom: Switzer body, white page, black headings, greys as black at 80% / 60%.
+   Her 35–45% labels fail contrast, so labels use the 60% grey (5.7:1) instead. */
+:root{--switzer:"Switzer",sans-serif;--text-strong:#000000;--text:#333333;--text-muted:#666666;--text-label:#666666;--body:#666666}
+body{margin:0;background:var(--canvas);color:var(--body);font-family:var(--switzer);letter-spacing:normal;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
 p{margin:0}
-figure{margin:0}
 
 .logo-stamp{display:flex;align-items:center;justify-content:center;position:fixed;top:21.575px;left:20px;z-index:6;width:29.205px;height:28.057px}
 .logo-stamp img{display:block;width:27.744px;height:26.524px;object-fit:cover;object-position:top;transform:rotate(-3.25deg)}
-.logo-stamp:focus-visible{outline:2px solid var(--sf);outline-offset:4px}
+.logo-stamp:focus-visible{outline:2px solid var(--ts);outline-offset:4px}
 
+/* side nav: a short line per section, the current one longer with its label */
 .cs-nav{position:fixed;left:20px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:4px}
 .cs-nav a{display:flex;align-items:center;gap:12px;height:16px;padding:4px 0;text-decoration:none;color:var(--text);font-family:"Schoolbell",cursive;font-size:12px}
 .cs-nav a i{display:block;width:16px;height:1px;background:#959595;transition:width .25s ease}
 .cs-nav a span{opacity:0;white-space:nowrap;transition:opacity .25s ease}
 .cs-nav a:hover span,.cs-nav a[aria-current="true"] span{opacity:1}
 .cs-nav a[aria-current="true"] i{width:24px;background:var(--text)}
-.cs-nav a:focus-visible{outline:2px solid var(--sf);outline-offset:2px}
+.cs-nav a:focus-visible{outline:2px solid var(--ts);outline-offset:2px}
 
 .cs{max-width:1028px;margin:0 auto;padding:96px 32px 120px}
-.cs-section{padding-top:144px;scroll-margin-top:24px}
+.cs-section{padding-top:120px;scroll-margin-top:24px}
 
 /* type */
-.eyebrow{display:flex;align-items:center;gap:4px;margin-bottom:16px;font-weight:500;font-size:11px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--sf-ink)}
-.eyebrow::before{content:"["}
-.eyebrow::after{content:"]"}
-h1,h2,h3{margin:0;font-family:var(--helvetica-neue);font-weight:400;color:var(--text-strong);letter-spacing:-0.03em}
-/* no lone words at the end of a heading or paragraph */
-h1,h2,h3,.lead{text-wrap:balance}
-p,li,blockquote{text-wrap:pretty}
-h1{font-size:44px;line-height:1.08;max-width:760px}
-h2{font-size:32px;line-height:1.14;max-width:760px}
-h3{font-size:19px;line-height:1.3}
-.lead{max-width:660px;margin-top:20px;font-size:17px;line-height:1.55;color:var(--text)}
+/* section eyebrows: same as the homepage .label and the facts labels */
+.eyebrow{display:flex;align-items:center;margin-bottom:16px;font-weight:400;font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+.eyebrow,.tag,.facts dt,.scope-tag,.group-name,.sub-eyebrow,.board-tag,.step-text b,.hyp b,.step p.scr,.sub::before,.qr-flow .x::after{font-family:var(--sans)}
+h1,h2,h3{margin:0;font-family:var(--helvetica-neue);font-weight:400;color:var(--text-strong)}
+h1{font-size:44px;line-height:1.08;letter-spacing:-0.035em;max-width:760px}
+h2{font-size:30px;line-height:1.15;letter-spacing:-0.03em;max-width:720px}
+h3{font-size:19px;line-height:1.3;letter-spacing:-0.02em}
+.lead{max-width:640px;margin-top:20px;font-size:17px;line-height:1.55;color:var(--text)}
 .prose{max-width:640px;display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:1.6}
 .prose strong,.lead strong{font-weight:500;color:var(--text-strong)}
+.small{font-size:13px;line-height:1.5}
 .caption{margin-top:10px;font-size:12px;line-height:1.4;color:var(--text-muted)}
-.k{font-size:12px;color:var(--sf-ink)}
-.tag{display:inline-block;padding:3px 8px;border-radius:2px;font-weight:500;font-size:10px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.tag.gray{background:var(--surface-sunken);color:var(--text-muted)}
-.tag.acc{background:var(--sf-wash);color:var(--sf-ink)}
-.note{display:flex;gap:12px;padding:18px 20px;border-radius:var(--radius-md);background:var(--surface-sunken);font-size:13px;line-height:1.55}
-.note svg{flex:none;margin-top:2px}
-.note b{font-weight:500;color:var(--text-strong)}
+.tag{display:inline-block;padding:3px 8px;border-radius:2px;font-weight:500;font-size:10px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
+.tag.before{background:var(--surface-sunken);color:var(--text-muted)}
+.tag.after{background:var(--ts-wash);color:var(--ts-ink)}
+
+/* surfaces */
 .tile{background:var(--surface);border:1px solid #ececec;border-radius:var(--radius-md)}
+.shot{display:flex;align-items:center;justify-content:center;padding:28px;background:var(--surface);border:1px solid #ececec;border-radius:var(--radius-md);overflow:hidden}
+.shot img{max-height:420px;width:auto;object-fit:contain}
+.figure-wide img{width:100%;height:auto;border-radius:var(--radius-sm)}
+
+/* hero */
+/* hero bento from the original case study: tiles placed in % of its width (cqw) */
 .ts-media{outline:1px solid #ececec;outline-offset:-1px}
-.mine{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-family:"Schoolbell",cursive;font-size:13px;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--sf-ink)}
-.mine::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sf)}
-
-/* phone screens: every capture is a 402×874-ish portrait */
-/* corners match the screen shape baked into the recordings, so nothing outside the screen peeks through */
-.dev{position:relative;border-radius:17% / 7.8%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #e4e4e2,0 22px 44px -24px rgba(38,38,38,.28)}
-.dev img{display:block;width:100%;aspect-ratio:402/874;object-fit:cover}
-/* the V1–V3 captures have square corners, so the iteration phones can be tighter */
-#iterations .dev{border-radius:8% / 3.7%}
-/* the recordings carry a 1–4px dark outline on each edge: show the full screen and trim just that */
-.dev video,video.bezel{display:block;width:102%;max-width:none;height:auto;margin:-1%;aspect-ratio:606/1314;object-fit:cover}
-
-/* reveal on scroll (only when JS is on) */
-.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
-.js .rv.seen{opacity:1;transform:none}
-
-/* 01 hero */
-.hero-row{display:flex;align-items:flex-end;gap:32px;margin-bottom:44px}
-.hero-row .hero-art{flex:0 1 747px;min-width:0}
+.hero-row{display:flex;align-items:flex-end;gap:32px;margin-bottom:40px}
+.hero-row .hero-art{flex:0 1 747px;min-width:0;margin:0}
 .hero-meta{flex:1 1 0;min-width:180px;display:flex;flex-direction:column;gap:24px}
-.hero-meta .sf-logo{width:149px;height:auto}
-.facts{margin:0;display:flex;flex-direction:column;gap:16px}
-.facts dt{margin-bottom:4px;font-size:11px;line-height:normal;text-transform:uppercase;color:var(--text-label)}
-.facts dd{margin:0;font-size:14px;line-height:1.45;color:var(--text-strong)}
-.facts a{text-decoration:underline;text-decoration-color:#d0d0d0;text-underline-offset:3px}
-.facts a:hover{text-decoration-color:var(--sf)}
-
-/* "What I worked on" note, same as BELEAF */
+.hero-logo{width:100%;max-width:220px;height:auto}
 .title-row{display:flex;align-items:flex-start;gap:32px}
 .title-row h1{flex:0 1 747px;min-width:0}
 .title-meta{flex:1 1 0;min-width:180px;padding-top:6px;display:flex;justify-content:flex-end}
-.role-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid #e2e2e2;border-radius:4px;background:#fff;color:var(--text-strong);cursor:pointer;transition:border-color .2s}
-.role-btn:hover,.role-btn[aria-expanded="true"]{border-color:var(--sf)}
+.facts{margin:0;display:flex;flex-direction:column;gap:18px}
+.facts dt{margin-bottom:4px;font-weight:400;font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+.facts dd{margin:0;font-size:14px;line-height:1.45;color:var(--text)}
+.role-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid #e2e2e2;border-radius:4px;background:#fff;color:var(--text-strong);cursor:pointer;transition:transform .2s,border-color .2s,color .2s}
+.role-btn:hover,.role-btn[aria-expanded="true"]{border-color:var(--ts)}
 .role-btn .ic{display:flex}
-.role-btn:focus-visible{outline:2px solid var(--sf);outline-offset:2px}
+.role-btn:focus-visible{outline:2px solid var(--ts);outline-offset:2px}
 .role-pop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(250,250,250,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .25s ease}
 .role-pop[hidden]{display:none}
 .role-pop.open{opacity:1}
+@media (prefers-reduced-motion:reduce){.role-pop,.role,.role li,.role .aside{transition:none}.role .squiggle path,.role .chk path{stroke-dashoffset:0;animation:none!important}}
 .role{position:relative;width:min(520px,100%);max-height:calc(100vh - 48px);overflow:auto;padding:40px 40px 32px;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 24px 60px rgba(38,38,38,.12);transform-origin:var(--ox,50%) var(--oy,0);transform:scale(.2) rotate(-6deg);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.25,1.15),opacity .25s ease}
 .role-pop.open .role{transform:rotate(-1deg);opacity:1}
 .role-x{position:absolute;top:14px;right:14px;width:30px;height:30px;border:0;border-radius:4px;background:transparent;font-size:20px;line-height:1;color:var(--text-label);cursor:pointer}
 .role-x:hover{background:#f4f4f4;color:var(--text-strong)}
-.role h3{position:relative;display:inline-block;margin:0 0 22px;font-family:"Schoolbell",cursive;font-weight:400;font-size:30px;line-height:1.1;letter-spacing:0}
-.role .squiggle{position:absolute;left:-2px;bottom:-9px;width:calc(100% + 6px);height:10px;color:var(--sf)}
+.role h3{position:relative;display:inline-block;margin:0 0 22px;font-family:"Schoolbell",cursive;font-weight:400;font-size:30px;line-height:1.1;letter-spacing:0;color:var(--text-strong)}
+.role .squiggle{position:absolute;left:-2px;right:-4px;bottom:-9px;width:calc(100% + 6px);height:10px;color:var(--ts)}
 .role .squiggle path,.role .chk path{stroke-dasharray:1;stroke-dashoffset:1}
 .role-pop.open .squiggle path{animation:icon-draw .6s .3s ease-out forwards}
 .role ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
 .role li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;line-height:1.45;color:var(--text-strong)}
-.role li b{font-weight:500;color:var(--sf-ink)}
-.role .chk{width:18px;height:18px;margin-top:1px;color:var(--sf)}
+.role li b{font-weight:500;color:var(--ts-ink)}
+.role .chk{width:18px;height:18px;margin-top:1px;color:var(--ts)}
 .role li,.role .aside{opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease;transition-delay:calc(.45s + var(--i) * 90ms)}
 .role-pop.open .role li,.role-pop.open .role .aside{opacity:1;transform:none}
 .role-pop.open .chk path{animation:icon-draw .35s ease-out forwards;animation-delay:calc(.55s + var(--i) * 90ms)}
-.role .aside{margin-top:24px;font-size:13px;line-height:1.5;color:var(--text-muted)}
-.role .aside span{margin-right:4px;font-family:"Schoolbell",cursive;font-size:15px;letter-spacing:.03em;color:var(--sf-ink)}
+.role .aside{margin-top:24px;padding-top:0;font-size:13px;line-height:1.5;color:var(--text-muted)}
+.role .aside span{margin-right:4px;font-family:"Schoolbell",cursive;font-size:15px;letter-spacing:.03em;color:var(--ts-ink)}
 
-/* 02 problem */
-.browser{margin-top:44px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #e6e6e6,0 30px 60px -36px rgba(38,38,38,.3)}
-.browser .bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 14px;background:#F4F4F2;border-bottom:1px solid #e9e9e7}
-.browser .bar i{width:9px;height:9px;border-radius:50%;background:#dcdcda}
-.browser .bar span{margin-left:12px;padding:3px 12px;border-radius:5px;background:#fff;font-size:11px;color:var(--text-label)}
-.browser video{width:100%;aspect-ratio:1280/696;object-fit:cover;background:#fff}
-.goal{margin-top:72px}
-.goal h3{font-size:18px}
-.goal ol{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
-.goal li{position:relative;display:flex;flex-direction:column;gap:6px;margin-right:28px;padding:20px 20px 22px;background:var(--surface);border:1px solid #ececec;border-radius:var(--radius-md)}
-.goal li:last-child{margin-right:0;background:var(--sf-wash);border-color:var(--sf-line)}
-.goal li:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M1 6h9M6.5 2.5 10 6l-3.5 3.5%27 stroke=%27%23bdbdbd%27 stroke-width=%271.3%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/14px no-repeat;transform:translateY(-50%)}
-.goal li b{font-family:var(--helvetica-neue);font-weight:400;font-size:18px;color:var(--text-strong)}
-.goal li span:last-child{font-size:13px;line-height:1.45}
-.core{margin-top:72px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
-.core .big{font-family:var(--helvetica-neue);font-size:20px;line-height:1.35;letter-spacing:-0.035em;color:var(--text-strong)}
-.core .big em{font-style:normal;color:var(--sf-ink)}
-.hmw{padding:34px 36px;border-radius:var(--radius-md);background:var(--sf-wash);border:1px solid var(--sf-line)}
-.hmw b{display:block;margin-bottom:10px;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--sf-ink)}
-.hmw p{font-family:var(--helvetica-neue);font-size:30px;line-height:1.2;letter-spacing:-0.035em;color:var(--text-strong)}
-.hmw small{display:block;margin-top:14px;font-size:13px;line-height:1.5;color:var(--text)}
+/* problem */
+h2.wide{max-width:900px}
+.problem-row{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+/* fridge photo sits tilted inside a card with a handwritten note, like the About page */
+.photo-card{position:relative;margin:0;container-type:inline-size}
+.photos{position:relative;height:70cqw}
+.photo{position:absolute;overflow:hidden;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.06);transform:rotate(var(--r));transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.photo:hover{transform:rotate(var(--rh)) scale(1.03);z-index:2}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+/* back photo: 62cqw wide at 4:3, so its bottom sits at 2 + 46.5 = 48.5cqw (+7px for the tilt; the note sits 16px under it) */
+.photo.back{--r:-2deg;--rh:-3.5deg;left:0;top:2cqw;width:62cqw;aspect-ratio:4/3}
+.photo.front{--r:3deg;--rh:4.5deg;left:44cqw;top:30cqw;width:44cqw;aspect-ratio:496/426;z-index:1}
+.photo-note{position:absolute;left:2cqw;top:calc(48.5cqw + 23px);margin:0;font-family:"Schoolbell",cursive;font-size:12px;line-height:1.15;letter-spacing:0;color:var(--text-strong);transform:rotate(-2deg)}
+.photo-note .ink{display:block;white-space:nowrap;clip-path:inset(-30% 100% -30% 0)}
+.photo-arrow{position:absolute;left:calc(2cqw + 104px);top:calc(48.5cqw + 9px);width:24px;height:24px;overflow:visible;transform:scaleX(-1)}
+.photo-arrow path{stroke:var(--text-strong);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+/* the caption writes one line at a time, then the arrow draws */
+.photo-card.seen .photo-note .ink{animation:write .7s linear .2s forwards}
+.photo-card.seen .photo-note .ink + .ink{animation-duration:.45s;animation-delay:.95s}
+.photo-card.seen .photo-arrow path{animation:icon-draw .45s cubic-bezier(.45,0,.25,1) 1.5s forwards}
+.photo-card.seen .photo-arrow path + path{animation-delay:1.9s;animation-duration:.25s}
+@keyframes write{to{clip-path:inset(-30% 0 -30% 0)}}
+@media (prefers-reduced-motion: reduce){.photo,.photo:hover{transition:none}.photo-note .ink{clip-path:none}.photo-arrow path{stroke-dashoffset:0}.photo-card.seen .photo-note .ink,.photo-card.seen .photo-arrow path{animation:none}}
+.stat{padding:22px 22px 20px;text-align:left}
+.stat b{display:block;margin-bottom:8px;font-family:var(--helvetica-neue);font-weight:400;font-size:40px;line-height:1;letter-spacing:-0.04em;color:var(--text-strong)}
+.stat p{font-size:13px;line-height:1.45}
+.hmw{margin-top:32px;padding:36px 40px;border-radius:var(--radius-md);background:var(--ts-wash);border:1px solid rgba(107,173,219,.35)}
+.hmw .eyebrow{margin-bottom:12px}
+.hmw .eyebrow::before,.hmw .eyebrow::after{display:none}
+.hmw p:not(.eyebrow){font-family:var(--helvetica-neue);font-size:24px;line-height:1.3;letter-spacing:-0.025em;color:var(--text-strong)}
 
-/* 03 research */
-.comp{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.comp .tile{padding:22px 22px 24px}
-.comp .lg{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.comp .lg img{width:28px;height:28px;border-radius:6px;object-fit:contain}
-.comp .lg b{font-family:var(--helvetica-neue);font-weight:400;font-size:17px;color:var(--text-strong)}
-.comp p{font-size:13px;line-height:1.5}
-.patterns{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:start}
-.patterns ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;counter-reset:pt}
-.patterns li{counter-increment:pt;display:grid;grid-template-columns:36px minmax(0,1fr);padding:12px 0}
-.patterns li::before{content:counter(pt,decimal-leading-zero);font-size:12px;line-height:1.7;color:var(--sf-ink)}
-.patterns li b{display:block;font-family:var(--helvetica-neue);font-weight:400;font-size:17px;color:var(--text-strong)}
-.patterns li span{display:block;margin-top:4px;font-size:14px;line-height:1.5}
-.hyp{margin-top:56px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:stretch}
-.hyp .q{padding:30px 32px;border-radius:var(--radius-md);background:var(--surface);border:1px solid #ececec}
-.hyp .q b{display:block;margin-bottom:12px;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--sf-ink)}
-.hyp .q p{font-family:var(--helvetica-neue);font-size:22px;line-height:1.35;color:var(--text-strong)}
-.hyp .note{flex-direction:column;gap:8px}
+/* research */
+/* scope: three tiles in the hero bento's style (#F8F8F8, 12px corners, #ECECEC stroke). The photo groups
+   shrink as the scope narrows; hover a photo to see who it is (the last tile keeps its captions visible). */
+.scope-tiles{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto auto;grid-auto-flow:column;gap:12px}
+/* the two earlier stages stack small on the left; where we landed (Pivot 02) gets the big tile on the right */
+.scope-tile.past{gap:4px;padding:16px 18px}
+.scope-tile.past .groups{padding:10px 0 12px;gap:8px}
+.scope-tile.past .cluster{--s:40px}
+.scope-tile.past .group-name{font-size:9px}
+.scope-tile.past h3{font-size:16px}
+/* earlier stages: the reason is hidden until you hover (or focus) the tile; it fades in where the icons were */
+.scope-tile.past{position:relative;outline-offset:-1px;cursor:default}
+.scope-tile.past p{position:absolute;left:18px;right:18px;top:58px;bottom:16px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.5;color:var(--text-strong);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.scope-tile.past .groups{transition:opacity .25s ease}
+.scope-tile.past:hover .groups,.scope-tile.past:focus-visible .groups{opacity:0}
+.scope-tile.past:hover p,.scope-tile.past:focus-visible p{opacity:1}
+.scope-tile.past:focus-visible{outline:2px solid var(--ts)}
+/* earlier stages use simple line icons so the photos in Pivot 02 carry the attention */
+.groups.icons{gap:18px;padding:14px 0 16px}
+/* fixed item width + a spacer where Pivot 01 has no arrow, so both icon rows line up */
+.icon-item{width:104px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.group-arrow.spacer{visibility:hidden}
+.icon-item svg{width:28px;height:28px;stroke:var(--text-muted);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.icon-item .group-name{order:-1}
+.groups.icons .group-arrow{margin-top:18px}
+.scope-tile.past .scope-tag{color:var(--text-label)}
+.scope-tile.focus{grid-row:1 / span 2;outline-color:var(--ts)}
+.scope-tile.focus h3{font-size:22px}
+.scope-tile.focus p{font-size:14px}
+.scope-tile.focus .cluster{--s:96px}
+.scope-tile.focus .groups{gap:20px}
+.scope-tile.focus .group-note{font-size:14px}
+.scope-tile.focus .group{gap:18px}
+.scope-tile.focus .group-arrow{margin-top:-8px}
+/* the fridge pair tilts the other way so the two clusters don't look identical */
+.cluster.alt .snap:nth-child(1){--r:4deg;top:0}
+.cluster.alt .snap:nth-child(2){--r:-3deg;top:calc(var(--s) * .08);z-index:1}
+.scope-tile{display:flex;flex-direction:column;gap:8px;padding:20px 20px 22px;background:#F8F8F8;border-radius:12px;outline:1px solid #ECECEC;outline-offset:-1px}
+.scope-tag{font-weight:500;font-size:10px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--ts-ink)}
+.scope-tile h3{font-size:18px}
+.scope-tile p{font-size:13px;line-height:1.5}
+.groups{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 0 18px}
+.group{display:flex;flex-direction:column;align-items:center;gap:8px}
+.group-name{font-weight:500;font-size:10px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label);white-space:nowrap}
+.group-arrow{margin-top:18px;color:var(--text-label)}
+.group-note{font-family:"Schoolbell",cursive;font-size:12px;line-height:1;letter-spacing:0;color:var(--text-strong);white-space:nowrap}
+/* in the last tile, hovering a photo lifts it in front so the one underneath can be seen */
+/* photo clusters scale with --s (photo size) */
+.cluster{--s:52px;position:relative;height:calc(var(--s) * 1.3)}
+.cluster.n3{width:calc(var(--s) * 2.2)}
+.cluster.n2{width:calc(var(--s) * 1.7)}
+.cluster.n1{width:calc(var(--s) + 4px)}
+.snap{position:absolute;top:calc(var(--s) * .12);left:0;width:var(--s);margin:0;outline:none;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.snap:nth-child(1){--r:-5deg}
+.snap:nth-child(2){--r:3deg;left:calc(var(--s) * .6);top:0;z-index:1}
+.snap:nth-child(3){--r:6deg;left:calc(var(--s) * 1.16);top:calc(var(--s) * .18);z-index:2}
+.cluster.n2 .snap:nth-child(2){left:calc(var(--s) * .66)}
+.snap-img{position:relative;width:var(--s);height:var(--s);overflow:hidden;border-radius:4px;background:#ececea;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.snap-img img{display:block;width:100%;height:100%;object-fit:cover}
+/* until a photo is added, its slot shows the file name to drop in */
+.snap-img:not(:has(img))::after{content:attr(data-todo);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;font-size:7px;line-height:1.2;text-align:center;word-break:break-all;color:#a9a9a6}
+.snap:hover,.snap:focus-visible{transform:rotate(0deg) scale(1.12);z-index:5}
+.snap:focus-visible .snap-img{outline:2px solid var(--ts);outline-offset:2px}
+.snap-tip{position:absolute;left:50%;top:calc(100% + 8px);padding:0;white-space:nowrap;font-family:"Schoolbell",cursive;font-size:12px;line-height:1;letter-spacing:0;color:var(--text-strong);transform:translateX(-50%) translateY(-3px);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.snap:hover .snap-tip,.snap:focus-visible .snap-tip{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion: reduce){.snap,.snap-tip{transition:none}}
 
-/* 04 iterations: overview */
-.evo{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) 108px minmax(0,1fr) 108px minmax(0,1fr);align-items:start}
-.evo .v{display:flex;flex-direction:column}
-.evo .st{display:flex;justify-content:center;padding:32px 0;border-radius:16px;background:var(--stage)}
-.evo .v.last .st{background:var(--sf-wash);box-shadow:inset 0 0 0 1px var(--sf-line)}
-.evo .dev{width:min(190px,62%)}
-.evo .vn{margin-top:18px;display:flex;align-items:baseline;gap:10px}
-.evo .vn b{font-family:var(--helvetica-neue);font-weight:400;font-size:28px;letter-spacing:-0.04em;color:var(--text-strong)}
-.evo .vn span{font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
-.evo .v.last .vn span{color:var(--sf-ink)}
-.evo .v p{margin-top:6px;font-family:var(--helvetica-neue);font-size:16px;line-height:1.35;color:var(--text-strong)}
-.evo .arr{position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:center;padding-top:150px;color:#bdbdbd}
-.evo .arr small{margin-top:12px;padding:0 10px;white-space:nowrap;font-family:"Schoolbell",cursive;font-size:13px;line-height:1.2;letter-spacing:0;text-align:center;color:var(--sf-ink);transform:rotate(-3deg)}
+.glance-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.glance-nums .stat b{font-size:34px}
+.mine{outline:1.5px solid var(--ts);outline-offset:-1.5px}
+.mine .who{display:inline-block;margin-top:8px}
+.interviews{display:grid;grid-template-columns:667fr 1156fr 1436fr;gap:12px}
+.interviews img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius-md);filter:grayscale(.15)}
 
-/* feature matrix */
-.mx-wrap{margin-top:64px}
-.mx-wrap h3{font-size:18px}
-.mx-wrap > p{margin-top:6px;font-size:14px;line-height:1.5}
-.mx{margin-top:20px;width:100%;border-collapse:collapse;font-size:14px}
-.mx th{padding:0 12px 10px;text-align:left;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
-.mx th:last-child{color:var(--sf-ink)}
-.mx td{padding:12px;border-top:1px solid var(--line);vertical-align:middle;color:var(--text)}
-.mx td:first-child{width:28%;padding-left:0;font-family:var(--helvetica-neue);font-size:15px;color:var(--text-strong)}
-.mx th:first-child{padding-left:0}
-.mx small{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:var(--text-muted)}
-/* status chips use the same tag as TownShare's Before / After: gray for what stayed or waits, blue for what's new or shipped */
-.st-c{display:inline-block;padding:3px 8px;border-radius:2px;font-weight:500;font-size:10px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.st-c.in,.st-c.ren,.st-c.def{background:var(--surface-sunken);color:var(--text-muted)}
-.st-c.rem{background:var(--surface-sunken);color:var(--text-label);text-decoration:line-through}
-.st-c.add,.st-c.shp{background:var(--sf-wash);color:var(--sf-ink)}
-.st-c.none{color:#c4c4c4;font-weight:400}
+.insight .n{font-family:var(--helvetica-neue);font-size:13px;color:var(--ts-ink)}
 
-/* iteration chapters */
-.ver{margin-top:144px;scroll-margin-top:24px}
-.ver-head{display:grid;grid-template-columns:160px minmax(0,1fr);gap:32px;align-items:start}
-.ver-num{font-family:var(--helvetica-neue);font-size:88px;line-height:.82;letter-spacing:-0.06em;color:var(--text-strong)}
-.ver.last .ver-num{color:var(--sf)}
-.ver-num small{display:block;margin-top:14px;font-family:var(--sans);font-weight:500;font-size:10px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
-.ver-head h3{font-size:28px;line-height:1.15;max-width:640px}
-.ver-head .prose{margin-top:16px}
-/* same card as BELEAF's "We asked our cohort" quote */
-.assume{margin-top:24px;max-width:640px;padding:24px 28px;border-radius:var(--radius-md);background:var(--sf-wash);border:1px solid var(--sf-line);font-family:var(--helvetica-neue);font-size:17px;line-height:1.4;letter-spacing:-0.03em;color:var(--text-strong)}
-.assume b{display:block;margin-bottom:6px;font-family:var(--sans);font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--sf-ink)}
 
-.v1-screens{margin-top:48px;padding:48px 40px 40px;border-radius:20px;background:var(--stage);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;align-items:start}
-.v1-screens figure:nth-child(2){margin-top:36px}
-.v1-screens figure:nth-child(3){margin-top:72px}
-.v1-screens figure:nth-child(4){margin-top:36px}
-.v1-screens figcaption{margin-top:14px;font-size:12px;line-height:1.4;color:var(--text-muted)}
-.v1-screens figcaption b{display:block;font-weight:500;color:var(--text-strong)}
+.sub-eyebrow{margin:72px 0 16px;font-weight:500;font-size:11px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+/* synthesis: the nine theme clusters from FigJam (placed as on the original board, pink removed) in a bento-style box,
+   with the chosen theme broken into its four parts on the right; real-time status (where we started) in blue */
+.board{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px;align-items:center;padding:20px 24px;background:#F8F8F8;border-radius:12px;outline:1px solid #ECECEC;outline-offset:-1px}
+.board-map{position:relative;aspect-ratio:965/688;container-type:inline-size}
+.board-map img{position:absolute;display:block;object-fit:contain}
+.board-legend{display:flex;flex-direction:column;gap:16px}
+.board-tag{font-weight:500;font-size:10px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--ts-ink)}
+.subs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;counter-reset:sub}
+.sub{display:grid;grid-template-columns:28px minmax(0,1fr);row-gap:2px;counter-increment:sub}
+.sub::before{content:counter(sub,decimal-leading-zero);grid-row:span 2;padding-top:3px;font-size:11px;font-weight:500;letter-spacing:.02em;color:var(--text-label)}
+.sub b{font-family:var(--helvetica-neue);font-weight:400;font-size:16px;letter-spacing:-0.03em;color:var(--text-strong)}
+.sub span{font-size:13px;line-height:1.45}
+.sub.on::before,.sub.on b{color:var(--ts-ink)}
+.sub.on b::after{content:"starting point";margin-left:8px;padding:2px 7px;border-radius:2px;background:var(--ts-wash);font-family:var(--sans);font-weight:500;font-size:10px;letter-spacing:.02em;vertical-align:2px;color:var(--ts-ink)}
+.heard-after{margin:72px 0 20px;display:flex;flex-direction:column;gap:8px;max-width:760px}
+.heard-after h3{font-size:20px}
+.heard-after p{font-size:15px;line-height:1.6}
+.process{margin-top:72px}
+.process > h3{font-size:20px}
+.tabs{margin:14px 0 12px;display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{padding:10px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);font-family:var(--sans);font-size:13px;letter-spacing:-0.03em;color:var(--text);transition:border-color .2s ease,background .2s ease,color .2s ease}
+.tabs button:hover{border-color:#cfcfcf}
+.tabs button[aria-selected="true"]{border-color:var(--ts);background:var(--ts-wash);color:var(--ts-ink);font-weight:500}
+.tabs button:focus-visible{outline:2px solid var(--ts);outline-offset:2px}
+.panel{padding:24px 24px 26px;display:flex;flex-direction:column;gap:14px}
+.panel[hidden]{display:none}
+.panel h3{font-size:20px}
+.panel > p{font-size:15px;line-height:1.6}
+.panel > p.caption{margin-top:-4px;font-size:12px;line-height:1.4;color:var(--text-muted)}
+.panel figure{margin:6px 0 0}
+/* interviews: three big numbers instead of a paragraph */
+.int-facts{display:flex;flex-wrap:wrap;gap:20px 64px}
+.int-facts div{display:flex;flex-direction:column;gap:4px}
+.int-facts b{font-family:var(--helvetica-neue);font-weight:400;font-size:32px;line-height:1;letter-spacing:-0.03em;color:var(--text-strong)}
+.int-facts span{max-width:260px;font-size:13px;line-height:1.45}
+.int-facts .me b{color:var(--ts-ink)}
+.panel .interviews{max-width:900px}
+.panel figure > img{width:100%;height:auto;border-radius:var(--radius-sm)}
+/* value chain: the image's own #F8F8F8 extended with extra padding so the text has room to breathe */
+.panel figure > img.vc{box-sizing:border-box;padding:80px 112px;background:#F8F8F8;border-radius:12px}
+/* feedback panel: two equal columns that line up with the hypothesis cards above; both images sit in same-height
+   #F8F8F8 boxes, the value chain smaller and centered so it gets white space around it */
+.panel-figs{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.panel-figs figure{display:flex;flex-direction:column}
+.panel-figs .fig-box{flex:1;display:flex;align-items:center;justify-content:center;background:#F8F8F8;border-radius:12px;overflow:hidden}
+.panel-figs .fig-box img{display:block;width:100%;height:auto}
+.panel-figs .fig-box.small{padding:16px}
+.panel-figs .fig-box.small img{width:100%}
+/* each pivot step sits right above the image that shows it */
+.step-text{margin-bottom:10px;font-size:14px;line-height:1.45;color:var(--text)}
+.step-text b{display:block;margin-bottom:2px;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ts-ink)}
+.hyp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hyp div{padding:14px 16px;border-radius:var(--radius-sm);background:var(--surface-sunken);font-size:13px;line-height:1.5;color:var(--text-muted)}
+.hyp .new{background:var(--ts-wash);color:var(--text-strong)}
+.hyp b{display:block;margin-bottom:4px;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
+.hyp .new b{color:var(--ts-ink)}
 
-.tasks{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.tasks div{padding:20px 22px;border-radius:var(--radius-md);background:var(--surface);border:1px solid #ececec}
-.tasks .k{display:block;margin-bottom:8px}
-.tasks p{font-family:var(--helvetica-neue);font-size:16px;line-height:1.4;color:var(--text-strong)}
-.quote{margin:56px 0 0;padding:0 0 0 0;display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;max-width:860px}
-.quote .mk{font-family:var(--helvetica-neue);font-size:96px;line-height:.8;color:var(--sf)}
-.quote blockquote{margin:0;font-family:var(--helvetica-neue);font-size:30px;line-height:1.25;letter-spacing:-0.035em;color:var(--text-strong)}
-.quote figcaption{grid-column:2;margin-top:14px;font-size:13px;color:var(--text-muted)}
-.quote figcaption b{font-weight:500;color:var(--text-strong)}
+/* decisions */
+.decision{margin-top:96px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:48px;align-items:start}
+.decision:first-of-type{margin-top:48px}
+.decision > div:first-child{position:sticky;top:40px}
+.ba.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.decision .num{display:block;font-family:var(--helvetica-neue);font-size:12px;line-height:1.2;letter-spacing:-0.03em;color:var(--ts-ink)}
+.decision h3{margin-top:10px;font-size:22px}
+.decision .why{margin-top:14px;font-size:14px;line-height:1.6}
+.decision .call{margin-top:20px;padding:16px 18px;border-radius:var(--radius-md);background:var(--ts-wash);border:1px solid rgba(107,173,219,.35);font-family:var(--helvetica-neue);font-size:17px;line-height:1.4;letter-spacing:-0.03em;color:var(--text-strong)}
+.decision .call b{display:block;margin-bottom:4px;font-family:var(--sans);font-weight:500;font-size:10px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--ts-ink)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.ba figure{margin:0;display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+.ba .shot{flex:1;min-height:340px;padding:24px 20px}
+.ba .shot img{max-height:380px}
+.decision img[src*="/full/"],.change img[src*="/full/"],.decision .qr-flow .flyer{border-radius:8px}
+.decision img[src*="/full/before"],.change img[src*="/full/before"]{outline:1px solid #ececec;outline-offset:-1px}
+.ba figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:10px;font-size:12px;line-height:1.45;color:var(--text-muted)}
+.ba-wide{grid-column:1 / -1}
+/* QR flow strip used in decision 01 */
+.qr-flow{display:flex;align-items:center;justify-content:center;gap:14px;flex:1;min-height:340px;padding:24px 18px}
+.qr-flow img{height:auto}
+.qr-flow .flyer{width:38%}
+.qr-flow .icon{width:22%}
+.qr-flow .screen{width:40%}
+.qr-flow .arrow{flex:none;width:18px;height:18px;color:#bdbdbd}
+.qr-flow .x{position:relative}
+.qr-flow .x::after{content:"download first";position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);white-space:nowrap;font-size:10px;color:var(--text-muted)}
+.cuts{margin-top:64px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.cuts-imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cuts-imgs img{width:100%;height:auto;border-radius:var(--radius-sm);opacity:.75;filter:grayscale(.4)}
+.cuts-imgs img[src*="streaks"]{outline:1px solid #e2e2e2;outline-offset:-1px}
+.ownership{margin-top:12px;padding:24px 28px;display:grid;grid-template-columns:200px 1fr;gap:24px;font-size:14px;line-height:1.6}
+.ownership h3{font-size:15px}
 
-.map{margin-top:56px;display:flex;flex-direction:column;gap:10px}
-.map-head,.map-row{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:stretch}
-.map-head{padding:0 4px 4px;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
-.map-head span:last-child{grid-column:3;color:var(--sf-ink)}
-.map-row .need,.map-row .resp{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:16px 20px;border-radius:var(--radius-md);font-size:13px;line-height:1.45}
-.map-row .need{background:#F2F2F0;color:var(--text)}
-.map-row .need b,.map-row .resp b{font-family:var(--helvetica-neue);font-weight:400;font-size:16px;line-height:1.3;color:var(--text-strong)}
-.map-row .resp{background:var(--surface);border:1px solid var(--sf-line)}
-.map-row .resp .tag{align-self:flex-start;margin-bottom:4px}
-.map-row .arr{display:flex;align-items:center;justify-content:center;color:#bdbdbd}
-.also{margin-top:12px;font-size:13px;line-height:1.5;color:var(--text)}
-.also b{font-weight:500;color:var(--text-strong)}
+/* final experience */
+.journey{margin-top:48px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:st}
+.step{display:flex;flex-direction:column}
+.step .shot{aspect-ratio:1/1;padding:16px 10px 0;align-items:flex-start}
+.step .shot img{width:100%;max-height:none;height:auto}
+.step .shot.flyer{align-items:center;padding:16px}
+.step .shot.flyer img{width:auto;height:100%}
+.step .k{margin-top:16px;display:flex;align-items:baseline;gap:8px}
+.step .k span{font-family:var(--helvetica-neue);font-size:12px;color:var(--ts-ink)}
+.step .k h3{font-size:16px}
+.step p{margin-top:6px;font-size:13px;line-height:1.5}
+.step p.scr{margin-top:8px;font-weight:500;font-size:10px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
+.step p.scr+p{margin-top:4px}
+.walk{margin-top:40px;display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:24px;align-items:center}
+.walk video{width:100%;height:auto;border-radius:var(--radius-md);background:#F2F2F0;outline:1px solid #ececec;outline-offset:-1px}
+.proto-btn{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:14px 20px;border-radius:var(--radius-md);background:var(--ts-wash);border:1px solid rgba(107,173,219,.35);font-family:var(--helvetica-neue);font-weight:400;font-size:16px;letter-spacing:-0.03em;color:var(--ts-ink);text-decoration:none;transition:background .15s,border-color .15s}
+.proto-btn:hover{background:rgba(107,173,219,.16);border-color:var(--ts)}
+.proto-btn:focus-visible{outline:2px solid var(--ts);outline-offset:2px}
+.note{display:flex;gap:12px;padding:18px 20px;border-radius:var(--radius-md);background:var(--surface-sunken);font-size:13px;line-height:1.5}
+.note svg{flex:none;margin-top:2px}
 
-.ba{margin-top:72px;padding:44px 40px;border-radius:20px;background:var(--stage);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
-.ba figure{display:flex;flex-direction:column;align-items:center}
-.ba .dev{width:min(230px,100%)}
-.ba figcaption{margin-top:14px;font-size:12px;color:var(--text-muted)}
-.ba figcaption b{font-weight:500;color:var(--text-strong)}
-.ba ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
-.ba li{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:var(--radius-md);background:#fff;font-size:13px;line-height:1.45}
-.ba li .ch{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-family:var(--helvetica-neue);font-size:15px;color:var(--text-strong)}
-.ba li .ch s{color:var(--text-label)}
-.ba li .ch svg{color:#bdbdbd}
-.ba-head{text-align:center;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label);margin-bottom:4px}
+/* testing */
+.test{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:40px;align-items:stretch}
+.test-facts{position:sticky;top:40px;align-self:start;display:flex;flex-direction:column;gap:12px}
+.changes{margin-top:20px;display:flex;flex-direction:column;gap:24px}
+.chg{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:12px;row-gap:2px;align-content:center}
+.chg::before{content:"";grid-row:span 2;width:24px;height:24px;border-radius:6px;background:var(--ts-wash) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M2.5 6.2l2.3 2.3 4.7-5%27 stroke=%27%23276a9b%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/12px no-repeat}
+.changes .chg-label{margin-bottom:-4px;font-family:var(--sans);font-weight:500;font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
+.changes h3{font-size:15px;letter-spacing:-0.03em}
+.changes .n{font-style:normal;color:var(--ts-ink)}
+.changes p{font-size:13px;line-height:1.45}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5}
+.list li{position:relative;padding-left:18px}
+.list li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:1px;background:var(--ts)}
+.change .ba{grid-template-columns:2fr 1fr}
+.change .ba .shot{min-height:400px}
+.quote{margin-top:48px;padding:24px 28px;font-family:var(--helvetica-neue);font-size:17px;line-height:1.5;letter-spacing:-0.015em;color:var(--text)}
+.quote b{display:block;margin-bottom:8px;font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
 
-.ship{margin-top:48px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:40px;align-items:center}
-.ship .stg{display:flex;justify-content:center;padding:40px 0;border-radius:20px;background:var(--sf-wash);box-shadow:inset 0 0 0 1px var(--sf-line)}
-.ship .dev{width:min(240px,70%)}
-.deps h3{font-size:18px}
-.deps > p{margin-top:6px;font-size:14px;line-height:1.5}
-.dep{margin-top:18px;display:flex;flex-direction:column}
-.dep-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 92px;gap:16px;align-items:center;padding:9px 0;font-size:13px;line-height:1.4}
-.dep-row b{font-family:var(--helvetica-neue);font-weight:400;font-size:15px;color:var(--text-strong)}
-.dep-row .need{display:flex;align-items:center;gap:8px}
-.dep-row .need i{flex:none;width:8px;height:8px;border-radius:50%;background:#c9c9c9}
-.dep-row.ok .need i{background:var(--sf)}
-.dep-row .st-c{justify-self:end}
-.dep-group{padding:14px 0 4px;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
-.dep-group.acc{color:var(--sf-ink)}
-
-/* 05 architecture */
-.tax{margin-top:48px;display:flex;flex-direction:column}
-.tax-row{display:grid;grid-template-columns:150px minmax(0,1fr) 260px;gap:32px;align-items:center;padding:16px 0}
-.tax-row .n{font-family:var(--helvetica-neue);font-size:44px;line-height:1;letter-spacing:-0.05em;color:var(--text-strong)}
-.tax-row .n small{display:block;margin-top:6px;font-family:var(--sans);font-size:13px;letter-spacing:-0.03em;color:var(--text)}
-.dots{display:grid;grid-template-columns:repeat(17,10px);gap:6px}
-.dots i{width:10px;height:10px;border-radius:50%;background:#d8d8d6;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.4,.5,1);transition-delay:calc(var(--d) * 12ms)}
-.tax-row.ff .dots i{border-radius:2px;background:var(--sf)}
-.tax.seen .dots i,.no-motion .dots i{transform:none}
-.tax-row .ex{font-size:13px;line-height:1.5}
-.tax-row .ex b{display:block;margin-bottom:4px;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
-.tax-row .ex span{color:var(--text-strong)}
-.tax-sum{margin-top:16px;font-size:13px;line-height:1.5;color:var(--text)}
-.tax-sum b{font-weight:500;color:var(--text-strong)}
-.layers{margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
-.layer{position:relative;display:flex;flex-direction:column;gap:6px;margin-right:24px;padding:20px 20px 22px;background:var(--surface);border:1px solid #ececec;border-radius:var(--radius-md)}
-.layer:last-child{margin-right:0}
-.layer:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M1 6h9M6.5 2.5 10 6l-3.5 3.5%27 stroke=%27%23bdbdbd%27 stroke-width=%271.3%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/14px no-repeat;transform:translateY(-50%)}
-.layer h3{font-size:16px}
-.layer p{font-size:13px;line-height:1.5}
-.layer .shows{margin-top:auto;padding-top:8px;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-label)}
-
-/* 06 solution */
-.sol{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.chs{display:flex;flex-direction:column;gap:4px}
-.ch-btn{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;width:100%;margin:0;padding:14px 18px;border:1px solid transparent;border-radius:var(--radius-md);background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:background .25s,border-color .25s}
-.ch-btn .n{grid-row:span 2;padding-top:3px;font-size:12px;color:var(--text-label)}
-.ch-btn b{font-family:var(--helvetica-neue);font-weight:400;font-size:17px;letter-spacing:-0.03em;color:var(--text-strong)}
-.ch-btn .d{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s ease,opacity .3s ease}
-.ch-btn .d > span{overflow:hidden}
-.ch-btn .d p{padding-top:6px;font-size:13px;line-height:1.5}
-.ch-btn .d em{display:inline-block;margin-top:8px;font-style:normal;font-family:"Schoolbell",cursive;font-size:14px;letter-spacing:.02em;color:var(--sf-ink)}
-.ch-btn[aria-pressed="true"]{background:var(--surface);border-color:#ececec}
-.ch-btn[aria-pressed="true"] .n{color:var(--sf-ink)}
-.ch-btn[aria-pressed="true"] .d{grid-template-rows:1fr;opacity:1}
-.ch-btn:focus-visible{outline:2px solid var(--sf);outline-offset:-2px}
-.sol-stage{position:relative;display:flex;justify-content:center;padding:44px 0;border-radius:20px;background:var(--stage)}
-.sol-stage .dev{width:min(300px,72%)}
-.sol-stage .dev video{transition:opacity .2s ease}
-.sol-stage .tag{position:absolute;left:16px;top:16px}
-.prog{position:absolute;left:50%;bottom:18px;width:min(300px,72%);height:2px;transform:translateX(-50%);border-radius:2px;background:rgba(0,0,0,.08);overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:var(--sf)}
-
-.back{margin-top:96px}
-.back h3{font-size:22px;max-width:640px}
-.back > p{margin-top:8px;max-width:640px;font-size:14px;line-height:1.55}
-.back .map{margin-top:28px}
-.claim{margin-top:20px}
-
-/* 07 outcome */
+/* outcomes */
 .impact-row{margin-top:48px;display:flex;align-items:stretch;gap:16px}
 .impact-boxes{flex:0 0 333px;display:flex;flex-direction:column;gap:16px}
 .ibox{flex:1;display:flex;flex-direction:column;gap:16px;min-height:144px;padding:24px 25px 20px;background:#F5F5F5;border-radius:8px}
 .ihead{display:flex;align-items:center;gap:12px}
-.ihead img{flex:none;display:block;object-fit:contain;mix-blend-mode:multiply}
+.ihead img{flex:none;display:block;object-fit:contain}
 .ihead h3{font-family:var(--sans);font-weight:400;font-size:14px;line-height:1.2;color:var(--text-strong)}
-.ibox p{font-size:12px;line-height:1.45;color:#808080}
+.ibox p{font-size:12px;line-height:1.45;color:var(--text-muted)}
 .impact-row iframe{flex:1 1 615px;min-width:0;height:476px;border:0;border-radius:10px;display:block}
+.out{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.out .tile{padding:24px;display:flex;flex-direction:column;gap:12px}
+.out h3{font-size:16px}
+.out p,.out li{font-size:14px;line-height:1.55}
+.out .future{border-style:dashed;border-color:#cfdfeb;background:transparent}
+.feedback{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center;padding:24px}
+.feedback iframe{width:100%;height:420px;border:0;border-radius:10px;display:block}
 .learned{margin-top:72px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;counter-reset:lrn}
 .learned div{counter-increment:lrn}
-.learned div::before{content:counter(lrn,decimal-leading-zero);display:block;margin-bottom:10px;font-family:var(--helvetica-neue);font-size:12px;letter-spacing:-0.03em;color:var(--sf-ink)}
+.learned div::before{content:counter(lrn,decimal-leading-zero);display:block;margin-bottom:10px;font-family:var(--helvetica-neue);font-size:12px;letter-spacing:-0.03em;color:var(--ts-ink)}
 .learned h3{font-size:17px}
 .learned p{margin-top:10px;font-size:14px;line-height:1.6}
 .end{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-size:13px}
 .end a{color:var(--text);text-decoration:none}
 .end a:hover{color:var(--text-strong)}
 
-@media (prefers-reduced-motion:reduce){
-  .js .rv{opacity:1;transform:none;transition:none}
-  .dots i{transform:none;transition:none}
-  .cs-nav a i,.cs-nav a span,.ch-btn,.ch-btn .d,.role-pop,.role,.role li,.role .aside{transition:none}
-  .role .squiggle path,.role .chk path{stroke-dashoffset:0;animation:none!important}
-}
+
+/* Helvetica letter spacing matches the homepage name and tagline: -0.03em */
+h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h3,.ownership h3,.step .k h3,.test-facts h3,.walk h3,.feedback h3,.glance h3,.focus h3,.cuts h3,.stat b,.glance-nums .stat b,.needs b,.hmw p:not(.eyebrow),.decision .call,.quote,.insight .n,.decision .num,.step .k span{letter-spacing:-0.03em}
+
 @media (max-width: 1180px){ .cs-nav{display:none} }
 @media (max-width: 900px){
+  .decision > div:first-child,.test-facts{position:static}
   .cs{padding:88px 24px 96px}
-  h1{font-size:36px} h2{font-size:27px}
-  .cs-section{padding-top:112px}
+  h1{font-size:36px} h2{font-size:26px}
+  .cs-section{padding-top:96px}
   .hero-row{flex-direction:column;align-items:stretch}
-  .hero-row .hero-art{flex:none}
   .title-row{gap:16px} .title-meta{flex:none;min-width:0}
-  .role{padding:36px 24px 26px} .role h3{font-size:26px}
+  .hero-row .hero-art{flex:none}
+  .hero-logo{max-width:180px}
   .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px}
-  .core,.patterns,.hyp,.ship,.sol{grid-template-columns:minmax(0,1fr);gap:24px}
-  .comp{grid-template-columns:minmax(0,1fr)}
-  .goal ol{grid-template-columns:minmax(0,1fr);gap:24px}
-  .goal li{margin-right:0}
-  .goal li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%) rotate(90deg)}
-  .evo{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-24px;padding-right:24px;scrollbar-width:none}
-  .evo::-webkit-scrollbar{display:none}
-  .evo .v{flex:0 0 72%;scroll-snap-align:start}
-  .evo .arr{display:none}
-  .ver-head{grid-template-columns:minmax(0,1fr);gap:20px}
-  .ver-num{font-size:64px}
-  .ver-num small{display:inline;margin-left:12px}
-  .tasks{grid-template-columns:minmax(0,1fr)}
-  .v1-screens{display:flex;gap:20px;overflow-x:auto;padding:32px 24px;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .v1-screens::-webkit-scrollbar{display:none}
-  .v1-screens figure{flex:0 0 46%;margin-top:0!important;scroll-snap-align:start}
-  .ba{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:32px 24px}
-  .ba ul{grid-column:1 / -1;grid-row:2}
-  .tax-row{grid-template-columns:110px minmax(0,1fr);gap:16px 24px}
-  .tax-row .ex{grid-column:1 / -1}
-  .layers{grid-template-columns:minmax(0,1fr);gap:24px}
-  .layer{margin-right:0}
-  .layer:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%) rotate(90deg)}
-  .sol-stage{order:-1}
+  .role,.ownership{grid-template-columns:1fr;gap:14px}
+  .role{padding:36px 24px 26px} .role h3{font-size:26px}
   .impact-row{flex-direction:column;align-items:stretch} .impact-boxes{flex:none}
-  .learned{grid-template-columns:minmax(0,1fr)}
+  .problem-row,.decision,.test,.cuts,.walk,.feedback{grid-template-columns:minmax(0,1fr);gap:28px}
+  .out,.learned{grid-template-columns:minmax(0,1fr)}
+  .board{grid-template-columns:minmax(0,1fr)}
+  .scope-tiles{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+  .cluster{--s:60px}
+  .scope-tile.focus{grid-row:auto}
+  .scope-tile.focus .cluster{--s:72px}
+  .panel-figs,.hyp{grid-template-columns:minmax(0,1fr)}
+  .int-facts{flex-direction:column;gap:14px}
+  .panel figure > img.vc{padding:20px 16px}
+  .journey{grid-template-columns:repeat(5,minmax(160px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-24px;padding-right:24px;scrollbar-width:none}
+  .journey::-webkit-scrollbar{display:none}
+  .step{scroll-snap-align:start}
 }
 @media (max-width: 640px){
+  .interviews{grid-template-columns:667fr 1156fr}
+  .interviews img:nth-child(3){grid-column:1 / -1}
   .cs{padding:80px 16px 80px}
   .logo-stamp{top:17.575px;left:16px}
-  h1{font-size:30px} h2{font-size:24px}
+  h1{font-size:30px} h2{font-size:23px}
   .lead{font-size:16px}
   .facts{grid-template-columns:1fr 1fr}
-  .core .big{font-size:18px}
-  .hmw{padding:26px 22px} .hmw p{font-size:24px}
-  .hyp .q p{font-size:19px}
-  .evo{margin-right:-16px;padding-right:16px}
-  .evo .v{flex-basis:80%}
-  .ver-head h3{font-size:23px}
-  .quote{grid-template-columns:36px minmax(0,1fr)}
-  .quote .mk{font-size:64px}
-  .quote blockquote{font-size:22px}
-  .map-head{display:none}
-  .map-row{grid-template-columns:minmax(0,1fr);gap:4px}
-  .map-row .arr{height:20px;transform:rotate(90deg)}
-  .v1-screens{margin-right:-16px;border-radius:16px 0 0 16px}
-  .v1-screens figure{flex-basis:60%}
-  .ba{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 12px;padding:24px 14px}
-  .mx{font-size:13px}
-  .mx th,.mx td{padding-left:6px;padding-right:6px}
-  .mx td:first-child{font-size:13px;width:30%}
-  .mx small{display:none}
-  .dep-row{grid-template-columns:minmax(0,1fr) 84px;gap:4px 12px}
-  .dep-row .need{grid-column:1;grid-row:2}
-  .dep-row .st-c{grid-row:1 / span 2;grid-column:2}
-  .tax-row{grid-template-columns:minmax(0,1fr)}
-  .tax-row .n{font-size:36px}
-  .n small{display:inline!important;margin-left:8px}
-  .dots{grid-template-columns:repeat(17,minmax(0,1fr));gap:5px}
-  .dots i{width:100%;height:auto;aspect-ratio:1}
+  .role ul{grid-template-columns:minmax(0,1fr)}
+  .glance-nums{grid-template-columns:1fr 1fr}
+  .ba,.ba.three,.change .ba{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .ba.three .before,.ba.qr figure{grid-column:1 / -1}
+  .ba .shot{min-height:0;padding:14px 10px}
+  .ba .shot img{max-height:300px}
+  .change{padding:16px}
+  .hmw{padding:26px 22px} .hmw p:not(.eyebrow){font-size:20px}
+  .journey{margin-right:-16px;padding-right:16px}
   .end{flex-direction:column}
 }
+@media (prefers-reduced-motion: reduce){ .cs-nav a i,.cs-nav a span{transition:none} }
+
+/* ===== layout prototype: homepage sidebar on the grey canvas, case study in the white panel ===== */
+/* one plain page like evanyudis.com: no panels, a fixed left column for back + contents, a centered 654px reading column */
+.page{display:block;padding:0;min-height:0}
+.page > .side{position:fixed;top:96px;left:max(24px,calc(50vw - 640px));width:176px;max-height:calc(100vh - 120px);gap:0}
+.cs-panel{background:none;border:0;border-radius:0}
+/* reading column 760px wide */
+.cs-panel .cs{max-width:760px;margin:0 auto;padding:96px 24px 112px;box-sizing:content-box}
+.cs-panel .cs-section{padding-top:96px}
+/* table of contents: uppercase, same style as the LET'S CONNECT label; current section dark */
+.toc{display:flex;flex-direction:column;width:100%}
+.toc .cs-nav{position:static;transform:none;display:flex;flex-direction:column;gap:10px;width:100%}
+.toc .cs-nav a{display:block;height:auto;padding:0;color:#c8c8c8;font-family:var(--sans);font-weight:400;font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;transition:color .2s ease}
+.toc .cs-nav a i{display:none}
+.toc .cs-nav a span{opacity:1}
+.toc .cs-nav a:hover,.toc .cs-nav a[aria-current="true"]{color:var(--text-strong)}
+/* home: the clover stamp from the homepage */
+.toc-home{margin-bottom:40px}
+@media (max-width: 1240px){ .page > .side{display:none} }
+/* contents list pinned near the left edge; the case study column stays centred */
+@media (min-width: 1241px){ .page > .side{left:48px} }
+
+@media (max-width: 640px){ .cs-panel .cs{padding:40px 16px 64px} }
+
+/* type scale after charleshonig.design: 46 title, 24 headings, 16/26 body, 14 small */
+/* Helvetica sizes after cherryhu.com/loom: 24 title, 20 headings, 16 card titles */
+.cs-panel h1{font-size:24px;line-height:1.4;letter-spacing:-0.01em}
+.cs-panel h2,.cs-panel h2.wide{font-size:20px;line-height:1.4;letter-spacing:-0.01em;max-width:605px}
+.cs-panel h3,.cs-panel .scope-tile h3,.cs-panel .scope-tile.focus h3,.cs-panel .scope-tile.past h3{font-size:16px;line-height:1.3;letter-spacing:-0.01em}
+.cs-panel .lead,.cs-panel .prose,.cs-panel .prose p,.cs-panel .panel > p,.cs-panel .decision .why,.cs-panel .heard-after p{font-size:14px;line-height:21.5px;max-width:605px} /* body line length capped like cherryhu.com */
+.cs-panel .learned p{max-width:605px}
+.cs-panel .hmw p:not(.eyebrow){font-size:20px;line-height:1.4;letter-spacing:-0.01em}
+.cs-panel .stat b,.cs-panel .int-facts b{font-size:46px;line-height:1.1}
+.cs-panel .small,.cs-panel .out p,.cs-panel .out li,.cs-panel .learned p,.cs-panel .stat p,.cs-panel .int-facts span,.cs-panel .step-text,.cs-panel .scope-tile p{font-size:14px;line-height:1.5}
+.cs-panel .caption{font-size:13px}
+.cs-panel .learned{grid-template-columns:1fr;gap:28px}
+.cs-panel .learned h3{font-size:16px}
+.cs-panel .role h3{font-size:20px;line-height:1.1;letter-spacing:0}
+/* hero bento: 4px corners (tiles have inline 12px, video 10px) */
+.cs-panel .ts-hero-stage .ts-media{border-radius:4px !important}
+.cs-panel .ts-hero-stage .ts-media video{border-radius:3px !important}
+/* single reading column: side-by-side blocks stack */
+.cs-panel .hero-row{flex-direction:column;align-items:stretch;gap:24px;margin:24px 0 0}
+.cs-panel .title-row h1{flex:1 1 auto}
+.cs-panel .title-meta{flex:none;min-width:0}
+.cs-panel #overview > .lead{margin-top:8px;color:var(--body)}
+.cs-panel .hero-row .hero-art{flex:none;width:100%}
+.cs-panel .hero-meta{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:16px 32px}
+.cs-panel .hero-meta .hero-logo{display:none}
+.cs-panel .facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 32px;width:100%}
+.cs-panel .decision{grid-template-columns:1fr;gap:24px;margin-top:72px}
+.cs-panel .test,.cs-panel .walk{grid-template-columns:1fr}
+.cs-panel .impact-row{flex-direction:column}
+.cs-panel .impact-row iframe{flex:none;width:100%}
+@media (max-width: 640px){ .cs-panel h1{font-size:24px} }
+
+/* TLDR + My role */
+.cs-panel #tldr .prose,.cs-panel #my-role .prose{margin-top:16px}
+/* TLDR: four screens of the flow on a full-width grey panel */
+.tldr-screens{display:grid;grid-template-columns:repeat(4,120px);justify-content:center;gap:24px;margin-top:24px;padding:72px 40px;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px} /* same as the bento tiles */
+/* newer phone frame, sampled from the hero mockup: black bezel, titanium band with a light inner edge */
+.tldr-screens img{width:100%;height:auto;aspect-ratio:402/874;object-fit:cover;object-position:top;box-sizing:border-box;border:3px solid #000;border-radius:18px;background:#000;box-shadow:0 0 0 1px #c4c8bf,0 0 0 2.5px #70766a,0 0 0 3px #4f5447}
+@media (max-width: 640px){ .tldr-screens{grid-template-columns:repeat(2,120px);gap:24px;padding:24px} }
+.cs-panel #tldr .tldr-screens + .prose{margin-top:32px}
+/* problem: bigger photos, narrower paragraph */
+@media (min-width: 901px){ .cs-panel .problem-row{grid-template-columns:432px minmax(0,1fr);gap:0} } /* photo block has its own empty edge on the right, so no extra gap */
+.tldr-actions{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:24px}
+/* same as the homepage "send wish" button; arrow is the hand-drawn one next to LinkedIn */
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:0;background:#343434;font-family:var(--helvetica-neue);font-weight:400;font-size:14px;line-height:normal;letter-spacing:-0.42px;color:#fff;text-decoration:none;transition:background .2s ease}
+.btn-primary:hover{background:#1f1f1f}
+.btn-primary .hd-arrow{width:7px;height:6.6px;overflow:visible}
+/* on hover the arrow redraws itself, shaft then head, like the homepage icons */
+.btn-primary:hover .hd-arrow path{stroke-dasharray:1;animation:icon-draw .22s linear both}
+.btn-primary:hover .hd-arrow path + path{animation-duration:.28s;animation-delay:.22s}
+@media (prefers-reduced-motion: reduce){ .btn-primary:hover .hd-arrow path{animation:none} }
+.btn-quiet{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1.2;color:var(--text-muted);text-decoration:none;transition:color .15s}
+.btn-quiet:hover{color:var(--text-strong)}
+.btn-primary:focus-visible,.btn-quiet:focus-visible{outline:2px solid var(--ts);outline-offset:2px}
+.owned{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:6px;list-style:none}
+.owned li{position:relative}
+.owned li::before{content:"–";position:absolute;left:-16px}
+
+/* Key findings: heading + three cards styled like the bento tiles */
+.cs-panel .findings{margin-top:96px}
+.cs-panel .findings .prose{margin-top:16px}
+/* box size after leifcaratiquit.com/mellow: square cards, 24px gaps, 24px padding, text centred */
+.finding-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0.937%;row-gap:8px;margin-top:24px} /* same gap as the bento tiles (0.937% of the width, about 7px) */
+.finding-card{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(50% - 36px) 24px 24px;text-align:center;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+/* text sizes after cherryhu.com/loom insight cards: 16/20.8 title, 14/21.56 body */
+.cs-panel .finding-card h3{font-size:16px;line-height:20.8px}
+.finding-card p{margin-top:8px;font-size:14px;line-height:21.56px;color:var(--body)}
+@media (max-width: 640px){ .finding-cards{grid-template-columns:1fr} .finding-card{aspect-ratio:auto;min-height:0;padding:32px 24px} }
+
+/* Design opportunity: eyebrow outside, question inside a box styled like the TLDR phone panel */
+.cs-panel .opportunity{margin-top:96px}
+.cs-panel .opportunity .hmw{margin-top:0;display:flex;align-items:center;justify-content:center;padding:72px 40px;text-align:center;background:#f8f8f8;border:0;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.cs-panel .opportunity .hmw p{max-width:605px}
+@media (max-width: 640px){ .cs-panel .opportunity .hmw{padding:40px 24px} }
+
+/* Key design decisions: heading, line, and a looping clip in a box styled like the TLDR panel */
+.cs-panel .kdd{margin-top:96px}
+#solution{scroll-margin-top:120px} /* land like the sections: 24px scroll margin + 96px section padding above the eyebrow */
+.cs-panel .kdd .prose{margin-top:8px}
+.kdd-media{margin-top:24px;overflow:hidden;background:#f9f9f9;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.kdd-media video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.cs-panel .kdd .kdd-next{margin-top:72px}
+
+/* "Know before you go": a gentle zoom made in CSS. The phone uses the same frame as the TLDR phones and is
+   sized like the phones in the walkthrough clips (~160px wide in the 760px box). Positions are in cqw of the
+   16:9 box so the framing holds at any width. rest: whole phone · pills: the three status pills · notes: the two pink notes */
+.kdd-zoom{position:relative;aspect-ratio:16/9;overflow:hidden;container-type:inline-size}
+.kdd-phone{position:absolute;left:0;top:0;width:21.05cqw;transform-origin:0 0;transform:translate(39.08cqw,4.87cqw) scale(1);will-change:transform;border:3px solid #000;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #c4c8bf,0 0 0 2.5px #70766a,0 0 0 3px #4f5447}
+.kdd-phone img{display:block;width:100%;height:auto;border-radius:21px}
+.kdd-zoom.play .kdd-phone{animation:kdd-zoom 6s linear infinite}
+/* eased like the walkthrough clips: quick zoom-in that settles (ease-out, ~0.9s), smooth pan and zoom-out (ease-in-out) */
+@keyframes kdd-zoom{
+  0%,10%{transform:translate(39.08cqw,4.87cqw) scale(1);animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  25%,40%{transform:translate(33.47cqw,8.03cqw) scale(1.6);animation-timing-function:cubic-bezier(.45,0,.25,1)}
+  55%,71.67%{transform:translate(32.51cqw,-4.71cqw) scale(1.6);animation-timing-function:cubic-bezier(.45,0,.25,1)}
+  86.67%,100%{transform:translate(39.08cqw,4.87cqw) scale(1)}
+}
+@media (prefers-reduced-motion: reduce){ .kdd-zoom.play .kdd-phone{animation:none} }
+
+/* Design process: challenge label, heading, image in a box styled like the TLDR panel, then body text */
+.challenge-no{margin-bottom:6px;font-size:12px;line-height:16px;color:var(--text-muted)}
+.process-media{margin-top:24px;overflow:hidden;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.process-media{padding:32px 0}
+.process-media img{display:block;width:60%;height:auto;margin:0 auto}
+.cs-panel #process .prose{margin-top:24px}
+.cs-panel #process > .eyebrow{margin-bottom:32px}
+.cs-panel #process .process-media + .prose{margin-top:16px} /* caption under the box, like What we changed */
+.challenge-next{margin-top:72px}
+/* Challenge 02: early vs final side by side, phones framed like the TLDR phones */
+.process-media.compare{display:flex;justify-content:center;gap:64px;padding:48px 24px}
+.compare figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.compare figcaption{font-family:var(--sans);font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+.process-media.compare img{width:170px;margin:0;aspect-ratio:402/874;object-fit:cover;object-position:top;box-sizing:border-box;border:3px solid #000;border-radius:24px;background:#000;box-shadow:0 0 0 1px #c4c8bf,0 0 0 2.5px #70766a,0 0 0 3px #4f5447}
+@media (max-width: 640px){ .process-media.compare{gap:24px} .process-media.compare img{width:130px;border-radius:19px} }
+.compare .phones{display:flex;gap:12px}
+.process-media.compare.flow{gap:48px}
+.process-media.compare.flow img{width:120px;border-radius:18px}
+@media (max-width: 640px){ .process-media.compare.flow{flex-direction:column;align-items:center} .process-media.compare.flow img{width:88px;border-radius:14px} }
+
+
+
+/* Usability testing */
+.cs-panel #usability .prose{margin-top:8px}
+.ut-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0.937%;margin-top:24px}
+.ut-fact{padding:24px;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.ut-fact b{display:block;margin-bottom:6px;font-family:var(--helvetica-neue);font-weight:400;font-size:40px;line-height:1;letter-spacing:-0.03em;color:var(--text-strong)}
+.ut-fact p{font-size:14px;line-height:21.5px;color:var(--body)}
+.ut-fact .ut-label{margin-bottom:6px;font-family:var(--sans);font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+.ut-findings{margin-top:24px}
+.cs-panel #usability .ut-changed{margin-top:72px}
+.cs-panel #usability .process-media{margin-top:24px}
+.cs-panel #usability .process-media + .prose{margin-top:16px}
+.cs-panel #usability .prose + .process-media{margin-top:56px} /* more room between the two before/after pairs */
+.cs-panel #usability .ut-changed + .prose + .process-media{margin-top:24px}
+@media (max-width: 640px){ .ut-facts{grid-template-columns:1fr;row-gap:8px} }
+/* Outcomes: two showcase photos side by side, same ~7px gap and 4px corners as the bento */
+.outcome-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0.937%;margin-top:24px}
+.outcome-photos img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.op-crop{overflow:hidden;border-radius:4px} /* lets a photo be zoomed/shifted inside its frame */
+.cs-panel #outcomes .prose{margin-top:8px}
+@media (max-width: 640px){ .outcome-photos{grid-template-columns:1fr;row-gap:8px} }
+/* portrait 2:3 next to landscape 3:2: columns in a 4:9 ratio give both photos the same height, uncropped */
+.outcome-photos.sf-pair{grid-template-columns:4fr 9fr}
+.outcome-photos.sf-pair img:first-child{aspect-ratio:2/3}
+.outcome-photos.sf-pair img:last-child{aspect-ratio:3/2}
+@media (max-width: 640px){ .outcome-photos.sf-pair{grid-template-columns:1fr} }
+.reflect-photo{margin-top:24px}
+.reflect-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.cs-panel #reflections .prose{margin-top:8px}/* Explore more: homepage cards, two across */
+.explore-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin-top:0}
+.explore .card{text-decoration:none}
+.cs-panel .explore .title{font-size:15px;line-height:1.35;letter-spacing:-0.3px;max-width:none;white-space:normal}
+.explore .meta{color:#a6a6a6}
+@media (max-width: 640px){ .explore-cards{grid-template-columns:1fr;row-gap:32px} }
+/* contents links glide to their section instead of jumping */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+/* beleaf-only additions on the shared layout */
+/* phone frame around each recording; the recording is zoomed in a little so its light edge lines stay hidden */
+.tl-phone{aspect-ratio:402/874;overflow:hidden;box-sizing:border-box;border:3px solid #000;border-radius:18px;background:#000;box-shadow:0 0 0 1px #c4c8bf,0 0 0 2.5px #70766a,0 0 0 3px #4f5447}
+.tl-phone video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.kdd-media.dark{background:#111}
+.kdd-media.dark video{aspect-ratio:auto;height:auto} /* box takes the video's own shape, so no black side bars */
+/* Interactive circuit: invisible hotspots over the diagram (positions are % of the 900x594 image) */
+.circuit-box{padding:56px 24px 48px}
+.circuit{position:relative;max-width:500px;margin:0 auto}
+.circuit > img,.circuit-art{display:block;width:100%;height:auto}
+.part.buzzer{border-radius:50%}
+.part{position:absolute;padding:0;border:0;border-radius:6px;background:transparent;cursor:pointer;outline:1.5px solid transparent;outline-offset:2px;transition:outline-color .2s ease,box-shadow .2s ease}
+/* stacking: Simulate button (0) < breadboard (1) < the parts sitting on it (2), so every part stays hoverable
+   and the breadboard's card still opens on top of the button */
+.part.board{z-index:1} .part:not(.board){z-index:2}
+.part:hover,.part:focus-visible,.part.lit{outline:2px solid #8ec9f0;background:rgba(142,201,240,.16);box-shadow:0 0 18px 4px rgba(142,201,240,.55)}
+.part .tip{position:absolute;left:50%;bottom:calc(100% + 10px);z-index:3;width:200px;padding:10px 12px;border-radius:4px;background:#fff;outline:1px solid #ececec;box-shadow:0 6px 18px rgba(0,0,0,.12);font-size:13px;line-height:1.4;text-align:left;color:var(--text-muted);opacity:0;transform:translate(-50%,4px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.part .tip b{display:block;margin-bottom:2px;font-family:var(--helvetica-neue);font-weight:400;font-size:14px;color:var(--text-strong)}
+.part:hover .tip,.part:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+.part.board .tip{bottom:auto;top:calc(100% + 10px)}
+.waves{position:absolute;inset:0;pointer-events:none}
+.waves i{position:absolute;inset:0;border:1.5px solid #f5c542;border-radius:50%;opacity:0}
+.buzzer.ring .waves i{animation:ring .9s ease-out infinite}
+.buzzer.ring .waves i:nth-child(2){animation-delay:.3s} .buzzer.ring .waves i:nth-child(3){animation-delay:.6s}
+@keyframes ring{from{transform:scale(.9);opacity:.9}to{transform:scale(2.2);opacity:0}}
+.circuit-bar{display:flex;align-items:center;justify-content:center;margin-top:36px}
+.circuit-status{font-size:13px;line-height:1.4;text-align:center;color:var(--text-muted)}
+/* breadboard right edge = x 810 of the 10–820 viewBox (1.2% in from the right); black wire bottom = y 538 of 105–550 (2.7% up) */
+.sim-btn{position:absolute;right:1.2%;bottom:2.7%;z-index:0;border:0;cursor:pointer}
+.sim-btn:disabled{opacity:.85;cursor:default}
+/* hand-drawn click icon; redraws itself on hover like the other hand-drawn arrows */
+.click-ic{width:18px;height:18px;margin-right:-1px;overflow:visible;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.sim-btn:hover .click-ic path{stroke-dasharray:1;animation:icon-draw .35s linear both}
+.sim-btn:hover .click-ic path + path{animation-duration:.12s;animation-delay:.35s}
+.sim-btn:hover .click-ic path + path + path{animation-delay:.45s}
+.sim-btn:hover .click-ic path + path + path + path{animation-delay:.55s}
+@media (prefers-reduced-motion: reduce){ .sim-btn:hover .click-ic path{animation:none} }
+@media (prefers-reduced-motion: reduce){ .buzzer.ring .waves i{animation:none;opacity:.6;transform:scale(1.4)} .part .tip{transition:none} }
+@media (max-width: 640px){ .part .tip{width:160px} .circuit-bar{flex-direction:column;gap:10px} }
+.finding-cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.finding-cards.four .finding-card{padding:calc(50% - 47px) 16px 16px}
+.finding-cards.three{margin-top:24px}
+/* Challenge 03: HC-06 vs HC-05 */
+#process .process-media.hc-vs{display:flex;align-items:center;justify-content:center;gap:56px;padding:48px 24px}
+.hc-vs figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+/* same label style as the other image labels in this case study (Home / Calendar) */
+.hc-vs figcaption{font-family:var(--sans);font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+#process .process-media.hc-vs figure img{width:auto;max-width:none;height:150px;margin:0;border-radius:0}
+.hc-vs figure{flex:none}
+.hc-vs .vs{margin-top:24px;font-family:var(--sans);font-size:11px;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+@media (max-width: 640px){ #process .process-media.hc-vs{gap:24px} #process .process-media.hc-vs figure img{height:140px} }
+/* Challenge 01 conditions: shorter boxes, text centred top to bottom */
+.finding-cards.three .finding-card{aspect-ratio:auto;height:136px;padding:24px;justify-content:center}
+/* Problem cards with the hand-drawn illustrations: drawing on top, text under it */
+/* Problem: drawing in a square tile (bento style), body-text caption under the tile.
+   multiply drops the drawings' white backing into the tile grey. */
+.problem-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0.937%;row-gap:24px;margin-top:24px}
+.problem-cards figure{margin:0}
+.problem-cards .tile{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:16px;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.problem-cards img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.problem-cards figcaption{margin-top:10px;padding-right:20px;font-size:13px;line-height:1.4;color:var(--text-muted)} /* same as .caption; right padding keeps neighbouring captions well apart */
+@media (max-width: 900px){ .problem-cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* Design opportunity flip cards: same squares + captions as the problem cards above.
+   The square flips (problem drawing -> response placeholder) and the caption cross-fades, once the card passes ~60% of the screen. */
+.cs-panel .opportunity .prose{margin-top:8px}
+.flip{perspective:900px}
+.flip-in{position:relative;aspect-ratio:1/1;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f8f8f8;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+.face.back{transform:rotateY(180deg)}
+.face .ph{width:100%;aspect-ratio:956/688;border-radius:4px;background:var(--ph)}
+/* response drawings are tightly cropped, so shrink them to leave the same white space as the problem drawings on the front */
+.problem-cards .face.back img{width:56%;max-height:56%;object-fit:contain}
+/* Problem -> Design opportunity: the block pins while you scroll through it (its height is the scroll distance).
+   JS sets --p (0..1); the text swaps around the middle and the cards flip one by one after it. */
+.story::after{content:"";display:block;height:500px} /* spacer: the block stays pinned for this much scrolling */
+.story-pin{position:sticky;top:max(96px,calc(50vh - 230px))}
+.story-heads{display:grid}
+.story-head{grid-area:1/1;transition:opacity .5s ease,transform .5s ease}
+.story-head .prose{margin-top:8px}
+.story-head.is-b{opacity:0;transform:translateY(8px);pointer-events:none}
+.story.swap .story-head.is-a{opacity:0;transform:translateY(-8px);pointer-events:none}
+.story.swap .story-head.is-b{opacity:1;transform:none;pointer-events:auto}
+#opportunity{scroll-margin-top:120px}
+@media (prefers-reduced-motion: reduce){ .story-head{transition:none} }
+.flip figcaption{display:grid}
+.flip figcaption span{grid-area:1/1;transition:opacity .4s ease .2s}
+.flip .cap-back,.flip.on .cap-front{opacity:0}
+.flip.on .cap-back{opacity:1}
+@media (prefers-reduced-motion: reduce){ .flip-in,.flip figcaption span{transition:none} }
+.cs-panel #problem > .prose{margin-top:8px}
+.cs-panel #research > h2 + .prose{margin-top:8px}
+.finding-cards.four .finding-card.art{aspect-ratio:auto;justify-content:flex-start;padding:16px 16px 24px}
+.finding-card.art img{display:block;width:100%;height:auto;aspect-ratio:956/688;object-fit:contain;margin-bottom:12px}
+#process .process-media:not(.compare){padding:32px 0}
+#process .process-media:not(.compare) img{width:60%;margin:0 auto;display:block;border-radius:4px}
+.cs-panel #process .finding-cards + .prose{margin-top:16px}
+.process-media.tryon{display:flex;justify-content:center;align-items:flex-end;gap:24px;padding:48px 24px}
+.process-media.tryon img{height:150px;width:auto;margin:0} /* margin:0 overrides the shared "margin:0 auto" that was spreading them apart */
+.cs-panel #outcomes .process-media + .prose{margin-top:16px}
+.cs-panel #usability .ut-points{margin-top:16px}
+@media (max-width: 900px){ .finding-cards.four{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:7px} }
+@media (max-width: 640px){ .process-media.tryon{flex-wrap:wrap} .process-media.tryon img{height:180px} }
+
+/* SlowFactory-only additions on the shared layout */
+section#solution{scroll-margin-top:24px}
+/* hero: the inline layout uses 12px corners; match the 4px bento corners, and trim the dark edge baked into the phone recording */
+.cs-panel .ts-hero-stage [style*="border-radius:12px"],.cs-panel .ts-hero-stage video{border-radius:4px !important}
+video.bezel{display:block;width:102%;max-width:none;height:auto;margin:-1%;aspect-ratio:606/1314;object-fit:cover}
+.sf-screens{grid-template-columns:repeat(4,120px)}
+.tl-phone img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04)} /* trims the dark edge baked into the recordings */
+/* TLDR stills: a thinner phone frame */
+.sf-screens .tl-phone img{transform:none;border:0;border-radius:0;box-shadow:none;background:none;height:100%} /* clean exports: no trim, and no black frame from the shared .tldr-screens img rule */
+.sf-screens .tl-phone{border:0;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #e4e4e2,0 18px 36px -22px rgba(38,38,38,.25)} /* no black frame: just the screen, with a light edge */
+.kdd-media.sf-wide{margin-top:24px}
+#problem .findings{margin-top:96px}
+.cs-panel .findings .prose{margin-top:8px}
+.process-media.sf-phone{display:flex;justify-content:center;padding:48px 24px;margin-top:24px}
+.process-media.sf-phone .tl-phone{width:180px}
+/* the Recently Viewed clip from the hero bento, centred in its tile the same way */
+.process-media.sf-clip{display:flex;justify-content:center;padding:72px 24px;margin-top:24px}
+.process-media.sf-clip video{display:block;width:36%;height:auto;border-radius:4px;background:#f8f8f8}
+/* Key design decisions: no black phone frame, just the screen with a light stroke.
+   The recordings carry rounded screen corners and a thin dark edge, so clip to their corner shape and trim the edge. */
+.process-media.sf-phone .tl-phone{border:0;border-radius:17% / 7.8%;background:#fff;box-shadow:0 0 0 1px #e4e4e2}
+.process-media.sf-phone .tl-phone video{transform:none;width:102%;max-width:none;height:102%;margin:-1%}
+.process-media.compare .tl-phone.sf-compare{width:170px}
+/* Challenges 01 and 02: no black phone frame, just the screen with a light stroke (V1 and V2 captures have nearly square corners) */
+#process .process-media.compare img{border:0;border-radius:8% / 3.7%;background:#fff;box-shadow:0 0 0 1px #e4e4e2}
+#process .process-media.compare .tl-phone.sf-compare{border:0;border-radius:8% / 3.7%;background:#fff;box-shadow:0 0 0 1px #e4e4e2}
+#process .process-media.compare .tl-phone.sf-compare video{transform:none;width:102%;max-width:none;height:102%;margin:-1%}
+.finding-cards.logos .finding-card{aspect-ratio:auto;height:auto;padding:28px 20px;justify-content:center;gap:6px}
+.finding-cards.logos img{width:28px;height:28px;object-fit:contain;margin-bottom:6px}
+.cs-panel .sf-points{margin-top:24px}
+/* caveat caption with a small info icon */
+.note-warn{display:flex;align-items:flex-start;gap:6px}
+.note-warn .warn{flex:none;margin-top:2px;color:#8a8a8a}
+.sf-four.finding-cards.four .finding-card{aspect-ratio:auto;height:150px;padding:20px 16px;justify-content:center}
+.cs-panel #usability .finding-cards{margin-top:24px}
+.cs-panel #usability .finding-cards + .prose{margin-top:24px}
+.cs-panel #process .ut-facts,.tax-cards{margin-top:24px}
+.tax-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:0.937%}
+.tax-cards .ut-fact{text-align:center}
+.cs-panel #process .ut-facts + .prose,.cs-panel #process .tax-cards + .prose{margin-top:16px}
+.cs-panel #outcomes .ut-facts{margin-top:24px}
+@media (max-width: 640px){ .sf-screens{grid-template-columns:repeat(2,120px)} .tax-cards{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:7px} }
 </style>
 </head>
 <body>
-<a class="logo-stamp" href="./" aria-label="Home"><img src="assets/logo-stamp.png" alt=""></a>
 
-<nav class="cs-nav" aria-label="Case study sections">
+
+<div class="page">
+  <aside class="side">
+    <div class="toc">
+      <a class="logo toc-home" href="./" aria-label="Home"><img src="assets/logo-stamp.png" alt=""></a>
+      <nav class="cs-nav" aria-label="Case study sections">
   <a href="#overview"><i></i><span>overview</span></a>
+  <a href="#tldr"><i></i><span>tldr</span></a>
+  <a href="#my-role"><i></i><span>my role</span></a>
   <a href="#problem"><i></i><span>problem</span></a>
   <a href="#research"><i></i><span>research</span></a>
-  <a href="#iterations"><i></i><span>three iterations</span></a>
-  <a href="#architecture"><i></i><span>information architecture</span></a>
-  <a href="#solution"><i></i><span>final solution</span></a>
-  <a href="#outcome"><i></i><span>outcome &amp; reflection</span></a>
+  <a href="#solution"><i></i><span>design decisions</span></a>
+  <a href="#process"><i></i><span>design process</span></a>
+  <a href="#usability"><i></i><span>testing</span></a>
+  <a href="#outcomes"><i></i><span>outcomes</span></a>
+  <a href="#reflections"><i></i><span>reflections</span></a>
 </nav>
+    </div>
+  </aside>
 
+  <div class="cs-panel">
 <main class="cs">
 
-<!-- 01 · Overview -->
+<!-- Overview -->
 <header id="overview" class="cs-section" style="padding-top:0">
+  <p class="eyebrow">SlowFactory’26</p>
+  <div class="title-row">
+    <h1>Surfacing buried editorial content</h1>
+  </div>
+
   <div class="hero-row">
-    <div class="hero-art"><div style="position:relative;width:100%;aspect-ratio:747/470;container-type:inline-size;overflow:hidden">
+    <div class="hero-art"><div class="ts-stage ts-hero-stage" style="position:relative;width:100%;aspect-ratio:747/470;container-type:inline-size;overflow:hidden">
       <div class="ts-media" style="position:absolute;left:0;top:0;width:29.317cqw;height:17.671cqw;background:#F8F8F8;border-radius:12px"><video data-src="assets/slowfactory/hero-1.mov" muted loop playsinline preload="none" aria-label="Everything Is Political header with the Recently Viewed row" style="position:absolute;left:13.7%;top:23.48%;width:71.23%;height:53.03%;border-radius:4px;object-fit:cover;background:#F8F8F8"></video></div>
       <div style="position:absolute;left:30.924cqw;top:0;width:17.537cqw;height:17.537cqw"><video class="ts-media" data-src="assets/slowfactory/hero-2.mov" muted loop playsinline preload="none" aria-label="Slow Factory bird animation" style="width:100%;height:100%;border-radius:12px;object-fit:cover;background:#F8F8F8"></video></div>
       <div style="position:absolute;left:0;top:19.277cqw;width:48.461cqw;height:43.641cqw;border-radius:12px" data-vt="slowfactory"><video class="ts-media" src="assets/everything-is-political.mp4" autoplay muted loop playsinline preload="auto" aria-label="Everything Is Political mobile walkthrough" style="width:100%;height:100%;border-radius:12px;object-fit:cover;background:#111"></video></div>
       <div class="ts-media" style="position:absolute;left:49.933cqw;top:0;width:50.067cqw;height:62.918cqw;background:#F8F8F8;border-radius:12px"><div style="position:absolute;left:27.54%;top:12.34%;width:44.12%;border-radius:17% / 7.8%;overflow:hidden;background:#F8F8F8;box-shadow:0 0 0 1px #e4e4e2"><video class="bezel" data-src="assets/slowfactory/hero-phone.mov" muted loop playsinline preload="none" aria-label="The final Explore page on a phone"></video></div></div>
     </div></div>
     <div class="hero-meta">
-      <a href="https://slowfactory.earth/" target="_blank" rel="noopener"><img class="sf-logo" src="assets/slowfactory/logo.png" alt="Slow Factory"></a>
       <dl class="facts">
-        <div><dt>Timeline</dt><dd>January–June 2026</dd></div>
-        <div><dt>Role</dt><dd>Product Designer</dd></div>
-        <div><dt>Team</dt><dd>4 designers, 7 developers, 2 PMs</dd></div>
-        <div><dt>Partner</dt><dd><a href="https://slowfactory.earth/" target="_blank" rel="noopener">Slow Factory</a>, via LA Blueprint</dd></div>
-        <div><dt>Tools</dt><dd>Figma, Notion</dd></div>
-      </dl>
+      <div><dt>Timeline</dt><dd>January–June 2026</dd></div>
+      <div><dt>Team</dt><dd>4 designers, 7 developers,<br>2 PMs</dd></div>
+      <div><dt>My role</dt><dd>Product Designer</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Notion</dd></div>
+    </dl>
     </div>
-  </div>
-
-  <div class="title-row">
-    <h1>Turning an editorial archive into a place readers can explore</h1>
-    <div class="title-meta"><button class="role-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="role-pop" aria-label="What I worked on in this project"><span class="ic"><svg width="20" height="18" viewBox="0 0 14.2514 12.8232" fill="none" aria-hidden="true"><path d="M0.5 5.62379C0.975428 5.62332 1.89582 5.54895 2.63547 5.2649" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.63547 5.2649C2.89551 5.16503 3.13321 5.03925 3.32138 4.88165C4.17686 4.16516 4.58113 2.96729 4.86437 2.12396C5.07364 1.50083 4.94675 0.998223 4.78062 0.696345C4.61966 0.403862 4.0791 0.496185 3.55765 0.603515C2.9262 0.733489 2.54609 1.5098 2.2794 2.09225C1.97174 2.76419 2.13541 3.69004 2.41175 4.70102C2.46791 4.90648 2.54412 5.09366 2.63547 5.2649Z" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.63547 5.2649C3.01381 5.97412 3.6519 6.40992 4.20105 6.73848C4.85861 7.13189 5.75393 6.9488 6.71951 6.69175C7.2482 6.55101 7.69852 6.20827 8.09339 5.77468" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.09339 5.77468C8.61849 5.19807 9.04556 4.46079 9.42852 3.82418C9.89596 3.04714 9.88336 2.12394 9.69144 1.5309C9.61136 1.28345 9.22378 1.41188 9.05243 1.4435C8.65357 1.51712 8.33606 2.00425 8.03216 2.51801C7.72323 3.04028 7.78025 4.40053 7.90012 5.34486C7.92092 5.50877 7.99076 5.64986 8.09339 5.77468Z" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.09339 5.77468C8.33758 6.07169 8.76743 6.27653 9.16407 6.47716C9.80393 6.8008 10.9914 6.79564 11.8606 6.71479C12.4057 6.43626 12.8713 6.01315 13.514 5.17956C13.6432 4.99651 13.6964 4.90493 13.7513 4.81058" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.996806 9.86932C1.0001 9.8726 1.00338 9.87589 1.03267 9.83753C1.06195 9.79917 1.11713 9.71905 1.11134 9.64584C1.10554 9.57263 1.0371 9.50875 0.882332 9.44293" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.8393 9.3561C11.8364 9.3561 11.8505 9.34088 11.878 9.30942" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.878 9.30942C11.9078 9.27528 11.9533 9.22199 12.0097 9.14828C12.0607 9.08162 12.0466 8.99033 12.0171 8.98282C11.9876 8.97531 11.9285 9.04535 11.8981 9.12302C11.8745 9.18315 11.8692 9.24658 11.878 9.30942Z" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.878 9.30942C11.8806 9.32777 11.8844 9.34606 11.8892 9.3642C11.9108 9.44452 11.954 9.51944 12.031 9.6053" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.16035 10.8647C6.72892 10.8647 5.79432 10.8906 5.71426 10.9872C5.37531 11.3962 5.67598 12.0053 5.768 12.0817C5.89532 12.1501 6.10395 12.2243 6.33709 12.2894C6.436 12.3131 6.49551 12.3181 6.55683 12.3232" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
-  </div>
-  <p class="lead">Everything Is Political (EIP) is Slow Factory’s editorial platform. Our team reworked how readers <strong>discover, browse, and return to</strong> its stories, mobile-first.</p>
-
-
-  <div class="role-pop" id="role-pop" hidden>
-  <div class="role" role="dialog" aria-modal="true" aria-labelledby="role-title" tabindex="-1">
-    <button class="role-x" type="button" aria-label="Close">×</button>
-    <h3 id="role-title">What I worked on!
-      <svg class="squiggle" viewBox="0 0 160 10" fill="none" aria-hidden="true" preserveAspectRatio="none"><path d="M2 6.5c14-4 26 2.5 40-1s25-3 39 .5 26 3 40-.5 24-3 37 0" pathLength="1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </h3>
-    <ul>
-      <li style="--i:0"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Information architecture and how content is organized</span></li>
-      <li style="--i:1"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The <b>Explore</b> experience, from wireframes to high-fidelity screens</span></li>
-      <li style="--i:2"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Design patterns and the shared design system</span></li>
-      <li style="--i:3"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Accessibility and responsive behavior across devices</span></li>
-      <li style="--i:4"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Running usability sessions and folding the feedback into V2</span></li>
-      <li style="--i:5"><svg class="chk" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.6c1.2 1 2.2 2.2 3.2 3.6 1.9-3.6 4.4-6.6 7.8-9.2" pathLength="1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Working with PMs and developers on scope and feasibility</span></li>
-    </ul>
-    <p class="aside" style="--i:6"><span>one of 4 designers ~</span> The 200+ screens, competitive analysis, and final scope were shared with the team, PMs, and developers.</p>
-  </div>
   </div>
 </header>
 
-<!-- 02 · Problem -->
+<!-- TLDR -->
+<section id="tldr" class="cs-section">
+  <p class="eyebrow">TLDR</p>
+  <h2>I designed a mobile Explore experience that helps readers find stories they care about, giving them a reason to return and subscribe</h2>
+  <div class="tldr-screens sf-screens">
+    <div class="tl-phone"><img src="assets/slowfactory/tldr-1.jpg?v=3" alt="Explore home with Recently Viewed, free articles, and series rows" loading="lazy"></div>
+    <div class="tl-phone"><img src="assets/slowfactory/tldr-2.jpg?v=3" alt="Search with recent searches and explore categories" loading="lazy"></div>
+    <div class="tl-phone"><img src="assets/slowfactory/tldr-3.jpg?v=3" alt="A series page with breadcrumbs, sort, and filter" loading="lazy"></div>
+    <div class="tl-phone"><img src="assets/slowfactory/tldr-4.jpg?v=3" alt="The sort sheet on the series page" loading="lazy"></div>
+  </div>
+  <div class="prose">
+    <p>Everything Is Political (EIP) is Slow Factory’s editorial platform. With LA Blueprint, our team reworked how readers discover, browse, and return to its stories, mobile-first.</p>
+  </div>
+  <div class="tldr-actions">
+    <a class="btn-primary" href="#solution">Skip to solution <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<!-- My role -->
+<section id="my-role" class="cs-section">
+  <p class="eyebrow">My role</p>
+  <h2>I owned the information architecture and the Explore experience</h2>
+  <div class="prose">
+    <ul class="owned">
+      <li>Organized the archive’s content into a clear information architecture</li>
+      <li>Designed the Explore experience, from wireframes to high-fidelity screens</li>
+      <li>Ran usability sessions and worked with PMs and developers to scope what shipped</li>
+    </ul>
+    <p>I was one of four designers. The 200+ screens, competitive analysis, and final scope were shared with the team, PMs, and developers.</p>
+  </div>
+</section>
+
+<!-- Problem -->
 <section id="problem" class="cs-section">
   <p class="eyebrow">The problem</p>
-  <h2 style="text-wrap:wrap">An archive can hold everything. But can readers find&nbsp;anything?</h2>
-  <p class="lead" style="text-wrap:wrap">EIP worked as a chronological archive. The work was strong, but finding it was up&nbsp;to&nbsp;the&nbsp;reader.</p>
-
-  <figure class="browser rv">
-    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Everything Is Political · before</span></div>
-    <video data-src="assets/slowfactory/problem-720.mp4" muted loop playsinline preload="none" aria-label="Scrolling through the original Everything Is Political website: a long grid of similar article cards beside an article-type sidebar"></video>
-  </figure>
-  <p class="caption">The original site: one long grid, one sidebar filter.</p>
-
-  <div class="goal">
-    <h3>What Slow Factory wanted</h3>
-    <ol>
-      <li class="rv" style="--i:0"><span class="k">01</span><b>Discover more</b><span>Readers find stories beyond the latest post.</span></li>
-      <li class="rv" style="--i:1"><span class="k">02</span><b>Come back</b><span>Finding something good gives them a reason to return.</span></li>
-      <li class="rv" style="--i:2"><span class="k">03</span><b>Subscribe</b><span>Returning readers become subscribers.</span></li>
-    </ol>
+  <h2 class="wide">An archive can hold everything, but readers couldn’t find anything</h2>
+  <div class="prose"><p>EIP worked as a chronological archive: one long grid of similar cards and a single sidebar filter. The writing was strong, but finding it was up to the reader.</p></div>
+  <div class="kdd-media dark sf-wide">
+    <video data-src="assets/slowfactory/problem-720.mp4" muted loop playsinline preload="none" aria-label="Scrolling the original Everything Is Political site: a long grid of similar article cards beside an article-type sidebar"></video>
   </div>
 
-  <div class="core">
-    <p class="big rv">It all hinged on readers finding content that felt <em>relevant</em>. But we didn’t know what relevant meant to them.</p>
-    <div class="hmw rv" style="--i:1">
-      <b>How might we</b>
-      <p>help readers discover content that resonates with them, so they keep coming back?</p>
-      <small>First, we had to define “resonates.”</small>
+  <div class="findings">
+    <p class="eyebrow">What Slow Factory wanted</p>
+    <h2>Discovery was the first step to keeping readers</h2>
+    <div class="prose"><p>Every goal depended on readers finding something that felt relevant:</p></div>
+    <div class="finding-cards">
+      <div class="finding-card"><h3>Discover more</h3><p>Readers find stories beyond the latest post.</p></div>
+      <div class="finding-card"><h3>Come back</h3><p>Finding something good gives them a reason to return.</p></div>
+      <div class="finding-card"><h3>Subscribe</h3><p>Returning readers become subscribers.</p></div>
+    </div>
+  </div>
+
+  <div class="opportunity">
+    <p class="eyebrow">Design opportunity</p>
+    <div class="hmw">
+      <p>How might we help readers discover content that resonates with them, so they keep coming back?</p>
     </div>
   </div>
 </section>
 
-<!-- 03 · Research -->
+<!-- Research -->
 <section id="research" class="cs-section">
-  <p class="eyebrow">Research &amp; discovery</p>
-  <h2>Understanding what “relevant” means.</h2>
-  <p class="lead">What makes someone feel they found <strong>the right</strong> piece, not just any piece? Without access to readers, we studied three platforms that already turn discovery into subscriptions.</p>
-
-  <div class="comp">
-    <div class="tile rv" style="--i:0"><div class="lg"><img src="assets/slowfactory/medium.png" alt=""><b>Medium</b></div><p>Paid access to every article.</p></div>
-    <div class="tile rv" style="--i:1"><div class="lg"><img src="assets/slowfactory/substack.png" alt=""><b>Substack</b></div><p>Writers publish straight to subscribers’ inboxes.</p></div>
-    <div class="tile rv" style="--i:2"><div class="lg"><img src="assets/slowfactory/patreon.png" alt=""><b>Patreon</b></div><p>Supporters pay for a creator’s work.</p></div>
+  <p class="eyebrow">Research</p>
+  <h2>Understanding what “relevant” means</h2>
+  <div class="prose"><p>Without access to readers, we studied <strong>Medium</strong>, <strong>Substack</strong>, and <strong>Patreon</strong>, platforms that already turn discovery into subscriptions. Here’s what they have in common:</p></div>
+  <div class="finding-cards">
+    <div class="finding-card"><h3>Let readers choose</h3><p>Topic filters surface what people care about.</p></div>
+    <div class="finding-card"><h3>Give readers a way to interact</h3><p>Likes, saves, and comments bring people back.</p></div>
+    <div class="finding-card"><h3>More isn’t more discovery</h3><p>A clear layout beats a bigger one.</p></div>
   </div>
-
-  <div class="patterns">
-    <div>
-      <h3>How they make content feel relevant</h3>
-      <p class="caption" style="font-size:14px;line-height:1.55;margin-top:8px">Common to all three.</p>
-    </div>
-    <ol>
-      <li class="rv" style="--i:0"><div><b>Let readers choose what they see</b><span>Topic filters surface what you care about.</span></div></li>
-      <li class="rv" style="--i:1"><div><b>Give readers a way to interact</b><span>Likes, saves, and comments bring people back.</span></div></li>
-      <li class="rv" style="--i:2"><div><b>More content isn’t more discovery</b><span>A clear layout beats a bigger one.</span></div></li>
-    </ol>
-  </div>
-
-  <div class="hyp">
-    <div class="q rv">
-      <b>So, our working definition</b>
-      <p>Readers don’t come back because there’s more content. They come back when they can easily find what’s relevant to them.</p>
-    </div>
-    <div class="note rv" style="--i:1">
-      <p><b>The catch.</b> They serve many publishers at huge scale. Slow Factory is one small nonprofit, so we borrowed patterns, not solutions.</p>
-      <p><b>What we didn’t have.</b> No reader interviews. Testing was with admins, so we treated it as directional.</p>
-    </div>
-  </div>
+  <p class="caption note-warn" style="margin-top:16px"><svg class="warn" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".8" fill="currentColor"/></svg><span>They serve many publishers at huge scale and Slow Factory is one small nonprofit, so we borrowed patterns, not solutions.</span></p>
 </section>
 
-<!-- 04 · Iterations -->
-<section id="iterations" class="cs-section">
-  <p class="eyebrow">Three iterations</p>
-  <h2 style="text-wrap:wrap">How Explore changed from a big idea to something&nbsp;we&nbsp;could&nbsp;ship.</h2>
-  <p class="lead">What could discovery be, what do people reach for, and what can we support today?</p>
-
-  <div class="evo">
-    <a class="v rv" style="--i:0" href="#v1" aria-label="Jump to V1, the initial concept">
-      <div class="st"><div class="dev"><img src="assets/slowfactory/v1-home.png" alt="V1 Explore: For You, Channels to Follow, and Authors to Follow sections"></div></div>
-      <div class="vn"><b>V1</b><span>Initial concept</span></div>
-      <p>What if discovery felt more like exploration?</p>
-    </a>
-    <div class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><small>tested with<br>4 admins</small></div>
-    <a class="v rv" style="--i:1" href="#v2" aria-label="Jump to V2, after usability testing">
-      <div class="st"><div class="dev"><video data-src="assets/slowfactory/v2-explore.mov" muted loop playsinline preload="none" aria-label="V2 Explore prototype with Recently Viewed, Editor's Pick, and topic rows"></video></div></div>
-      <div class="vn"><b>V2</b><span>After usability testing</span></div>
-      <p>Users wanted more control.</p>
-    </a>
-    <div class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><small>scoped to<br>dev capacity</small></div>
-    <a class="v last rv" style="--i:2" href="#v3" aria-label="Jump to V3, the final design">
-      <div class="st"><div class="dev"><video data-src="assets/slowfactory/v3-explore.mov" muted loop playsinline preload="none" aria-label="V3 Explore prototype with Recently Viewed and taxonomy rows"></video></div></div>
-      <div class="vn"><b>V3</b><span>Final design</span></div>
-      <p>The one we could actually ship.</p>
-    </a>
-  </div>
-
-  <div class="mx-wrap rv">
-    <h3>Every feature, across every version</h3>
-    <table class="mx">
-      <thead><tr><th scope="col">Feature</th><th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th></tr></thead>
-      <tbody>
-        <tr><td>Curated picks</td><td><span class="st-c in">“For You”</span></td><td><span class="st-c ren">Renamed “Editor’s Pick”</span></td><td><span class="st-c def">Deferred</span></td></tr>
-        <tr><td>Channels to follow</td><td><span class="st-c in">Included</span></td><td><span class="st-c rem">Removed</span></td><td><span class="st-c none">—</span></td></tr>
-        <tr><td>Authors to follow</td><td><span class="st-c in">Included</span></td><td><span class="st-c in">Kept</span></td><td><span class="st-c def">Deferred</span></td></tr>
-        <tr><td>Likes &amp; saves</td><td><span class="st-c in">Included</span></td><td><span class="st-c in">Kept</span></td><td><span class="st-c def">Deferred</span></td></tr>
-        <tr><td>Topic selection<small>became taxonomy filtering</small></td><td><span class="st-c none">—</span></td><td><span class="st-c add">Added</span></td><td><span class="st-c shp">Shipped</span></td></tr>
-        <tr><td>Recently viewed</td><td><span class="st-c none">—</span></td><td><span class="st-c add">Added</span></td><td><span class="st-c shp">Shipped</span></td></tr>
-        <tr><td>Top articles</td><td><span class="st-c none">—</span></td><td><span class="st-c add">Added</span></td><td><span class="st-c def">Deferred</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- V1 -->
-  <article id="v1" class="ver">
-    <div class="ver-head">
-      <div class="ver-num">V1<small>Initial concept</small></div>
-      <div>
-        <h3>What if discovery felt more like exploration?</h3>
-        <div class="prose"><p>Competitors paired editorial picks with social discovery, so V1 stacked three curated sections.</p></div>
-        <p class="assume"><b>The assumption</b>Following channels and authors would personalize the feed, so readers wouldn’t need filters.</p>
-      </div>
-    </div>
-    <div class="v1-screens">
-      <figure class="rv" style="--i:0"><div class="dev"><img src="assets/slowfactory/v1-home.png" alt="V1 Explore home with For You, Channels to Follow, and Authors to Follow" loading="lazy"></div><figcaption><b>Explore home</b>Three curated rows</figcaption></figure>
-      <figure class="rv" style="--i:1"><div class="dev"><img src="assets/slowfactory/v1-articles.png" alt="V1 For You list of article cards with like, save, and share" loading="lazy"></div><figcaption><b>Articles to read</b>Editorial picks, with like and save</figcaption></figure>
-      <figure class="rv" style="--i:2"><div class="dev"><img src="assets/slowfactory/v1-channels.png" alt="V1 grid of channels with Join buttons" loading="lazy"></div><figcaption><b>Channels to follow</b>Join a topic channel</figcaption></figure>
-      <figure class="rv" style="--i:3"><div class="dev"><img src="assets/slowfactory/v1-authors.png" alt="V1 grid of authors with Follow buttons" loading="lazy"></div><figcaption><b>Authors to follow</b>Follow a writer</figcaption></figure>
-    </div>
-  </article>
-
-  <!-- V2 -->
-  <article id="v2" class="ver">
-    <div class="ver-head">
-      <div class="ver-num">V2<small>After usability testing</small></div>
-      <div>
-        <h3>We learned that users wanted more control.</h3>
-        <div class="prose"><p>Moderated 1:1 sessions with <strong>4 Slow Factory admins</strong>, three tasks each.</p></div>
-      </div>
-    </div>
-    <div class="tasks">
-      <div class="rv" style="--i:0"><span class="k">Task 01</span><p>Find an article you’d want to read.</p></div>
-      <div class="rv" style="--i:1"><span class="k">Task 02</span><p>Return to an article you viewed earlier.</p></div>
-      <div class="rv" style="--i:2"><span class="k">Task 03</span><p>Find an article within a specific topic.</p></div>
-    </div>
-
-    <figure class="quote rv">
-      <span class="mk" aria-hidden="true">“</span>
-      <blockquote>Oh I really like this. I can just pick what topics are most important to me and what I actually want to see.</blockquote>
-      <figcaption><b>Maya</b>, Slow Factory admin, during a moderated session</figcaption>
-    </figure>
-
-    <div class="map">
-      <div class="map-head"><span>What we found</span><span></span><span>What we changed</span></div>
-      <div class="map-row rv" style="--i:0">
-        <div class="need"><b>Channels weren’t intuitive</b>Users didn’t see how they fit browsing.</div>
-        <div class="arr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="resp"><span class="tag gray">Removed</span><b>Channels replaced with topic selection</b>A model people already understood.</div>
-      </div>
-      <div class="map-row rv" style="--i:1">
-        <div class="need"><b>“For You” felt vague</b>Personalized, or picked by editors?</div>
-        <div class="arr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="resp"><span class="tag gray">Renamed</span><b>“For You” became “Editor’s Pick”</b>Says who chose it.</div>
-      </div>
-      <div class="map-row rv" style="--i:2">
-        <div class="need"><b>Recently viewed was expected</b>Users went looking for a way back.</div>
-        <div class="arr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="resp"><span class="tag acc">Added</span><b>A Recently Viewed row</b>Right where they looked.</div>
-      </div>
-      <div class="map-row rv" style="--i:3">
-        <div class="need"><b>Topic selection resonated</b>It felt like real control.</div>
-        <div class="arr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="resp"><span class="tag acc">Added</span><b>Topic selection on Explore</b>Readers shape the page.</div>
-      </div>
-    </div>
-    <p class="also"><b>Also added:</b> Top Articles, a second way in.</p>
-
-    <div class="ba rv">
-      <figure><div class="ba-head">Before · V1</div><div class="dev" style="margin-top:12px"><img src="assets/slowfactory/v1-home.png" alt="V1 Explore home" loading="lazy"></div><figcaption><b>V1</b> curated rows</figcaption></figure>
-      <ul aria-label="What changed from V1 to V2">
-        <li><span class="ch"><s>Channels to follow</s><svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Topic rows</span>Art of Resistance, Collective Healing, and more</li>
-        <li><span class="ch"><s>For You</s><svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Editor’s Pick</span>Says who chose it</li>
-        <li><span class="ch">+ Recently Viewed</span>Pinned near the top of Explore</li>
-        <li><span class="ch">+ Top articles this week</span>A second way into the archive</li>
-      </ul>
-      <figure><div class="ba-head">After · V2</div><div class="dev" style="margin-top:12px"><video data-src="assets/slowfactory/v2-explore.mov" muted loop playsinline preload="none" aria-label="V2 Explore prototype"></video></div><figcaption><b>V2</b> reader-controlled</figcaption></figure>
-    </div>
-
-    <div class="note" style="margin-top:24px">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#6BADDB" stroke-width="1.3"/><path d="M8 7v4.2M8 4.6v.1" stroke="#6BADDB" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <p><b>Who we tested with.</b> Our participants were admins who know the platform well, not everyday readers. Their feedback challenged our assumptions but still needs validating with readers.</p>
-    </div>
-  </article>
-
-  <!-- V3 -->
-  <article id="v3" class="ver last">
-    <div class="ver-head">
-      <div class="ver-num">V3<small>Final design</small></div>
-      <div>
-        <h3>The best solution was the one we could actually ship.</h3>
-        <div class="prose"><p>Development constraints meant V2 couldn’t ship as designed. With PMs and developers, we checked what each feature needed and kept the two the platform could already support.</p></div>
-      </div>
-    </div>
-
-    <div class="ship">
-      <div class="stg rv"><div class="dev"><video data-src="assets/slowfactory/v3-explore.mov" muted loop playsinline preload="none" aria-label="V3 Explore prototype: Recently Viewed, then rows for series and topics, a sort sheet, and a series page"></video></div></div>
-      <div class="deps rv" style="--i:1">
-        <div class="dep" style="margin-top:0">
-          <div class="dep-group acc">Shipped</div>
-          <div class="dep-row ok"><b>Taxonomy filtering</b><span class="need"><i></i>Existing content tags, no new backend</span><span class="st-c shp">Shipped</span></div>
-          <div class="dep-row ok"><b>Recently viewed</b><span class="need"><i></i>Local storage only</span><span class="st-c shp">Shipped</span></div>
-          <div class="dep-group">Deferred, not abandoned</div>
-          <div class="dep-row"><b>Editor’s Pick</b><span class="need"><i></i>Ongoing editorial upkeep</span><span class="st-c def">Deferred</span></div>
-          <div class="dep-row"><b>Top Articles</b><span class="need"><i></i>Backend ranking logic</span><span class="st-c def">Deferred</span></div>
-          <div class="dep-row"><b>Likes &amp; saves</b><span class="need"><i></i>Social infrastructure</span><span class="st-c def">Deferred</span></div>
-          <div class="dep-row"><b>Authors to follow</b><span class="need"><i></i>A future community-focused phase</span><span class="st-c def">Deferred</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="note" style="margin-top:24px">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#6BADDB" stroke-width="1.3"/><path d="M8 7v4.2M8 4.6v.1" stroke="#6BADDB" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <p><b>The tradeoff.</b> V3 solves discovery but doesn’t yet build community. The deferred features would turn EIP from an archive into an ecosystem. They’re postponed, not dropped.</p>
-    </div>
-  </article>
-</section>
-
-<!-- 05 · Information architecture -->
-<section id="architecture" class="cs-section">
-  <p class="eyebrow">Information architecture<span class="mine">my focus</span></p>
-  <h2>Organizing a large archive so readers don’t have to.</h2>
-  <p class="lead" style="text-wrap:wrap">Every article already had tags. The work was choosing which ones readers&nbsp;browse&nbsp;by,&nbsp;and&nbsp;where&nbsp;each&nbsp;appears.</p>
-
-  <div class="tax" id="tax">
-    <div class="tax-row"><div class="n">27<small>Locations</small></div><div class="dots" data-n="27" aria-hidden="true"></div><p class="ex"><b>Example</b><span>Lebanon, Palestine, New York</span></p></div>
-    <div class="tax-row"><div class="n">11<small>Topics</small></div><div class="dots" data-n="11" aria-hidden="true"></div><p class="ex"><b>Example</b><span>Art of Resistance, Climate &amp; Culture, Collective Healing</span></p></div>
-    <div class="tax-row"><div class="n">9<small>Issues</small></div><div class="dots" data-n="9" aria-hidden="true"></div><p class="ex"><b>Example</b><span>Issue 12</span></p></div>
-    <div class="tax-row"><div class="n">8<small>Series</small></div><div class="dots" data-n="8" aria-hidden="true"></div><p class="ex"><b>Example</b><span>Music Is Political, A Woman Is a School, EIP TV</span></p></div>
-    <div class="tax-row ff"><div class="n">6<small>Filed under</small></div><div class="dots" data-n="6" aria-hidden="true"></div><p class="ex"><b>Used as a filter</b><span>Essays, Events, Excerpts, Interviews, Music, Visual</span></p></div>
-  </div>
-  <p class="tax-sum"><b>61 tags, 5 attributes.</b> 4 group stories, so they became places to browse. One describes format, so it became a filter.</p>
-
-  <div class="layers">
-    <div class="layer rv" style="--i:0"><span class="k">01</span><h3>Explore</h3><p>One row per attribute. A sampler, not the archive.</p><span class="shows">Series · Topics · Locations · Issues</span></div>
-    <div class="layer rv" style="--i:1"><span class="k">02</span><h3>Browse all</h3><p>Everything in one attribute, with breadcrumbs.</p><span class="shows">Full list per attribute</span></div>
-    <div class="layer rv" style="--i:2"><span class="k">03</span><h3>Narrow</h3><p>Sort, or filter by format.</p><span class="shows">Sort · Filter by format</span></div>
-  </div>
-</section>
-
-<!-- 06 · Final solution -->
+<!-- Key design decisions -->
 <section id="solution" class="cs-section">
-  <p class="eyebrow">The final solution</p>
-  <h2>Find what you came for, and pick up where you left off.</h2>
-  <p class="lead">Browse by interest, narrow down, and come back to what you were reading.</p>
+  <div class="kdd" style="margin-top:0">
+    <p class="eyebrow">Key design decisions</p>
+    <h2>Pick up where you left off</h2>
+    <div class="prose"><p>Recently Viewed sits at the top of Explore, stored locally with no new backend.</p></div>
+    <div class="process-media sf-clip"><video data-src="assets/slowfactory/hero-1.mov" muted loop playsinline preload="none" aria-label="The Everything Is Political header with the Recently Viewed row"></video></div>
 
-  <div class="sol">
-    <div class="chs" role="group" aria-label="Parts of the final Explore experience">
-      <button type="button" class="ch-btn" data-src="assets/slowfactory/v3-explore.mov" data-t="0" data-end="4" aria-pressed="true"><span class="n">01</span><b>Pick up where you left off</b><span class="d"><span><p>Recently Viewed tops Explore, stored locally with no new backend.</p><em>answers “no way back”</em></span></span></button>
-      <button type="button" class="ch-btn" data-src="assets/slowfactory/solution.mov" data-t="0" data-end="2.2" aria-pressed="false"><span class="n">02</span><b>Browse by what it’s about</b><span class="d"><span><p>Rows by series, topic, location, and issue replace one endless grid.</p><em>answers “browsing means scrolling”</em></span></span></button>
-      <button type="button" class="ch-btn" data-src="assets/slowfactory/solution.mov" data-t="2.2" data-end="8.5" aria-pressed="false"><span class="n">03</span><b>Search by category</b><span class="d"><span><p>The same 4 categories, so search works like browsing.</p><em>one structure, everywhere</em></span></span></button>
-      <button type="button" class="ch-btn" data-src="assets/slowfactory/solution.mov" data-t="8.5" data-end="17" aria-pressed="false"><span class="n">04</span><b>Go deeper into a series</b><span class="d"><span><p>A full list, with breadcrumbs showing where you are.</p><em>answers “every article looks alike”</em></span></span></button>
-      <button type="button" class="ch-btn" data-src="assets/slowfactory/solution.mov" data-t="17" data-end="27" aria-pressed="false"><span class="n">05</span><b>Sort and filter</b><span class="d"><span><p>By date, or by format like essays and interviews.</p><em>answers “one way to narrow”</em></span></span></button>
-      <button type="button" class="ch-btn" data-src="assets/slowfactory/solution.mov" data-t="27" data-end="38" aria-pressed="false"><span class="n">06</span><b>Locations and issues</b><span class="d"><span><p>One pattern for every attribute, learned once.</p><em>consistent all the way down</em></span></span></button>
-    </div>
-    <div class="sol-stage">
-      <span class="tag gray">Final design</span>
-      <div class="dev"><video id="sol-video" data-src="assets/slowfactory/v3-explore.mov" muted playsinline preload="none" aria-label="Final Explore experience: Recently Viewed"></video></div>
-      <div class="prog" aria-hidden="true"><i id="sol-prog"></i></div>
-    </div>
-  </div>
+    <h2 class="kdd-next">Browse by what it’s about</h2>
+    <div class="prose"><p>Rows by series, topic, location, and issue replace one endless grid.</p></div>
+    <div class="process-media sf-phone"><div class="tl-phone"><video data-src="assets/slowfactory/solution.mov" muted loop playsinline preload="none" data-loop-start="8.5" data-loop-end="17" aria-label="Browsing a series, with breadcrumbs showing where you are"></video></div></div>
 
-  <div class="back">
-    <h3>Back to the problem</h3>
-    <p>Each piece answers a problem from the original archive.</p>
-    <div class="map">
-      <div class="map-head"><span>Before</span><span></span><span>Now</span></div>
-      <div class="map-row rv" style="--i:0"><div class="need"><b>Every article looks alike</b></div><div class="arr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="resp"><b>A clear hierarchy</b>Explore, then an attribute, then a story.</div></div>
-      <div class="map-row rv" style="--i:1"><div class="need"><b>Browsing means scrolling</b></div><div class="arr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="resp"><b>Rows by interest</b>Start from a topic, series, location, or issue.</div></div>
-      <div class="map-row rv" style="--i:2"><div class="need"><b>One way to narrow</b></div><div class="arr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="resp"><b>Taxonomy filtering</b>5 attributes, built on tags that already existed.</div></div>
-      <div class="map-row rv" style="--i:3"><div class="need"><b>No way back</b></div><div class="arr"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="resp"><b>Recently Viewed</b>The first thing on Explore.</div></div>
-    </div>
-    <div class="note claim">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#6BADDB" stroke-width="1.3"/><path d="M8 7v4.2M8 4.6v.1" stroke="#6BADDB" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <p><b>What we can and can’t say.</b> We aimed for easier discovery and a stronger path to repeat visits and subscriptions. We haven’t measured either.</p>
-    </div>
+    <h2 class="kdd-next">Sort and filter</h2>
+    <div class="prose"><p>Narrow by date, or by format like essays and interviews.</p></div>
+    <div class="process-media sf-phone"><div class="tl-phone"><video data-src="assets/slowfactory/solution.mov" muted loop playsinline preload="none" data-loop-start="17" data-loop-end="27" aria-label="Sorting and filtering by format"></video></div></div>
   </div>
 </section>
 
-<!-- 07 · Outcome -->
-<section id="outcome" class="cs-section">
-  <p class="eyebrow">Outcome &amp; reflection</p>
-  <h2>A smaller scope. A more shippable experience.</h2>
-
-  <div class="impact-row">
-    <div class="impact-boxes">
-      <div class="ibox">
-        <div class="ihead"><img src="assets/slowfactory/impact-metrics.png" alt="" loading="lazy" style="width:35px;height:34px"><h3>What we delivered</h3></div>
-        <p>A refined Explore experience with taxonomy filtering and Recently Viewed, scoped to the platform’s existing infrastructure.</p>
-      </div>
-      <div class="ibox">
-        <div class="ihead"><img src="assets/slowfactory/impact-takeaways.png" alt="" loading="lazy" style="width:38px;height:33px"><h3>How it landed</h3></div>
-        <p>Usability feedback from Slow Factory admins shaped the final direction. Retention and subscriptions weren’t measured.</p>
-      </div>
-      <div class="ibox">
-        <div class="ihead"><img src="assets/slowfactory/impact-next.png" alt="" loading="lazy" style="width:36px;height:35px"><h3>Next steps</h3></div>
-        <p>Launch on Google Play and the App Store, then revisit Editor’s Pick, Top Articles, likes and saves, and Authors to Follow.</p>
-      </div>
-    </div>
-    <iframe src="assets/slowfactory/imessage.html" title="A note from Izabella and the Slow Factory team" loading="lazy"></iframe>
+<!-- Design process -->
+<section id="process" class="cs-section">
+  <p class="eyebrow">Design process</p>
+  <p class="challenge-no">Challenge 01</p>
+  <h2>What if discovery felt more like exploration?</h2>
+  <div class="process-media compare flow">
+    <figure><figcaption>V1 · Initial concept</figcaption><div class="phones">
+      <img src="assets/slowfactory/v1-home.png" alt="V1 Explore home with For You, Channels to Follow, and Authors to Follow" loading="lazy">
+      <img src="assets/slowfactory/v1-articles.png" alt="V1 list of article cards with like, save, and share" loading="lazy">
+      <img src="assets/slowfactory/v1-channels.png" alt="V1 grid of channels with Join buttons" loading="lazy">
+      <img src="assets/slowfactory/v1-authors.png" alt="V1 grid of authors with Follow buttons" loading="lazy">
+    </div></figure>
   </div>
+  <div class="prose"><p><strong>Following instead of filtering.</strong> V1 stacked curated rows, assuming that following channels and authors would personalize the feed.</p></div>
 
-  <div class="learned">
-    <div>
-      <h3>Design for the platform you have.</h3>
-      <p>Medium and Substack serve far more publishers. Slow Factory needed something its small team could sustain.</p>
-    </div>
-    <div>
-      <h3>Let testing challenge the plan.</h3>
-      <p>We expected following channels to replace filtering. Testing showed people wanted to pick topics directly.</p>
-    </div>
-    <div>
-      <h3>Valuable isn’t the same as feasible.</h3>
-      <p>Two features that ship beat six that can’t. Next time I’d bring PMs and developers in from V1, so constraints shape the concept instead of trimming it.</p>
-    </div>
+  <p class="challenge-no challenge-next">Challenge 02</p>
+  <h2>Did readers want curation or control?</h2>
+  <div class="process-media compare">
+    <figure><figcaption>V1</figcaption><img src="assets/slowfactory/v1-home.png" alt="V1 Explore home with curated rows" loading="lazy"></figure>
+    <figure><figcaption>V2</figcaption><div class="tl-phone sf-compare"><video data-src="assets/slowfactory/v2-explore.mov" muted loop playsinline preload="none" aria-label="V2 Explore with Recently Viewed, Editor’s Pick, and topic rows"></video></div></figure>
   </div>
+  <div class="prose"><p><strong>Readers wanted control.</strong> Testing showed topic selection resonated, so channels became topic rows, “For You” became “Editor’s Pick,” and we added Recently Viewed.</p></div>
 
-  <nav class="end" aria-label="More work">
-    <a href="./">← Back to work</a>
-    <a href="#overview">Back to top ↑</a>
-  </nav>
+  <p class="challenge-no challenge-next">Challenge 03</p>
+  <h2>What could we actually ship?</h2>
+  <div class="ut-facts sf-ship">
+    <div class="ut-fact"><p class="ut-label">Shipped</p><p><strong>Taxonomy filtering</strong> on existing content tags<br><strong>Recently viewed</strong> in local storage</p></div>
+    <div class="ut-fact"><p class="ut-label">Deferred</p><p>Editor’s Pick, Top Articles, likes and saves, and Authors to follow</p></div>
+  </div>
+  <div class="prose"><p><strong>Build on what exists.</strong> With PMs and developers, we checked what each feature needed and kept the two the platform could already support.</p></div>
+
+  <p class="challenge-no challenge-next">Challenge 04</p>
+  <h2>How do we organize 61 tags so readers don’t have to?</h2>
+  <div class="tax-cards">
+    <div class="ut-fact"><b>27</b><p>Locations</p></div>
+    <div class="ut-fact"><b>11</b><p>Topics</p></div>
+    <div class="ut-fact"><b>9</b><p>Issues</p></div>
+    <div class="ut-fact"><b>8</b><p>Series</p></div>
+    <div class="ut-fact"><b>6</b><p>Formats</p></div>
+  </div>
+  <div class="prose"><p><strong>Four ways to browse, one way to filter.</strong> Locations, topics, issues, and series group stories, so they became places to browse. Format describes a story, so it became a filter.</p></div>
 </section>
 
+<!-- Testing -->
+<section id="usability" class="cs-section">
+  <p class="eyebrow">Usability testing</p>
+  <h2>Putting V1 in front of people</h2>
+  <div class="prose"><p>We ran moderated 1:1 sessions with <strong>4</strong> Slow Factory admins, three tasks each: find an article, return to one, and find one in a topic. We found:</p></div>
+  <div class="finding-cards four sf-four">
+    <div class="finding-card"><h3>Channels confused</h3><p>Users didn’t see how they fit browsing.</p></div>
+    <div class="finding-card"><h3>“For You” felt vague</h3><p>Personalized, or picked by editors?</p></div>
+    <div class="finding-card"><h3>A way back was expected</h3><p>Users looked for recently viewed.</p></div>
+    <div class="finding-card"><h3>Topics felt like control</h3><p>Picking topics resonated.</p></div>
+  </div>
+  <div class="prose"><p><strong>“Oh I really like this. I can just pick what topics are most important to me.”</strong> Maya, Slow Factory admin</p></div>
+  <p class="fine-print">Participants were admins who know the platform well, not everyday readers, so the findings still need validating with readers.</p>
+</section>
+
+<!-- Outcomes -->
+<section id="outcomes" class="cs-section">
+  <p class="eyebrow">Outcomes</p>
+  <h2>A smaller scope, and a more shippable experience</h2>
+  <div class="prose"><p>We delivered a refined Explore experience with taxonomy filtering and Recently Viewed, built on the platform’s existing infrastructure.</p></div>
+  <div class="ut-facts">
+    <div class="ut-fact"><p class="ut-label">What we delivered</p><p>Explore page with taxonomy filtering and Recently Viewed.</p></div>
+    <div class="ut-fact"><p class="ut-label">Next steps</p><p>Launch on Google Play and the App Store, then revisit the deferred features.</p></div>
+  </div>
+  <!-- two photos side by side at one shared height, each at its own shape so nobody is cropped -->
+  <div class="outcome-photos sf-pair">
+    <img src="assets/slowfactory/slow-team.jpg" alt="The Slow Factory team in matching #SLOW shirts posing on an outdoor staircase" loading="lazy">
+    <img src="assets/slowfactory/bp-team.jpg" alt="The team smiling together behind gold BP balloons" loading="lazy">
+  </div>
+</section>
+
+<!-- Reflections -->
+<section id="reflections" class="cs-section">
+  <p class="eyebrow">Reflections</p>
+  <h2>A huge shoutout to LA Blueprint, and what I’m taking with me</h2>
+  <div class="prose">
+    <p>Valuable isn’t the same as feasible: two features that ship beat six that can’t. Next time, I’d bring PMs and developers in from V1, so constraints shape the concept instead of trimming it.</p>
+    <p>A special thank you to LA Blueprint for the chance to design for a nonprofit doing meaningful work. It reaffirmed my north star: designing for social good.</p>
+  </div>
+  <div class="reflect-photo">
+    <img src="assets/slowfactory/blueprint-team.jpg" alt="The LA Blueprint team dressed in white, posing together on the grass under the trees" loading="lazy">
+  </div>
+</section>
+
+<!-- Explore more: the other two case studies, same cards as the homepage -->
+<section class="cs-section explore">
+  <p class="eyebrow">Explore more</p>
+  <div class="explore-cards">
+    <a class="card" href="/townshare">
+      <div class="media" data-vt="townshare">
+        <video src="assets/townshare.mp4" autoplay muted loop playsinline preload="metadata" aria-label="TownShare walkthrough: choosing a fridge and posting a status update with photos"></video>
+      </div>
+      <div class="card-text">
+        <h2 class="title">Connecting Oakland donors to community fridges</h2>
+        <p class="meta">TownShare’26</p>
+      </div>
+    </a>
+    <a class="card" href="/beleaf">
+      <div class="media" data-vt="beleaf">
+        <video src="assets/beleaf.mp4" autoplay muted loop playsinline preload="metadata" aria-label="beleaf fall-detection code and sensor test footage"></video>
+      </div>
+      <div class="card-text">
+        <h2 class="title">A wearable fall detection device</h2>
+        <p class="meta">beleaf’23</p>
+      </div>
+    </a>
+  </div>
+</section>
 </main>
+  </div>
+</div>
 
 <script>
 // Highlight the section in view in the side nav
@@ -813,106 +1020,122 @@ h3{font-size:19px;line-height:1.3}
   addEventListener('resize', update);
   update();
 })();
-// Taxonomy dots: one dot per tag
-document.querySelectorAll('.dots').forEach(d => {
-  d.innerHTML = Array.from({ length: +d.dataset.n }, (_, i) => `<i style="--d:${i}"></i>`).join('');
-});
-// Reveal on scroll
+// Problem -> Design opportunity: while the block is pinned, swap the text at 40% of the way through,
+// then flip the four cards one after another (50%, 60%, 70%, 80%). Scrolling back up reverses it.
 (() => {
-  const els = document.querySelectorAll('.rv, .tax');
-  if (!('IntersectionObserver' in window)) return els.forEach(e => e.classList.add('seen'));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: 0.2, rootMargin: '0px 0px -40px 0px' });
-  els.forEach(e => io.observe(e));
+  const story = document.querySelector('.story');
+  if (!story) return;
+  const pin = story.querySelector('.story-pin');
+  const cards = [...story.querySelectorAll('.flip')];
+  const update = () => {
+    const top = parseFloat(getComputedStyle(pin).top) || 0;
+    const travel = story.offsetHeight - pin.offsetHeight;
+    const p = Math.min(1, Math.max(0, (top - story.getBoundingClientRect().top) / travel));
+    story.classList.toggle('swap', p > 0.4);
+    cards.forEach((c, i) => c.classList.toggle('on', p > 0.5 + i * 0.1));
+  };
+  addEventListener('scroll', update, { passive: true }); // cheap enough to run on every scroll event
+  addEventListener('resize', update);
+  update();
 })();
-// Videos are large: attach the source only when one gets close, and only play what's on screen
+// Interactive circuit: a buzzer beep made in the browser (no sound file), and a "simulate a fall" walk-through
+(() => {
+  const circuit = document.querySelector('.circuit');
+  if (!circuit) return;
+  const status = document.getElementById('sim-status');
+  const btn = document.getElementById('sim-fall');
+  const part = n => circuit.querySelector(`[data-part="${n}"]`);
+  const buzzer = part('buzzer');
+  let ctx;
+  // three short beeps, like a piezo alarm; sound only ever plays after a click
+  const beep = (count = 3) => new Promise(done => {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    const t0 = ctx.currentTime + 0.02;
+    for (let i = 0; i < count; i++) {
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = t0 + i * 0.28;
+      o.type = 'square'; o.frequency.value = 2300;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.06, t + 0.01);
+      g.gain.setValueAtTime(0.06, t + 0.15); g.gain.linearRampToValueAtTime(0, t + 0.17);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.2);
+    }
+    buzzer.classList.add('ring');
+    setTimeout(() => { buzzer.classList.remove('ring'); done(); }, count * 280 + 300);
+  });
+  buzzer.addEventListener('click', () => { status.textContent = 'Beep beep beep: the alarm sounds right on the device.'; beep(); });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let running = false;
+  btn.addEventListener('click', async () => {
+    if (running) return;
+    running = true; btn.disabled = true;
+    const light = n => { circuit.querySelectorAll('.lit').forEach(e => e.classList.remove('lit')); if (n) part(n).classList.add('lit'); };
+    light('sensor'); status.textContent = '1. The MPU-6050 feels a sudden impact, then a shift to lying down.'; await wait(1400);
+    light('arduino'); status.textContent = '2. The Arduino checks the readings and confirms a fall.'; await wait(1400);
+    light('buzzer'); status.textContent = '3. The buzzer sounds an alarm on the device.'; await beep(3);
+    light('bt'); status.textContent = '4. The HC-06 passes the alert over Bluetooth to the phone.'; await wait(1400);
+    light(null); status.textContent = '5. A text goes to the chosen emergency contact. ✓';
+    running = false; btn.disabled = false;
+  });
+})();
+// Research process tabs
+(() => {
+  const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+  const select = t => {
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const n = tabs[(i + d + tabs.length) % tabs.length];
+      select(n); n.focus();
+    });
+  });
+})();
+// Fridge photo note writes itself in when it scrolls into view
+(() => {
+  const card = document.querySelector('.photo-card');
+  if (!card) return;
+  if (!('IntersectionObserver' in window)) return card.classList.add('seen');
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { card.classList.add('seen'); io.disconnect(); } }, { threshold: 0.5 });
+  io.observe(card);
+})();
+</script>
+
+<script>
+</script>
+<script>
+// Loop only part of a clip (data-loop-start to data-loop-end, in seconds), and only play while it's on screen
+document.querySelectorAll('video[data-loop-end]').forEach(v => {
+  const start = parseFloat(v.dataset.loopStart || 0), end = parseFloat(v.dataset.loopEnd);
+  v.addEventListener('loadedmetadata', () => { v.currentTime = start; }, {once: true});
+  v.addEventListener('timeupdate', () => { if (v.currentTime >= end || v.currentTime < start) v.currentTime = start; });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, {threshold: .3}).observe(v);
+});
+// Run the "Know before you go" zoom only while it's on screen
+document.querySelectorAll('.kdd-zoom').forEach(z => {
+  new IntersectionObserver(([e]) => z.classList.toggle('play', e.isIntersecting), {threshold: .3}).observe(z);
+});
+// Videos are large: attach each source only when it gets close, and only play what's on screen
 (() => {
   const vids = [...document.querySelectorAll('video[data-src]')];
   const load = v => { if (!v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; } };
   if (!('IntersectionObserver' in window)) return vids.forEach(v => { load(v); v.play().catch(() => {}); });
   const near = new IntersectionObserver(es => es.forEach(({ target, isIntersecting }) => { if (isIntersecting) { load(target); near.unobserve(target); } }), { rootMargin: '600px 0px' });
   const vis = new IntersectionObserver(es => es.forEach(({ target, isIntersecting }) => {
-    target.dataset.vis = isIntersecting ? '1' : '';
     if (isIntersecting) { load(target); target.play().catch(() => {}); } else target.pause();
   }), { threshold: 0.15 });
   vids.forEach(v => { near.observe(v); vis.observe(v); });
 })();
-// Final solution: each step plays its own stretch of the recording, then moves on to the next step
-(() => {
-  const btns = [...document.querySelectorAll('.ch-btn')], video = document.getElementById('sol-video'), bar = document.getElementById('sol-prog');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur = 0, userPicked = false;
-  const seekTo = b => {
-    const t = +b.dataset.t;
-    if (video.readyState >= 1) video.currentTime = t; else video.addEventListener('loadedmetadata', () => { video.currentTime = t; }, { once: true });
-  };
-  const pick = (i, fromUser) => {
-    const b = btns[i];
-    cur = i;
-    if (fromUser) userPicked = true;
-    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
-    video.setAttribute('aria-label', 'Final Explore experience: ' + b.querySelector('b').textContent);
-    const src = b.dataset.src;
-    if (video.getAttribute('src') !== src) {
-      video.style.opacity = '0';
-      video.dataset.src = src;
-      video.src = src;
-      video.addEventListener('loadeddata', () => { video.style.opacity = '1'; }, { once: true });
-      setTimeout(() => { video.style.opacity = '1'; }, 900);
-    }
-    seekTo(b);
-    if (video.dataset.vis) video.play().catch(() => {});
-  };
-  btns.forEach((b, i) => b.addEventListener('click', () => pick(i, true)));
-  video.addEventListener('timeupdate', () => {
-    const b = btns[cur], t0 = +b.dataset.t, t1 = +b.dataset.end;
-    bar.style.width = Math.min(100, Math.max(0, (video.currentTime - t0) / (t1 - t0) * 100)) + '%';
-    if (video.currentTime >= t1 || video.currentTime < t0 - 0.5) {
-      // a clicked step loops on itself; untouched, the tour walks through every step
-      if (userPicked || reduce) seekTo(b); else pick((cur + 1) % btns.length, false);
-    }
-  });
-  video.addEventListener('ended', () => { if (userPicked || reduce) seekTo(btns[cur]); else pick((cur + 1) % btns.length, false); });
-})();
-// "What I worked on" note from the about icon next to the title
-(() => {
-  const btn = document.querySelector('.role-btn'), pop = document.getElementById('role-pop');
-  const box = pop.querySelector('.role'), x = pop.querySelector('.role-x');
-  const open = () => {
-    pop.hidden = false;
-    const b = btn.getBoundingClientRect();
-    box.style.setProperty('--ox', (b.left + b.width / 2 - box.offsetLeft) + 'px');
-    box.style.setProperty('--oy', (b.top + b.height / 2 - box.offsetTop) + 'px');
-    requestAnimationFrame(() => pop.classList.add('open'));
-    btn.setAttribute('aria-expanded', 'true');
-    box.focus();
-  };
-  const close = () => {
-    pop.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-    setTimeout(() => { pop.hidden = true; }, 300);
-    btn.focus();
-  };
-  // draw the icon stroke by stroke, like the homepage nav icons
-  const ic = btn.querySelector('.ic'), paths = [...ic.querySelectorAll('path')];
-  const lens = paths.map(p => p.getTotalLength()), total = lens.reduce((a, b) => a + b, 0);
-  let t = 0;
-  paths.forEach((p, i) => {
-    p.style.animationDelay = (t / total) * 900 + 'ms';
-    p.style.animationDuration = (lens[i] / total) * 900 + 'ms';
-    t += lens[i];
-  });
-  const draw = () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    ic.classList.remove('drawing'); void ic.offsetWidth; ic.classList.add('drawing');
-  };
-  setTimeout(draw, 400);
-  btn.addEventListener('mouseenter', draw);
-  btn.addEventListener('focus', draw);
-  btn.addEventListener('click', open);
-  x.addEventListener('click', close);
-  pop.addEventListener('click', e => { if (e.target === pop) close(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) close(); });
-})();
 </script>
+<script src="assets/site.js"></script>
 </body>
 </html>
