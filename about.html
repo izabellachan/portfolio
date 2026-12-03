@@ -36,7 +36,7 @@ body.about{background:var(--canvas)}
 .ph.mirror img{transform:scaleX(-1)}
 /* handwritten captions spread around each photo cluster, each with a short drawn arrow to its photo.
    They "write" themselves in (left-to-right reveal), then the arrow draws, when the chapter scrolls into view. */
-.note{position:absolute;z-index:3;left:0;top:0;white-space:nowrap;transform:translateY(-100%) rotate(-2deg);transform-origin:0 100%;font-family:"Schoolbell",cursive;font-size:12px;line-height:1.05;color:var(--text-strong);pointer-events:none}
+.note{position:absolute;z-index:3;left:0;top:0;white-space:nowrap;transform:translateY(-100%) rotate(-2deg);transform-origin:0 100%;font-family:"Schoolbell",cursive;font-size:clamp(9px,calc(12 * var(--u)),12px);line-height:1.05;color:var(--text-strong);pointer-events:none}
 .note.wrap,.note.wrap .ink{white-space:normal}
 .note .ink{display:block;white-space:pre;clip-path:inset(-30% 100% -30% 0)}
 .chapter.seen .note .ink{animation:write var(--w,.9s) linear var(--d,0s) forwards}
@@ -70,6 +70,9 @@ body.about{background:var(--canvas)}
 .film-label span{display:block;font-family:"Instrument Sans",sans-serif;font-size:11px;letter-spacing:-0.03em;color:var(--text-label)}
 .hint{position:absolute;left:24px;bottom:3.6cqh;z-index:5;font-family:"Instrument Sans",sans-serif;font-size:11px;letter-spacing:-0.03em;color:var(--text-label);transition:opacity .4s ease}
 .hint.off{opacity:0}
+/* small screens: the notes now shrink with the photos (above), so they keep their Figma spacing instead of crowding them;
+   and the "scroll or drag" hint steps aside once the panel is too narrow for it to clear the filmstrip */
+@container (max-width: 560px){ .hint{display:none} }
 @media (max-width: 640px){
   .story-panel{position:relative;top:auto;flex:none;align-self:stretch;height:78vh;min-height:480px}
   .hint{display:none}
