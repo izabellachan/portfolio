@@ -87,7 +87,7 @@
             </div>
           </div>
         </div>
-        <button class="wish-send" type="submit" disabled>send wish</button>
+        <button class="wish-send" type="submit" disabled>Send wish</button>
       </form>
     </div>`;
 
