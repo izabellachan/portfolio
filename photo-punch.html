@@ -32,7 +32,7 @@ p{margin:0}
 h1{margin:0;font-family:var(--helvetica-neue);font-weight:400;font-size:24px;line-height:1.4;letter-spacing:-0.01em;color:var(--text-strong)}
 .prose{max-width:605px;font-size:14px;line-height:21.5px}
 
-/* view site button */
+/* try it out button */
 .btn-primary{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:10px 16px;border-radius:0;background:#343434;font-family:var(--helvetica-neue);font-weight:400;font-size:14px;line-height:normal;letter-spacing:-0.42px;color:#fff;text-decoration:none;transition:background .2s ease}
 .btn-primary:hover{background:#1f1f1f}
 .btn-primary:focus-visible{outline:2px solid var(--ts);outline-offset:2px}
@@ -40,6 +40,15 @@ h1{margin:0;font-family:var(--helvetica-neue);font-weight:400;font-size:24px;lin
 .btn-primary:hover .hd-arrow path{stroke-dasharray:1;animation:icon-draw .22s linear both}
 .btn-primary:hover .hd-arrow path + path{animation-duration:.28s;animation-delay:.22s}
 @media (prefers-reduced-motion: reduce){ .btn-primary:hover .hd-arrow path{animation:none} }
+
+/* hero: the demo at full column width, where the other case studies have their bento */
+.hero-video{margin-top:24px;aspect-ratio:16/9;overflow:hidden;background:#f8f8f8;border-radius:4px}
+.hero-video video{width:100%;height:100%;object-fit:cover}
+
+/* TLDR: two finished punches side by side, lined up with the Explore more cards */
+.punches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.punches img{width:100%;height:auto;border-radius:4px;outline:1px solid #ececec;outline-offset:-1px}
+@media (max-width: 640px){ .punches{gap:8px} }
 
 /* Explore more: homepage cards, two across */
 .explore-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
@@ -60,11 +69,16 @@ h1{margin:0;font-family:var(--helvetica-neue);font-weight:400;font-size:24px;lin
 <header id="overview">
   <p class="eyebrow">Photo Punch ’26</p>
   <h1>Bringing back whimsy in photo dumps</h1>
-  <a class="btn-primary" href="https://photo-punch.vercel.app/" target="_blank" rel="noopener">View site <svg class="hd-arrow" viewBox="0 0 5.38465 5.06286" fill="none" aria-hidden="true"><path d="M0.500057 4.5628C0.507066 4.5521 0.514075 4.5414 1.17169 3.88232C1.82931 3.22323 3.13732 1.91608 4.61986 0.552552" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.43834 0.633406C2.36405 0.631316 4.47282 0.559193 4.81115 0.500001C4.99651 0.595994 4.81427 1.68064 4.45537 3.23496C4.33318 3.79459 4.33269 3.88903 4.33218 3.98633" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="hero-video" data-vt="photo-punch"><video src="assets/photo-punch.mp4" autoplay muted loop playsinline preload="auto" aria-label="Photo Punch walkthrough: punching a star out of a seaside photo, then moving the pieces"></video></div>
+  <a class="btn-primary" href="https://photo-punch.vercel.app/" target="_blank" rel="noopener">Try it out now <svg class="hd-arrow" viewBox="0 0 5.38465 5.06286" fill="none" aria-hidden="true"><path d="M0.500057 4.5628C0.507066 4.5521 0.514075 4.5414 1.17169 3.88232C1.82931 3.22323 3.13732 1.91608 4.61986 0.552552" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.43834 0.633406C2.36405 0.631316 4.47282 0.559193 4.81115 0.500001C4.99651 0.595994 4.81427 1.68064 4.45537 3.23496C4.33318 3.79459 4.33269 3.88903 4.33218 3.98633" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </header>
 
 <section id="tldr" class="cs-section">
   <p class="eyebrow">TLDR</p>
+  <div class="punches">
+    <img src="assets/photo-punch/cliffs.webp?v=2" width="1002" height="1254" alt="Pixel sparkles and moons punched out of a photo of white seaside cliffs, with the pieces on white paper above" loading="lazy">
+    <img src="assets/photo-punch/hollywood.webp?v=2" width="1002" height="1254" alt="Pixel stars and a swirl punched out of a photo of two friends by the Hollywood sign, with the pieces on white paper above" loading="lazy">
+  </div>
   <div class="prose">
     <p>I saw a ton of inspo pics on Pinterest with this design style that I wanted to recreate, but I couldn’t find any platform that did it without doing a lot more work. This was a super fun side project I made with my homie Claude. Let’s bring fun and whimsy back into our photo dumps guys</p>
   </div>
