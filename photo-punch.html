@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>izabella chan · Photo Punch</title>
+<meta name="description" content="Photo Punch: bringing back whimsy in photo dumps. A side project by Izabella Chan.">
+<script src="assets/cursor.js"></script>
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&amp;family=Schoolbell&amp;display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/vt.js"></script>
+<style>
+/* Photo Punch: a short case study. Same type, column and buttons as townshare.html, only the styles this page uses. */
+:root{--ts:#6BADDB;--switzer:"Switzer",sans-serif;--text-strong:#000000;--text:#333333;--text-muted:#666666;--text-label:#666666;--body:#666666}
+body{margin:0;background:var(--canvas);color:var(--body);font-family:var(--switzer);letter-spacing:normal;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+p{margin:0}
+
+/* layout: logo fixed on the left, one 760px reading column */
+.page{display:block;padding:0;min-height:0}
+.page > .side{position:fixed;top:96px;left:48px;width:176px;max-height:calc(100vh - 120px);gap:0}
+.cs{max-width:760px;margin:0 auto;padding:96px 24px 112px;box-sizing:content-box}
+.cs-section{padding-top:96px}
+@media (max-width: 1240px){ .page > .side{display:none} }
+@media (max-width: 640px){ .cs{padding:40px 16px 64px} }
+
+/* type */
+.eyebrow{display:flex;align-items:center;margin-bottom:16px;font-family:var(--sans);font-weight:400;font-size:11px;line-height:normal;letter-spacing:-0.03em;text-transform:uppercase;color:#a6a6a6}
+h1{margin:0;font-family:var(--helvetica-neue);font-weight:400;font-size:24px;line-height:1.4;letter-spacing:-0.01em;color:var(--text-strong)}
+.prose{max-width:605px;font-size:14px;line-height:21.5px}
+
+/* view site button */
+.btn-primary{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:10px 16px;border-radius:0;background:#343434;font-family:var(--helvetica-neue);font-weight:400;font-size:14px;line-height:normal;letter-spacing:-0.42px;color:#fff;text-decoration:none;transition:background .2s ease}
+.btn-primary:hover{background:#1f1f1f}
+.btn-primary:focus-visible{outline:2px solid var(--ts);outline-offset:2px}
+.btn-primary .hd-arrow{width:7px;height:6.6px;overflow:visible}
+.btn-primary:hover .hd-arrow path{stroke-dasharray:1;animation:icon-draw .22s linear both}
+.btn-primary:hover .hd-arrow path + path{animation-duration:.28s;animation-delay:.22s}
+@media (prefers-reduced-motion: reduce){ .btn-primary:hover .hd-arrow path{animation:none} }
+
+/* Explore more: homepage cards, two across */
+.explore-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.explore .card{text-decoration:none}
+.explore .title{font-size:15px;line-height:1.35;letter-spacing:-0.3px;white-space:normal}
+.explore .meta{color:#a6a6a6}
+@media (max-width: 640px){ .explore-cards{grid-template-columns:1fr;row-gap:32px} }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="side">
+    <a class="logo" href="./" aria-label="Home"><img src="assets/logo-stamp.png" alt=""></a>
+  </aside>
+
+<main class="cs">
+
+<header id="overview">
+  <p class="eyebrow">Photo Punch ’26</p>
+  <h1>Bringing back whimsy in photo dumps</h1>
+  <a class="btn-primary" href="https://photo-punch.vercel.app/" target="_blank" rel="noopener">View site <svg class="hd-arrow" viewBox="0 0 5.38465 5.06286" fill="none" aria-hidden="true"><path d="M0.500057 4.5628C0.507066 4.5521 0.514075 4.5414 1.17169 3.88232C1.82931 3.22323 3.13732 1.91608 4.61986 0.552552" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.43834 0.633406C2.36405 0.631316 4.47282 0.559193 4.81115 0.500001C4.99651 0.595994 4.81427 1.68064 4.45537 3.23496C4.33318 3.79459 4.33269 3.88903 4.33218 3.98633" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</header>
+
+<section id="tldr" class="cs-section">
+  <p class="eyebrow">TLDR</p>
+  <div class="prose">
+    <p>I saw a ton of inspo pics on Pinterest with this design style that I wanted to recreate, but I couldn’t find any platform that did it without doing a lot more work. This was a super fun side project I made with my homie Claude. Let’s bring fun and whimsy back into our photo dumps guys</p>
+  </div>
+</section>
+
+<!-- Explore more: two other case studies, same cards as the homepage -->
+<section class="cs-section explore">
+  <p class="eyebrow">Explore more</p>
+  <div class="explore-cards">
+    <a class="card" href="/townshare">
+      <div class="media" data-vt="townshare">
+        <video src="assets/townshare.mp4" autoplay muted loop playsinline preload="metadata" aria-label="TownShare walkthrough: choosing a fridge and posting a status update with photos"></video>
+      </div>
+      <div class="card-text">
+        <h2 class="title">Connecting Oakland donors to community fridges</h2>
+        <p class="meta">TownShare’26</p>
+      </div>
+    </a>
+    <a class="card" href="/slowfactory">
+      <div class="media" data-vt="slowfactory">
+        <video src="assets/everything-is-political.mp4" autoplay muted loop playsinline preload="metadata" aria-label="EverythingisPolitical app walkthrough: browsing a series, then sorting and filtering articles"></video>
+      </div>
+      <div class="card-text">
+        <h2 class="title">Surfacing buried editorial content</h2>
+        <p class="meta">SlowFactory’26</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
