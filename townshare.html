@@ -467,6 +467,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 .cs-panel .hero-meta{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:16px 32px}
 .cs-panel .hero-meta .hero-logo{display:none}
 .cs-panel .facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 32px;width:100%}
+@media (max-width: 640px){ .cs-panel .facts{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:20px 24px} .cs-panel .facts br{display:none} } /* two by two on phones */
 .cs-panel .decision{grid-template-columns:1fr;gap:24px;margin-top:72px}
 .cs-panel .test,.cs-panel .walk{grid-template-columns:1fr}
 .cs-panel .impact-row{flex-direction:column}
@@ -615,6 +616,7 @@ html{scroll-behavior:smooth}
 </nav>
     </div>
   </aside>
+  <script src="assets/menu.js"></script>
 
   <div class="cs-panel">
 <main class="cs">
@@ -634,7 +636,7 @@ html{scroll-behavior:smooth}
       <div><dt>Timeline</dt><dd>4 weeks</dd></div>
       <div><dt>Team</dt><dd>4 designers</dd></div>
       <div><dt>My role</dt><dd>Prototype &amp; Experience Lead</dd></div>
-      <div><dt>Tools</dt><dd>Figma, Jira, Lovable, Otter.ai,<br>Claude, ChatGPT</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Jira, Lovable, Otter.ai, <br>Claude, ChatGPT</dd></div>
     </dl>
     </div>
   </div>

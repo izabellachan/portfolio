@@ -139,6 +139,28 @@ button{font:inherit;letter-spacing:-0.03em;color:inherit;background:none;border:
 .hint.off{opacity:0}
 #bfName{font-family:var(--font-text);color:var(--accent-text);visibility:hidden;letter-spacing:-0.03em}
 
+/* ---------- Phone feed (640px and under): the same items in two scrolling columns instead of the board ---------- */
+#feed{display:none}
+html.feed,html.feed body{height:auto}
+html.feed body{margin:0;overflow:visible;position:relative}
+html.feed.embed body{overflow:hidden}
+html.feed #feed{display:flex;gap:12px;align-items:flex-start;position:relative;inset:auto;padding:16px;user-select:none;-webkit-user-select:none}
+html.feed #canvas,html.feed #ctl,html.feed #hint{display:none}
+/* folders, pictures and docs open in the part of the feed that is on screen (--vt, --vh are set when one opens) */
+html.feed #app{position:absolute;left:0;right:0;top:var(--vt,0px);height:var(--vh,100%);pointer-events:none}
+html.feed.opened #app{pointer-events:auto}
+html.feed :is(.board-scroll,.d-wrap,.doc-scroll){overscroll-behavior:contain}
+.fcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:20px}
+.ftile{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ftile .artbox{width:100%}
+.ftile .doccard{font-size:13px;aspect-ratio:3/4}
+.ftile.sticky{cursor:default;margin:4px 2px}
+.ftile.sticky .body{min-height:104px;padding:14px;font-size:13px}
+.ftile.folder .f-hold{position:relative;aspect-ratio:112/97}
+.ftile.folder .f-icon{transform-origin:0 0;transform:scale(var(--k,1.3))}
+.ftile.folder .f-name{position:static;margin-top:8px;font-size:13px}
+.ftile.folder .f-sub{margin-top:2px;font-size:11px}
+
 /* ---------- Board ---------- */
 #board{z-index:2;background:transparent}
 #board.solid{background:var(--board)}
@@ -268,10 +290,11 @@ html.embed{--bg:#FFFFFF;--board:#FFFFFF}
 .doccard .k{color:#a6a6a6} /* doc eyebrows in grey, like the case study labels */
 </style>
 <style>
-/* Cursor: gray dot (--text #656565 at 30% opacity) */
-html,html *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27%3E%3Ccircle cx=%276%27 cy=%276%27 r=%276%27 fill=%27%23656565%27 fill-opacity=%27.3%27/%3E%3C/svg%3E") 6 6,auto !important}
+/* Cursor: 8px square in the wish color (#343434), with a faint white edge so it shows on dark areas */
+html,html *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27%3E%3Crect width=%2710%27 height=%2710%27 fill=%27%23fff%27 fill-opacity=%27.6%27/%3E%3Crect x=%271%27 y=%271%27 width=%278%27 height=%278%27 fill=%27%23343434%27/%3E%3C/svg%3E") 5 5,auto !important}
 </style>
 
+<div id="feed" class="layer" aria-label="Creative projects"></div>
 <div id="app">
   <div class="chrome">
     <button class="back" id="back" aria-label="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></button>
@@ -468,7 +491,36 @@ function artBox(img){
 const view = {tx:0, ty:0, s:1};
 const itemEls = new Map();
 function applyView(){ world.style.transform = `translate(${view.tx}px,${view.ty}px) scale(${view.s})`; $('pct').textContent = Math.round(view.s * 100) + '%'; }
+/* the glass folder with its first three pictures peeking out (used on the board and in the phone feed) */
+function folderIcon(it){
+  const icon = el('div', 'f-icon');
+  /* the three papers show the folder's first three pictures (plain paper where there is no picture yet) */
+  /* the middle paper sits in front and pops highest; photo papers take the picture's own shape so nothing is cropped */
+  const PW = {1:42, 2:50, 3:38};
+  const paper = (img, n) => {
+    if (img && !img.ph){
+      const d = el('div', 'f-paper f-photo s' + n);
+      /* papers are never taller than 4:5 (the posters' shape); taller pictures such as phone videos are trimmed to fit */
+      const ratio = Math.min(img.h / img.w, 1.25);
+      d.style.background = `url("${img.src}") center / cover no-repeat`;
+      d.style.height = Math.round(PW[n] * ratio) + 'px';
+      return d;
+    }
+    return el('div', 'f-paper f-sheet s' + n);
+  };
+  icon.append(el('div', 'f-back'), paper(it.images[0], 1), paper(it.images[2], 3), paper(it.images[1], 2), el('div', 'f-front'));
+  icon.insertAdjacentHTML('beforeend', `<svg class="f-edge" viewBox="0 0 112 77" fill="none" aria-hidden="true"><path d="M5 0H55C59 0 61 2 63 6L66 10C68 13 70 14 74 14H106Q112 14 112 20L109 71Q108.6 77 103 77H9Q3.6 77 3.3 71L0 6Q0 0 5 0Z" stroke="rgba(255,255,255,.75)" stroke-width=".5"/></svg>`);
+  return icon;
+}
+function folderLabel(it){
+  const n = it.images.length + it.docs.length + it.notes.length;
+  const label = el('div', 'f-name'); label.textContent = it.name;
+  const sub = el('span', 'f-sub'); sub.textContent = `${n} item${n === 1 ? '' : 's'}`; label.append(sub);
+  return label;
+}
+let canvasReady = false;
 function renderCanvas(){
+  if (canvasReady) return; canvasReady = true;
   items.forEach(it => {
     const e = el('div', `item ${it.type} ${it.color || ''}`);
     e.tabIndex = 0; e.dataset.key = it.key;
@@ -479,27 +531,7 @@ function renderCanvas(){
     if (it.type === 'image'){ body = artBox(it.img); body.classList.add('body'); e.setAttribute('aria-label', 'Open image ' + it.img.name); }
     if (it.type === 'folder'){
       body = el('div', 'body');
-      const n = it.images.length + it.docs.length + it.notes.length;
-      const icon = el('div', 'f-icon');
-      /* the three papers show the folder's first three pictures (plain paper where there is no picture yet) */
-      /* the middle paper sits in front and pops highest; photo papers take the picture's own shape so nothing is cropped */
-      const PW = {1:42, 2:50, 3:38};
-      const paper = (img, n) => {
-        if (img && !img.ph){
-          const d = el('div', 'f-paper f-photo s' + n);
-          /* papers are never taller than 4:5 (the posters' shape); taller pictures such as phone videos are trimmed to fit */
-          const ratio = Math.min(img.h / img.w, 1.25);
-          d.style.background = `url("${img.src}") center / cover no-repeat`;
-          d.style.height = Math.round(PW[n] * ratio) + 'px';
-          return d;
-        }
-        return el('div', 'f-paper f-sheet s' + n);
-      };
-      icon.append(el('div', 'f-back'), paper(it.images[0], 1), paper(it.images[2], 3), paper(it.images[1], 2), el('div', 'f-front'));
-      icon.insertAdjacentHTML('beforeend', `<svg class="f-edge" viewBox="0 0 112 77" fill="none" aria-hidden="true"><path d="M5 0H55C59 0 61 2 63 6L66 10C68 13 70 14 74 14H106Q112 14 112 20L109 71Q108.6 77 103 77H9Q3.6 77 3.3 71L0 6Q0 0 5 0Z" stroke="rgba(255,255,255,.75)" stroke-width=".5"/></svg>`);
-      const label = el('div', 'f-name'); label.textContent = it.name;
-      const sub = el('span', 'f-sub'); sub.textContent = `${n} item${n === 1 ? '' : 's'}`; label.append(sub);
-      body.append(icon, label);
+      body.append(folderIcon(it), folderLabel(it));
       e.setAttribute('aria-label', 'Open folder ' + it.name);
       e.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse' && !drag) hoverFolder(it); });
       e.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') scheduleFanClose(); });
@@ -509,6 +541,67 @@ function renderCanvas(){
     world.insertBefore(e, fanEl);
     itemEls.set(it.key, e);
   });
+}
+
+/* ---------------- Phone feed ---------------- */
+/* On phones the board is swapped for two scrolling columns. Inside the Play page the frame grows to the feed's full
+   height, so the page itself scrolls; whatever you open fills the part of the frame that is on screen. */
+const feedEl = $('feed'), html = document.documentElement;
+let host = window, frame = null; // the page that scrolls: the Play page when embedded, otherwise this one
+try { if (window.parent !== window && window.frameElement){ host = window.parent; frame = window.frameElement; } } catch {}
+const phone = host.matchMedia('(max-width: 640px)');
+const FEED_ORDER = ['explore', 'BRIDGEGOOD Feedback Hub', 'akpsi recruitment', 'figma event graphic 1', 'crochet piece', 'izvnails', 'Movies & shows to watch', 'ceramics club', '26–27 goals', 'figma event graphic 2', 'BG email signature', 'thanks'];
+let feedOn = false;
+const base = () => feedOn ? feedEl : canvas;
+const feedEls = new Map();
+const baseEl = it => (feedOn ? feedEls : itemEls).get(it.key);
+function renderFeed(){
+  if (feedEls.size) return;
+  const nameOf = it => it.type === 'folder' ? it.name : it.type === 'doc' ? it.doc.title : it.type === 'image' ? it.img.name : it.text;
+  const rank = it => { const i = FEED_ORDER.findIndex(n => nameOf(it).startsWith(n)); return i < 0 ? FEED_ORDER.length : i; };
+  const cols = [0, 1].map(() => { const c = el('div', 'fcol'); feedEl.append(c); return {c, h:0}; });
+  [...items].sort((a, b) => rank(a) - rank(b)).forEach(it => {
+    const t = el('div', `ftile ${it.type} ${it.color || ''}`);
+    let h;
+    if (it.type === 'sticky'){ const b = el('div', 'body'); b.textContent = it.text; t.append(b); t.style.transform = `rotate(${it.r < 0 ? -2 : 2}deg)`; h = .75; }
+    if (it.type === 'doc'){ t.append(docCard(it.doc)); t.setAttribute('aria-label', 'Open ' + it.doc.title); h = 4 / 3; }
+    if (it.type === 'image'){ const a = artBox(it.img); a.style.aspectRatio = `${it.img.w}/${it.img.h}`; t.append(a); t.setAttribute('aria-label', 'Open image ' + it.img.name); h = it.img.h / it.img.w; }
+    if (it.type === 'folder'){ const hold = el('div', 'f-hold'); hold.append(folderIcon(it)); t.append(hold, folderLabel(it)); t.setAttribute('aria-label', 'Open folder ' + it.name); h = 1.15; }
+    if (it.type !== 'sticky'){
+      t.tabIndex = 0; t.setAttribute('role', 'button');
+      t.onclick = () => activate(it, 'feed');
+      t.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); activate(it, 'feed'); } });
+    }
+    const col = cols[0].h <= cols[1].h ? cols[0] : cols[1]; // next item goes in the shorter column
+    col.c.append(t); col.h += h + .13;
+    feedEls.set(it.key, t);
+  });
+}
+function sizeFeed(){
+  if (!feedOn) return;
+  const col = feedEl.querySelector('.fcol');
+  if (col.clientWidth) feedEl.style.setProperty('--k', col.clientWidth / 112);
+  if (frame) frame.style.height = feedEl.offsetHeight + 'px';
+}
+/* the part of the feed that is on screen, below the Play page's menu bar */
+function placeView(){
+  if (!feedOn) return;
+  const r = (frame || html).getBoundingClientRect(), bar = frame ? 56 : 0;
+  const top = Math.max(0, bar - r.top), bottom = Math.min(frame ? r.height : Infinity, host.innerHeight - r.top);
+  html.style.setProperty('--vt', top + 'px'); html.style.setProperty('--vh', Math.max(320, bottom - top) + 'px');
+}
+/* the page holds still while something is open */
+function syncFeed(){
+  const open = feedOn && stack.length > 1;
+  html.classList.toggle('opened', open);
+  host.document.documentElement.style.overflow = open ? 'hidden' : '';
+}
+function setMode(){
+  if (stack.length > 1 || busy) return; // switch once whatever is open has closed
+  feedOn = phone.matches;
+  html.classList.toggle('feed', feedOn);
+  if (feedOn){ closeFan(true); renderFeed(); sizeFeed(); }
+  else { if (frame) frame.style.height = ''; renderCanvas(); fit(false); }
 }
 function bounds(){
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -656,13 +749,13 @@ function stopEditing(){ if (!editing) return; editing.body.contentEditable = 'fa
 function activate(it, ptype){
   if (busy) return;
   if (it.type === 'folder'){
-    if (ptype !== 'mouse' && ptype !== 'keyboard' && fanFor !== it){ openFan(it); return; }
+    if (ptype !== 'mouse' && ptype !== 'keyboard' && ptype !== 'feed' && fanFor !== it){ openFan(it); return; }
     enterBoard(it); return;
   }
   closeFan();
-  const e = itemEls.get(it.key);
-  if (it.type === 'image') openDetail(it.img, e.querySelector('.artbox'), canvas);
-  if (it.type === 'doc') openDoc(it.doc, e.querySelector('.doccard'), canvas);
+  const e = baseEl(it);
+  if (it.type === 'image') openDetail(it.img, e.querySelector('.artbox'), base());
+  if (it.type === 'doc') openDoc(it.doc, e.querySelector('.doccard'), base());
 }
 $('zin').onclick = () => zoomAt(1.2, canvas.clientWidth / 2, canvas.clientHeight / 2);
 $('zout').onclick = () => zoomAt(1 / 1.2, canvas.clientWidth / 2, canvas.clientHeight / 2);
@@ -693,6 +786,7 @@ function syncChrome(){
   $('tag').classList.toggle('off', !board || top.type !== 'board');
   $('ctl').classList.toggle('off', top.type !== 'canvas');
   $('hint').classList.toggle('off', top.type !== 'canvas');
+  syncFeed();
 }
 function popTo(depth){
   const step = () => {
@@ -764,8 +858,8 @@ const noteText = n => typeof n === 'string' ? n : n.text;
 function noteTile(f, n, j){ const t = el('div', 'tile note'); t.dataset.fid = f.id + '-n' + j; if (n.after) t._after = n.after; const c = el('div', 'notecard'); const sp = el('span'); sp.textContent = noteText(n); c.append(sp); t.append(c); return t; }
 
 function enterBoard(f){
-  if (busy) return; busy = true; stopEditing();
-  const folderE = itemEls.get(f.key);
+  if (busy) return; busy = true; stopEditing(); if (stack.length === 1) placeView();
+  const canvas = base(), folderE = baseEl(f);
   const fr = folderE.getBoundingClientRect();
   const from = new Map(); fanItems.forEach(({e}) => from.set(e.dataset.fid, e.getBoundingClientRect()));
   board.hidden = false; board.classList.remove('solid', 'recede', 'zoomed'); $('boardScroll').scrollTop = 0;
@@ -799,10 +893,10 @@ function enterBoard(f){
 }
 function exitBoard(){
   busy = true;
-  const top = stack[stack.length - 1], f = top.folder;
+  const canvas = base(), top = stack[stack.length - 1], f = top.folder;
   canvas.style.visibility = ''; board.classList.remove('solid');
   requestAnimationFrame(() => canvas.classList.remove('zoomed'));
-  const fr = itemEls.get(f.key).getBoundingClientRect();
+  const fr = baseEl(f).getBoundingClientRect();
   const H = innerHeight; const anims = [];
   const allTiles = [...grid.querySelectorAll('.tile')];
   const tiles = allTiles.filter(t => { const r = t.getBoundingClientRect(); return r.bottom > 0 && r.top < H; });
@@ -848,7 +942,7 @@ function showSlide(i){
   if (v) v.nextElementSibling.textContent = `${slideIdx + 1} of ${sl.length}`;
 }
 function openDetail(img, srcEl, layer){
-  if (busy) return; busy = true;
+  if (busy) return; busy = true; if (stack.length === 1) placeView();
   curImg = img; dImg.classList.remove('zoom'); $('bZoom').classList.remove('on');
   dImg.style.background = bgOf(img); dImg.innerHTML = `<span class="fn">${img.name}</span>`;
   if (img.video){ const v = videoEl(img); v.controls = true; v.muted = false; v.removeAttribute('muted'); dImg.prepend(v); }
@@ -997,7 +1091,7 @@ function renderDoc(d){
   return parts;
 }
 function openDoc(d, srcEl, layer){
-  if (busy) return; busy = true;
+  if (busy) return; busy = true; if (stack.length === 1) placeView();
   const parts = renderDoc(d);
   docL.hidden = false; $('docScroll').scrollTop = 0;
   const S = srcEl.getBoundingClientRect(), A = docL.getBoundingClientRect();
@@ -1031,11 +1125,14 @@ function closeDoc(){
 }
 
 /* ---------------- Boot ---------------- */
-renderCanvas(); fit(false); syncChrome();
+setMode(); syncChrome();
+phone.addEventListener('change', () => { const go = () => { if (stack.length > 1 || busy) setTimeout(go, 300); else setMode(); }; go(); });
+new ResizeObserver(sizeFeed).observe(feedEl);
+host.addEventListener('resize', () => { if (stack.length > 1){ placeView(); layoutDetail(); } });
 /* the page can load before its frame has a size; refit once it does, until the viewer moves the canvas */
 let touched = false; canvas.addEventListener('pointerdown', () => touched = true); canvas.addEventListener('wheel', () => touched = true, {passive:true});
-try { new ResizeObserver(() => { if (!touched && stack.length === 1 && canvas.clientWidth > 0) fit(false); }).observe(canvas); } catch {}
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (stack.length === 1) fit(true); }, 150); });
+try { new ResizeObserver(() => { if (!feedOn && !touched && stack.length === 1 && canvas.clientWidth > 0) fit(false); }).observe(canvas); } catch {}
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!feedOn && stack.length === 1) fit(true); }, 150); });
 })();
 </script>
 

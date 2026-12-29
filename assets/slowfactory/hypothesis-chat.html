@@ -6,9 +6,8 @@
 <title>izy chat</title>
 <style>
 html, body { margin: 0; padding: 0; background: #FAFAFA; }
-/* same dot cursor as the rest of the site, smaller while pressed */
-html,html *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27%3E%3Ccircle cx=%276%27 cy=%276%27 r=%276%27 fill=%27%23656565%27 fill-opacity=%27.3%27/%3E%3C/svg%3E") 6 6,auto !important}
-html:active,html *:active{cursor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%278%27 height=%278%27%3E%3Ccircle cx=%274%27 cy=%274%27 r=%274%27 fill=%27%23656565%27 fill-opacity=%27.3%27/%3E%3C/svg%3E") 4 4,auto !important}
+/* same square cursor as the rest of the site */
+html,html *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27%3E%3Crect width=%2710%27 height=%2710%27 fill=%27%23fff%27 fill-opacity=%27.6%27/%3E%3Crect x=%271%27 y=%271%27 width=%278%27 height=%278%27 fill=%27%23343434%27/%3E%3C/svg%3E") 5 5,auto !important}
 @keyframes fadeInUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 .bubble { position:relative; max-width:300px; padding:7px 16px; font-size:14px; line-height:1.35; opacity:0; animation: fadeInUp 0.35s ease forwards; }
 .bubble-them { align-self:flex-start; background:#EEEEEE; color:#000000; border-radius:20px 20px 20px 4px; }

@@ -20,7 +20,9 @@ body.play{background:#f9f9f9}
 .play .nav .item.is-current{color:#000}
 .play .nav:not(.has-indicator) .item.is-current,.play .nav-indicator{border-color:#e8e8e8}
 @media (max-width: 640px){
-  .play-panel{position:relative;top:auto;flex:none;align-self:stretch;height:80vh;min-height:480px}
+  /* the playground shows a feed on phones and sets its frame to the feed's full height, so the page scrolls as usual */
+  .play-panel{position:relative;top:auto;flex:none;align-self:stretch;height:auto;min-height:480px}
+  .play-panel iframe{height:480px}
 }
 </style>
 <script src="assets/cursor.js"></script>
@@ -82,6 +84,7 @@ body.play{background:#f9f9f9}
       </div>
     </div>
   </aside>
+  <script src="assets/menu.js"></script>
 
   <main class="play-panel" aria-label="Playground">
     <iframe src="playground/?embed" title="Playground: creative projects outside of design" loading="eager"></iframe>

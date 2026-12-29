@@ -467,6 +467,7 @@ h1,h2,h3,.decision h3,.tile h3,.pivot h3,.insight h3,.out h3,.learned h3,.role h
 .cs-panel .hero-meta{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:16px 32px}
 .cs-panel .hero-meta .hero-logo{display:none}
 .cs-panel .facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 32px;width:100%}
+@media (max-width: 640px){ .cs-panel .facts{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:20px 24px} .cs-panel .facts br{display:none} } /* two by two on phones */
 .cs-panel .decision{grid-template-columns:1fr;gap:24px;margin-top:72px}
 .cs-panel .test,.cs-panel .walk{grid-template-columns:1fr}
 .cs-panel .impact-row{flex-direction:column}
@@ -767,6 +768,7 @@ video.bezel{display:block;width:102%;max-width:none;height:auto;margin:-1%;aspec
 </nav>
     </div>
   </aside>
+  <script src="assets/menu.js"></script>
 
   <div class="cs-panel">
 <main class="cs">
@@ -780,15 +782,15 @@ video.bezel{display:block;width:102%;max-width:none;height:auto;margin:-1%;aspec
 
   <div class="hero-row">
     <div class="hero-art"><div class="ts-stage ts-hero-stage" style="position:relative;width:100%;aspect-ratio:747/470;container-type:inline-size;overflow:hidden">
-      <div class="ts-media" style="position:absolute;left:0;top:0;width:29.317cqw;height:17.671cqw;background:#F8F8F8;border-radius:12px"><video data-src="assets/slowfactory/hero-1.mov" muted loop playsinline preload="none" aria-label="Everything Is Political header with the Recently Viewed row" style="position:absolute;left:13.7%;top:23.48%;width:71.23%;height:53.03%;border-radius:4px;object-fit:cover;background:#F8F8F8"></video></div>
-      <div style="position:absolute;left:30.924cqw;top:0;width:17.537cqw;height:17.537cqw"><video class="ts-media" data-src="assets/slowfactory/hero-2.mov" muted loop playsinline preload="none" aria-label="Slow Factory bird animation" style="width:100%;height:100%;border-radius:12px;object-fit:cover;background:#F8F8F8"></video></div>
+      <div class="ts-media" style="position:absolute;left:0;top:0;width:29.317cqw;height:17.671cqw;background:#F8F8F8;border-radius:12px"><video data-src="assets/slowfactory/hero-1-web.mp4" muted loop playsinline preload="none" aria-label="Everything Is Political header with the Recently Viewed row" style="position:absolute;left:13.7%;top:23.48%;width:71.23%;height:53.03%;border-radius:4px;object-fit:cover;background:#F8F8F8"></video></div>
+      <div style="position:absolute;left:30.924cqw;top:0;width:17.537cqw;height:17.537cqw"><video class="ts-media" data-src="assets/slowfactory/hero-2-web.mp4" muted loop playsinline preload="none" aria-label="Slow Factory bird animation" style="width:100%;height:100%;border-radius:12px;object-fit:cover;background:#F8F8F8"></video></div>
       <div style="position:absolute;left:0;top:19.277cqw;width:48.461cqw;height:43.641cqw;border-radius:12px" data-vt="slowfactory"><video class="ts-media" src="assets/everything-is-political.mp4" autoplay muted loop playsinline preload="auto" aria-label="Everything Is Political mobile walkthrough" style="width:100%;height:100%;border-radius:12px;object-fit:cover;background:#111"></video></div>
-      <div class="ts-media" style="position:absolute;left:49.933cqw;top:0;width:50.067cqw;height:62.918cqw;background:#F8F8F8;border-radius:12px"><div style="position:absolute;left:27.54%;top:12.34%;width:44.12%;border-radius:17% / 7.8%;overflow:hidden;background:#F8F8F8;box-shadow:0 0 0 1px #e4e4e2"><video class="bezel" data-src="assets/slowfactory/hero-phone.mov" muted loop playsinline preload="none" aria-label="The final Explore page on a phone"></video></div></div>
+      <div class="ts-media" style="position:absolute;left:49.933cqw;top:0;width:50.067cqw;height:62.918cqw;background:#F8F8F8;border-radius:12px"><div style="position:absolute;left:27.54%;top:12.34%;width:44.12%;border-radius:17% / 7.8%;overflow:hidden;background:#F8F8F8;box-shadow:0 0 0 1px #e4e4e2"><video class="bezel" data-src="assets/slowfactory/hero-phone-web.mp4" muted loop playsinline preload="none" aria-label="The final Explore page on a phone"></video></div></div>
     </div></div>
     <div class="hero-meta">
       <dl class="facts">
       <div><dt>Timeline</dt><dd>January–June 2026</dd></div>
-      <div><dt>Team</dt><dd>4 designers, 7 developers,<br>2 PMs</dd></div>
+      <div><dt>Team</dt><dd>4 designers, 7 developers, <br>2 PMs</dd></div>
       <div><dt>My role</dt><dd>Product Designer</dd></div>
       <div><dt>Tools</dt><dd>Figma, Notion</dd></div>
     </dl>
@@ -834,7 +836,7 @@ video.bezel{display:block;width:102%;max-width:none;height:auto;margin:-1%;aspec
   <h2 class="wide">An archive can hold everything, but readers couldn’t find anything</h2>
   <div class="prose"><p>EIP worked as a chronological archive: one long grid of similar cards and a single sidebar filter. The writing was strong, but finding it was up to the reader.</p></div>
   <div class="kdd-media dark sf-wide">
-    <video data-src="assets/slowfactory/problem-720.mp4" muted loop playsinline preload="none" aria-label="Scrolling the original Everything Is Political site: a long grid of similar article cards beside an article-type sidebar"></video>
+    <video style="aspect-ratio:1280/696" data-src="assets/slowfactory/problem-web.mp4" muted loop playsinline preload="none" aria-label="Scrolling the original Everything Is Political site: a long grid of similar article cards beside an article-type sidebar"></video>
   </div>
 
   <div class="findings">
@@ -875,15 +877,15 @@ video.bezel{display:block;width:102%;max-width:none;height:auto;margin:-1%;aspec
     <p class="eyebrow">Key design decisions</p>
     <h2>Pick up where you left off</h2>
     <div class="prose"><p>Recently Viewed sits at the top of Explore, stored locally with no new backend.</p></div>
-    <div class="process-media sf-clip"><video data-src="assets/slowfactory/hero-1.mov" muted loop playsinline preload="none" aria-label="The Everything Is Political header with the Recently Viewed row"></video></div>
+    <div class="process-media sf-clip"><video style="aspect-ratio:1180/530" data-src="assets/slowfactory/hero-1-web.mp4" muted loop playsinline preload="none" aria-label="The Everything Is Political header with the Recently Viewed row"></video></div>
 
     <h2 class="kdd-next">Browse by what it’s about</h2>
     <div class="prose"><p>Rows by series, topic, location, and issue replace one endless grid.</p></div>
-    <div class="process-media sf-phone"><div class="tl-phone"><video data-src="assets/slowfactory/solution.mov" muted loop playsinline preload="none" data-loop-start="8.5" data-loop-end="17" aria-label="Browsing a series, with breadcrumbs showing where you are"></video></div></div>
+    <div class="process-media sf-phone"><div class="tl-phone"><video data-src="assets/slowfactory/solution-web.mp4" muted loop playsinline preload="none" data-loop-start="8.5" data-loop-end="17" aria-label="Browsing a series, with breadcrumbs showing where you are"></video></div></div>
 
     <h2 class="kdd-next">Sort and filter</h2>
     <div class="prose"><p>Narrow by date, or by format like essays and interviews.</p></div>
-    <div class="process-media sf-phone"><div class="tl-phone"><video data-src="assets/slowfactory/solution.mov" muted loop playsinline preload="none" data-loop-start="17" data-loop-end="23" aria-label="Sorting and filtering by format"></video></div></div>
+    <div class="process-media sf-phone"><div class="tl-phone"><video data-src="assets/slowfactory/solution-web.mp4" muted loop playsinline preload="none" data-loop-start="17" data-loop-end="23" aria-label="Sorting and filtering by format"></video></div></div>
   </div>
 </section>
 
@@ -906,7 +908,7 @@ video.bezel{display:block;width:102%;max-width:none;height:auto;margin:-1%;aspec
   <h2>Did readers want curation or control?</h2>
   <div class="process-media compare">
     <figure><figcaption>V1</figcaption><img src="assets/slowfactory/v1-home.png" alt="V1 Explore home with curated rows" loading="lazy"></figure>
-    <figure><figcaption>V2</figcaption><div class="tl-phone sf-compare"><video data-src="assets/slowfactory/v2-explore.mov" muted loop playsinline preload="none" aria-label="V2 Explore with Recently Viewed, Editor’s Pick, and topic rows"></video></div></figure>
+    <figure><figcaption>V2</figcaption><div class="tl-phone sf-compare"><video data-src="assets/slowfactory/v2-explore-web.mp4" muted loop playsinline preload="none" aria-label="V2 Explore with Recently Viewed, Editor’s Pick, and topic rows"></video></div></figure>
   </div>
   <div class="prose"><p><strong>Readers wanted control.</strong> Testing showed topic selection resonated, so channels became topic rows, “For You” became “Editor’s Pick,” and we added Recently Viewed.</p></div>
 

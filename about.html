@@ -50,6 +50,18 @@ body.about{background:var(--canvas)}
 .copy .story{margin:0;font-family:"Instrument Sans",sans-serif;font-weight:400;font-size:16px;line-height:1.25;letter-spacing:-0.03em;color:var(--text)}
 .copy .story + .story{margin-top:20px}
 .copy .story.big{font-size:18px;color:var(--text-strong)}
+/* experience: the site's smaller text styles. Role = .title (homepage project titles), company and description = .body-text in the story's gray, dates = .when */
+.copy.jobs{width:min(560px,calc(100cqw - 116px));gap:20px}
+.job-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:28px}
+.job{display:flex;align-items:flex-start;gap:20px}
+.job img{flex:none;width:40px;height:40px;border-radius:4px}
+.job-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.job-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.job-title{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+.job .title{font-family:var(--helvetica)}
+.job .body-text{color:var(--text)}
+.job-head .when{flex:none}
+.film button.logos{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:2px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 /* the ending */
 .copy .story.end{font-family:var(--helvetica);font-size:26px;line-height:1.25;color:var(--text)}
 .copy .story.end b{font-weight:400;color:var(--text-strong)}
@@ -73,15 +85,34 @@ body.about{background:var(--canvas)}
 /* small screens: the notes now shrink with the photos (above), so they keep their Figma spacing instead of crowding them;
    and the "scroll or drag" hint steps aside once the panel is too narrow for it to clear the filmstrip */
 @container (max-width: 560px){ .story-panel .hint{display:none} }
+.snap,.snap-box{display:contents} /* only used by the phone layout */
+.snap-note{display:none}
 @media (max-width: 640px){
-  .story-panel{position:relative;top:auto;flex:none;align-self:stretch;height:78vh;min-height:480px}
-  .story-panel .hint{display:none}
-  .film{gap:3px}
-  .film button{height:16px;border-radius:3px}
-  .film button.on{height:26px}
-  .copy{width:260px}
+  /* phones: the story runs down the page. Each chapter is its text, then its photos two across with their notes underneath */
+  .main-col > .story-panel{height:auto;min-height:0;container-type:normal;overflow:hidden}
+  .story-panel::before,.story-panel::after,.story-panel .hint,.film{display:none}
+  .track{position:static;flex-direction:column;align-items:stretch;gap:64px;padding:32px 20px 40px;overflow:visible;cursor:auto}
+  .chapter{flex-direction:column;align-items:stretch;gap:24px !important}
+  .copy{order:-1;width:100%}
+  .cluster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;align-items:center;width:auto !important;height:auto !important}
+  .cluster > .note,.cluster > .arrows{display:none}
+  .snap{display:block;order:var(--o)}
+  .snap.wide{grid-column:1 / -1;width:72%;justify-self:center}
+  .snap-box{display:block;position:relative;aspect-ratio:var(--box)}
+  .snap .ph{left:var(--pl) !important;top:var(--pt) !important;width:var(--pw) !important;height:var(--ph) !important;border-radius:3px !important}
+  .snap-note{display:flex;justify-content:center;align-items:flex-start;gap:5px;margin-top:6px;font-family:"Schoolbell",cursive;font-size:14px;line-height:1.1;color:var(--text-strong);transform:rotate(-2deg)}
+  .snap-note svg{flex:none;width:15px;height:17px;overflow:visible}
+  .snap-note path{fill:none;stroke:var(--text-strong);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+  .snap-note .ink{display:block;padding-top:4px;white-space:pre-line;clip-path:inset(-30% 100% -30% 0)}
+  .chapter.seen .snap-note .ink{animation:write var(--w,.6s) linear var(--d,0s) forwards}
+  .chapter.seen .snap-note path{animation:icon-draw .4s cubic-bezier(.45,0,.25,1) calc(var(--d,0s) + var(--w,.6s)) forwards}
+  .copy .story.end{font-size:24px}
+  .copy.jobs{width:100%;gap:18px}
+  .job-list{gap:24px}
+  .job{gap:14px}
+  .job-head{flex-direction:column;gap:2px}
 }
-@media (prefers-reduced-motion: reduce){.copy .story.end a{background-size:100% 2px}.chapter.seen .story.end a{animation:none}.ph,.film button,.film-label{transition:none}.chapter.seen .arrows path{animation:none;stroke-dashoffset:0}.note .ink,.chapter.seen .note .ink{animation:none;clip-path:none}}
+@media (prefers-reduced-motion: reduce){.copy .story.end a{background-size:100% 2px}.chapter.seen .story.end a{animation:none}.ph,.film button,.film-label{transition:none}.chapter.seen .arrows path{animation:none;stroke-dashoffset:0}.note .ink,.chapter.seen .note .ink{animation:none;clip-path:none}.snap-note .ink,.chapter.seen .snap-note .ink{animation:none;clip-path:none}.snap-note path,.chapter.seen .snap-note path{animation:none;stroke-dashoffset:0}}
 </style>
 <script src="assets/cursor.js"></script>
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -142,6 +173,7 @@ body.about{background:var(--canvas)}
       </div>
     </div>
   </aside>
+  <script src="assets/menu.js"></script>
 
   <div class="main-col">
   <main class="story-panel" aria-label="About me">
@@ -163,10 +195,12 @@ body.about{background:var(--canvas)}
      src: image · video: video file (plays muted on loop, poster = still shown while it loads)
    Notes are the handwritten captions, placed from the Figma sketch: x / y = where the caption line sits (y is its
    baseline), w = wrap width for long captions, arrows = short hand-drawn hooks { from, via (the bend), to (the tip) }.
-   All in the same Figma px as the photos. */
+   All in the same Figma px as the photos.
+   Phones stack the story: each chapter's text, then its photos two across in the order listed under `phone`,
+   with every note written under the photo named in its `on`. */
 const A = 'assets/about/';
 const STORY = [
-  { name: 'About me', label: 'HI! I’M IZY', cluster: [423.711, 252.443], radius: 3.568,
+  { name: 'About me', phone: ['couch', 'wall'], label: 'HI! I’M IZY', cluster: [423.711, 252.443], radius: 3.568,
     text: ['I’m a product designer who hopes to build products that make people feel seen and supported in the moments that matter because…'],
     big: 'There’s nothing more rewarding than making someone feel understood!',
     photos: [
@@ -174,7 +208,14 @@ const STORY = [
       { id: 'wall', src: A + 'me-wall.jpg', alt: 'Me standing against a white wall', box: [211.37, 23.21, 191.686, 204.717], size: [179.297, 193.284], r: 3.79, crop: [0, -22.35, 100, 122.41] },
     ],
     notes: [] },
-  { name: 'Childhood', label: 'CHILDHOOD → HIGH SCHOOL', cluster: [690, 355.04], gap: 31.44, radius: 3.087,
+  // a list instead of photos: role, where, dates, one line about it
+  { name: 'Experience', label: 'EXPERIENCE', jobs: [
+      { logo: A + 'experience/figma.png', role: 'Campus Leader', org: 'Figma', dates: 'SEP 2026 - PRESENT', about: 'Growing UCLA’s design community' },
+      { logo: A + 'experience/ucla-library.png', role: 'UX Design Intern', org: 'UCLA Library', dates: 'JUL 2026 - PRESENT', about: 'Library Access & Discovery Interfaces team designing for students, staff, & faculty' },
+      { logo: A + 'experience/bridgegood.png', role: 'UX Design Apprentice', org: 'BRIDGEGOOD', dates: 'MAY 2026 - AUG 2026', about: 'Designing for social good as 1 of 20 selected from 500+ applicants' },
+      { logo: A + 'experience/slowfactory.png', role: 'Product Designer', org: 'SlowFactory', dates: 'JAN 2026 - JUN 2026', about: 'Building a 0→1 online publishing platform for 35,000+ users' },
+    ] },
+  { name: 'Childhood', phone: ['fashion', 'dancing', 'vlog', 'media', 'decisions', 'ceramics'], label: 'CHILDHOOD → HIGH SCHOOL', cluster: [690, 355.04], gap: 31.44, radius: 3.087,
     text: ['I was always drawn to creative outlets that let me experiment, express myself, and make things.'],
     photos: [
       { id: 'fashion', src: A + 'fashion.jpg', alt: 'Me as a kid in a striped dress and sunglasses', box: [0, 114.26, 154.206, 204.198], size: [150.427, 201.391], r: 1.08, crop: [-5.46, -4.97, 105.46, 105.03] },
@@ -185,14 +226,14 @@ const STORY = [
       { id: 'media', video: A + 'digital-media.mp4', poster: A + 'digital-media.jpg', alt: 'My “ic productions.” animation in After Effects for digital media class', box: [375.01, 194.04, 201.475, 150.239], size: [190.653, 134.384], r: 4.92 },
     ],
     notes: [
-      { text: 'fashion?', x: 55, y: 345, arrows: [{ from: [43, 340], via: [25, 341], to: [18, 330] }] },
-      { text: 'dancing', x: 68, y: 34, arrows: [{ from: [119, 27], via: [148, 28], to: [148, 50] }] },
-      { text: 'ceramics', x: 211, y: 386, arrows: [{ from: [275, 383], via: [302, 385], to: [302, 364] }] },
-      { text: 'running my high school\ncollege decisions account', x: 481, y: 30, arrows: [{ from: [578, 44], via: [578, 72], to: [553, 72] }] },
-      { text: 'vlogging', x: 300, y: -23, arrows: [{ from: [290, -28], via: [273, -28], to: [274, -11] }] },
-      { text: 'digital media class', x: 487, y: 372, arrows: [{ from: [477, 368], via: [451, 370], to: [452, 354] }] },
+      { text: 'fashion?', on: 'fashion', x: 55, y: 345, arrows: [{ from: [43, 340], via: [25, 341], to: [18, 330] }] },
+      { text: 'dancing', on: 'dancing', x: 68, y: 34, arrows: [{ from: [119, 27], via: [148, 28], to: [148, 50] }] },
+      { text: 'ceramics', on: 'ceramics', x: 211, y: 386, arrows: [{ from: [275, 383], via: [302, 385], to: [302, 364] }] },
+      { text: 'running my high school\ncollege decisions account', on: 'decisions', x: 481, y: 30, arrows: [{ from: [578, 44], via: [578, 72], to: [553, 72] }] },
+      { text: 'vlogging', on: 'vlog', x: 300, y: -23, arrows: [{ from: [290, -28], via: [273, -28], to: [274, -11] }] },
+      { text: 'digital media class', on: 'media', x: 487, y: 372, arrows: [{ from: [477, 368], via: [451, 370], to: [452, 354] }] },
     ] },
-  { name: 'College', label: 'COLLEGE', cluster: [560, 264.96], radius: 3.301,
+  { name: 'College', phone: ['studying', 'sunny', 'graduation'], label: 'COLLEGE', cluster: [560, 264.96], radius: 3.301,
     text: ['My curiosity then shifted toward understanding human behavior and why people think, feel, and interact the way they do, which led me to study Cognitive Science at UCLA.'],
     photos: [
       { id: 'graduation', src: A + 'graduation.jpg', alt: 'Graduation photo with friends', box: [216.66, 0, 269.801, 221.021], size: [255.773, 203.037], r: 4.15, crop: [-8.22, -0.07, 119.07, 100.01] },
@@ -200,11 +241,11 @@ const STORY = [
       { id: 'sunny', src: A + 'sunny-ucla.jpg', alt: 'A sunny day on the lawn at UCLA', box: [129.58, 63.49, 186.451, 201.471], size: [186.451, 201.471], r: 0, crop: [-0.05, 0, 100.1, 123.52] },
     ],
     notes: [
-      { text: 'studying hard or hardly studying', x: -37, y: -10, arrows: [{ from: [40, 4], via: [42, 12], to: [41, 20] }] },
-      { text: 'goodbye seniors', x: 392, y: -30, arrows: [{ from: [382, -36], via: [358, -36], to: [358, -10] }] },
-      { text: 'sunny ucla', x: 189, y: 299, arrows: [{ from: [180, 294], via: [153, 296], to: [154, 276] }] },
+      { text: 'studying hard or hardly studying', on: 'studying', x: -37, y: -10, arrows: [{ from: [40, 4], via: [42, 12], to: [41, 20] }] },
+      { text: 'goodbye seniors', on: 'graduation', x: 392, y: -30, arrows: [{ from: [382, -36], via: [358, -36], to: [358, -10] }] },
+      { text: 'sunny ucla', on: 'sunny', x: 189, y: 299, arrows: [{ from: [180, 294], via: [153, 296], to: [154, 276] }] },
     ] },
-  { name: 'Outside the classroom', label: 'OUTSIDE THE CLASSROOM', cluster: [690, 441.19], radius: 3.114,
+  { name: 'Outside the classroom', phone: ['nails-video', 'crochet', 'nails', 'cross-stitch', 'card', 'name-cards'], label: 'OUTSIDE THE CLASSROOM', cluster: [690, 441.19], radius: 3.114,
     text: ['As my interests evolved, creativity remained a constant in my life. I just found new ways to express it.'],
     photos: [
       { id: 'nails', src: A + 'nails-set.jpg', alt: 'A set of press-on nails', box: [0, 175.22, 163.084, 169.093], size: [150.596, 157.172], r: -4.75, crop: [-3.82, -19.48, 110.56, 141.24] },
@@ -215,12 +256,12 @@ const STORY = [
       { id: 'cross-stitch', src: A + 'cross-stitch.jpg', alt: 'A cross-stitched frame', box: [392.77, 39.46, 209.566, 144.015], size: [131.567, 201.676], r: 93.61, crop: [-23.53, -9.71, 140.14, 121.9] },
     ],
     notes: [
-      { text: 'doing nails', x: 30, y: 110, arrows: [{ from: [22, 112], via: [6, 142], to: [24, 162] }, { from: [101, 88], via: [112, 68], to: [137, 66] }] },
-      { text: 'cross-stitching', x: 367, y: 5, arrows: [{ from: [481, 0], via: [500, 2], to: [500, 28] }] },
-      { text: 'filet crochet', x: 520, y: 221, arrows: [{ from: [511, 214], via: [494, 213], to: [477, 214] }] },
-      { text: 'making handwritten cards', x: 391, y: 470, arrows: [{ from: [381, 465], via: [353, 467], to: [352, 442] }, { from: [500, 437], via: [500, 428], to: [497, 418] }] },
+      { text: 'doing nails', on: 'nails-video', x: 30, y: 110, arrows: [{ from: [22, 112], via: [6, 142], to: [24, 162] }, { from: [101, 88], via: [112, 68], to: [137, 66] }] },
+      { text: 'cross-stitching', on: 'cross-stitch', x: 367, y: 5, arrows: [{ from: [481, 0], via: [500, 2], to: [500, 28] }] },
+      { text: 'filet crochet', on: 'crochet', x: 520, y: 221, arrows: [{ from: [511, 214], via: [494, 213], to: [477, 214] }] },
+      { text: 'making handwritten cards', on: 'card', x: 391, y: 470, arrows: [{ from: [381, 465], via: [353, 467], to: [352, 442] }, { from: [500, 437], via: [500, 428], to: [497, 418] }] },
     ] },
-  { name: 'Today', label: 'TODAY', cluster: [670, 311.04], radius: 3.166,
+  { name: 'Today', phone: ['signs', 'facetime', 'friends', 'group'], label: 'TODAY', cluster: [670, 311.04], radius: 3.166,
     text: ['I hope to combine my love for creativity, my desire to help others, and my interest in technology to create experiences that make people feel heard and understood.'],
     photos: [
       { id: 'facetime', src: A + 'facetime.jpg', alt: 'A video call with my team on an iPad', box: [128.5, 76.77, 212.733, 234.453], size: [194.64, 218.504], r: 4.94, crop: [-3.45, -5.12, 103.45, 122.87] },
@@ -229,12 +270,12 @@ const STORY = [
       { id: 'group', src: A + 'group-photo.jpg', alt: 'A big group photo in white outfits', box: [381.24, 122.38, 215.958, 169.489], size: [210.985, 162.999], r: -1.78, crop: [-8.38, 0, 115.87, 100] },
     ],
     notes: [
-      { text: 'akpsi directors\nof recruitment', x: 97, y: 14, arrows: [{ from: [82, 8], via: [56, 8], to: [55, 27] }] },
-      { text: 'figma campus leader', x: 461, y: 57, arrows: [{ from: [452, 64], via: [446, 92], to: [422, 96] }] },
-      { text: 'la blueprint', x: 470, y: 325, arrows: [{ from: [551, 318], via: [573, 319], to: [572, 301] }] },
-      { text: 'practicing our smiles', x: 179, y: 342, arrows: [{ from: [170, 338], via: [148, 340], to: [148, 320] }] },
+      { text: 'akpsi directors\nof recruitment', on: 'signs', x: 97, y: 14, arrows: [{ from: [82, 8], via: [56, 8], to: [55, 27] }] },
+      { text: 'figma campus leader', on: 'friends', x: 461, y: 57, arrows: [{ from: [452, 64], via: [446, 92], to: [422, 96] }] },
+      { text: 'la blueprint', on: 'group', x: 470, y: 325, arrows: [{ from: [551, 318], via: [573, 319], to: [572, 301] }] },
+      { text: 'practicing our smiles', on: 'facetime', x: 179, y: 342, arrows: [{ from: [170, 338], via: [148, 340], to: [148, 320] }] },
     ] },
-  { name: 'Outside of design', label: 'OUTSIDE OF DESIGN', cluster: [660, 343.04], radius: 3.699,
+  { name: 'Outside of design', phone: ['volleyball', 'camp', 'food', 'camp-selfie'], label: 'OUTSIDE OF DESIGN', cluster: [660, 343.04], radius: 3.699,
     text: ['I find joy in the little things that bring people together and make life meaningful.'],
     photos: [
       { id: 'volleyball', video: A + 'volleyball.mp4', poster: A + 'volleyball.jpg', alt: 'Playing sand volleyball with friends', box: [0, 154.41, 217.289, 152.565], size: [217.289, 152.565], r: 0 },
@@ -243,10 +284,10 @@ const STORY = [
       { id: 'camp-selfie', src: A + 'camp-selfie.jpg', alt: 'A selfie with my campers', box: [257.94, 208.04, 202.533, 134.971], size: [202.533, 134.971], r: 0, mirror: true },
     ],
     notes: [
-      { text: 'playing volleyball', x: -30, y: 122, arrows: [{ from: [-39, 133], via: [-42, 172], to: [-10, 172] }] },
-      { text: 'summer camp counseling', x: 165, y: 40, arrows: [{ from: [321, 34], via: [340, 38], to: [336, 73] }] },
-      { text: 'eating good food', x: 482, y: -37, arrows: [{ from: [472, -42], via: [424, -42], to: [420, -10] }] },
-      { text: 'cheeese', x: 349, y: 370, arrows: [{ from: [339, 366], via: [312, 368], to: [312, 352] }] },
+      { text: 'playing volleyball', on: 'volleyball', x: -30, y: 122, arrows: [{ from: [-39, 133], via: [-42, 172], to: [-10, 172] }] },
+      { text: 'summer camp counseling', on: 'camp', x: 165, y: 40, arrows: [{ from: [321, 34], via: [340, 38], to: [336, 73] }] },
+      { text: 'eating good food', on: 'food', x: 482, y: -37, arrows: [{ from: [472, -42], via: [424, -42], to: [420, -10] }] },
+      { text: 'cheeese', on: 'camp-selfie', x: 349, y: 370, arrows: [{ from: [339, 366], via: [312, 368], to: [312, 352] }] },
     ] },
 ];
 
@@ -259,6 +300,9 @@ const STORY = [
   const NS = 'http://www.w3.org/2000/svg';
   const u = v => `calc(${v} * var(--u))`;
   const stops = [];
+  const phone = matchMedia('(max-width: 640px)'); // the story runs down the page there, so no sideways scrolling
+  const label = () => track.setAttribute('aria-label', phone.matches ? 'My story' : 'My story. Scroll sideways, drag, or use the arrow keys.');
+  label(); phone.addEventListener('change', label);
 
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
@@ -266,6 +310,21 @@ const STORY = [
   STORY.forEach((ch, ci) => {
     const chapter = el('section', 'chapter');
     chapter.setAttribute('aria-label', ch.name);
+    if (ch.jobs) {
+      const box = el('div', 'copy jobs'), list = el('ul', 'job-list');
+      ch.jobs.forEach(j => {
+        const row = el('li', 'job'), logo = new Image(), head = el('div', 'job-head'), body = el('div', 'job-body');
+        Object.assign(logo, { src: j.logo, alt: '', width: 40, height: 40, draggable: false });
+        const title = el('div', 'job-title'); title.append(el('p', 'title', j.role), el('p', 'body-text', j.org));
+        head.append(title, el('p', 'when', j.dates));
+        body.append(head, el('p', 'body-text', j.about));
+        row.append(logo, body); list.append(row);
+      });
+      box.append(el('p', 'when', ch.label), list);
+      chapter.append(box); track.append(chapter);
+      stops.push({ el: chapter, chapter: ch, n: ci + 1, logos: ch.jobs.map(j => j.logo) });
+      return;
+    }
     if (ch.gap != null) chapter.style.gap = u(ch.gap);
     const cluster = el('div', 'cluster');
     Object.assign(cluster.style, { width: u(ch.cluster[0]), height: u(ch.cluster[1]) });
@@ -292,7 +351,25 @@ const STORY = [
         else media.classList.add('cover');
         fig.append(media);
       }
-      cluster.append(fig);
+      // phones: the photo keeps its place and tilt inside a box of its own, with its note under it
+      const snap = el('div', 'snap'), hold = el('div', 'snap-box');
+      const pct = v => `${(v * 100).toFixed(2)}%`;
+      snap.style.setProperty('--o', ch.phone.indexOf(p.id));
+      hold.style.setProperty('--box', `${BW} / ${BH}`);
+      fig.style.setProperty('--pl', pct((BW - w) / 2 / BW)); fig.style.setProperty('--pt', pct((BH - h) / 2 / BH));
+      fig.style.setProperty('--pw', pct(w / BW)); fig.style.setProperty('--ph', pct(h / BH));
+      if (ch.phone.length % 2 && ch.phone.at(-1) === p.id) snap.classList.add('wide'); // an odd last photo sits alone, larger
+      hold.append(fig); snap.append(hold);
+      const said = ch.notes.find(n => n.on === p.id);
+      if (said) {
+        const note = el('div', 'snap-note'), hook = svgEl('svg', { viewBox: '0 0 15 17', 'aria-hidden': 'true' });
+        hook.append(svgEl('path', { d: 'M14 13.5Q5 14.5 5.5 2.5', pathLength: 1 }), svgEl('path', { d: 'M2 6.5L5.5 2L9 6.3', pathLength: 1 }));
+        note.append(hook, el('span', 'ink', said.text));
+        note.style.setProperty('--d', `${(0.15 + ch.phone.indexOf(p.id) * 0.3).toFixed(2)}s`);
+        note.style.setProperty('--w', `${Math.min(0.8, Math.max(0.3, said.text.length * 0.025)).toFixed(2)}s`);
+        snap.append(note);
+      }
+      cluster.append(snap);
       byId[p.id] = fig;
     });
     chapter.append(cluster);
@@ -348,9 +425,14 @@ const STORY = [
     const b = el('button');
     b.type = 'button';
     b.setAttribute('aria-label', `${String(s.n).padStart(2, '0')}, ${s.chapter.name}`);
-    const t = s.thumb;
-    b.style.aspectRatio = String(Math.min(Math.max(t.size[0] / t.size[1], 0.6), 1.6));
-    const img = new Image(); img.src = t.src || t.poster; img.alt = ''; img.loading = 'lazy'; b.append(img);
+    if (s.logos) { // Experience: its four logos in a small grid
+      b.classList.add('logos'); b.style.aspectRatio = '1';
+      s.logos.forEach(src => { const img = new Image(); img.src = src; img.alt = ''; b.append(img); });
+    } else {
+      const t = s.thumb;
+      b.style.aspectRatio = String(Math.min(Math.max(t.size[0] / t.size[1], 0.6), 1.6));
+      const img = new Image(); img.src = t.src || t.poster; img.alt = ''; img.loading = 'lazy'; b.append(img);
+    }
     b.addEventListener('click', () => scrollToStop(i));
     film.append(b);
     s.btn = b;
@@ -381,11 +463,12 @@ const STORY = [
   };
 
   /* reveal: draw a chapter's dashes and arrows the first time it comes into view */
-  const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { root: track, threshold: 0.3 });
+  const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: 0.3 });
   track.querySelectorAll('.chapter').forEach(c => io.observe(c));
 
   /* a vertical mouse wheel scrolls the story sideways */
   track.addEventListener('wheel', e => {
+    if (phone.matches) return;
     if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
     // at either end of the story, let the page scroll on (down to the wish field)
     const max = track.scrollWidth - track.clientWidth;
@@ -397,7 +480,7 @@ const STORY = [
   /* drag to scroll (mouse) */
   let drag = null;
   track.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a')) return;
+    if (phone.matches || e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a')) return;
     drag = { x: e.clientX, left: track.scrollLeft };
     track.setPointerCapture(e.pointerId);
   });
@@ -413,6 +496,7 @@ const STORY = [
 
   /* arrow keys */
   track.addEventListener('keydown', e => {
+    if (phone.matches) return;
     const step = track.clientWidth * 0.6;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); track.scrollBy({ left: step, behavior: 'smooth' }); }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); track.scrollBy({ left: -step, behavior: 'smooth' }); }

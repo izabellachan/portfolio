@@ -7,7 +7,8 @@
 (() => {
   const root = document.documentElement;
   if (!root.classList.contains('opening')) return;
-  const logoImg = document.querySelector('.logo img');
+  // phones show the clover in the menu bar instead of the sidebar, so use whichever one is visible
+  const logoImg = [...document.querySelectorAll('.logo img')].find(i => i.getClientRects().length);
   const done = () => root.classList.remove('opening');
   if (!logoImg || !root.animate) return done();
 
@@ -81,9 +82,10 @@
   nav.classList.add('has-indicator');
 
   // The highlight keeps the size of the current item's box (35px in Figma) and centres on whichever item it's on.
-  const H = current.offsetHeight;
-  indicator.style.height = `${H}px`;
+  let H = 0;
   const placeOn = item => {
+    H = current.offsetHeight; // 0 while phones hide the sidebar links, so measure each time
+    indicator.style.height = `${H}px`;
     indicator.style.transform = `translateY(${item.offsetTop + (item.offsetHeight - H) / 2}px)`;
   };
 

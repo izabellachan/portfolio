@@ -17,10 +17,8 @@
   --helvetica:Helvetica,"Helvetica Neue",Arial,sans-serif;
   --sans:"Instrument Sans",sans-serif;
 }
-/* Cursor: gray dot (--text #656565 at 30% opacity) */
-html,html *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27%3E%3Ccircle cx=%276%27 cy=%276%27 r=%276%27 fill=%27%23656565%27 fill-opacity=%27.3%27/%3E%3C/svg%3E") 6 6,auto !important}
-/* while the mouse is pressed, the dot shrinks */
-html:active,html *:active{cursor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%278%27 height=%278%27%3E%3Ccircle cx=%274%27 cy=%274%27 r=%274%27 fill=%27%23656565%27 fill-opacity=%27.3%27/%3E%3C/svg%3E") 4 4,auto !important}
+/* Cursor: 8px square in the wish color (#343434), with a faint white edge so it shows on dark areas */
+html,html *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27%3E%3Crect width=%2710%27 height=%2710%27 fill=%27%23fff%27 fill-opacity=%27.6%27/%3E%3Crect x=%271%27 y=%271%27 width=%278%27 height=%278%27 fill=%27%23343434%27/%3E%3C/svg%3E") 5 5,auto !important}
 /* Body text style: Instrument Sans, regular, 14px, line 1.5, #9f9f9f. Reuse for body copy. */
 .body-text{font-family:var(--sans);font-weight:400;font-size:14px;line-height:1.5;color:#9f9f9f;letter-spacing:-0.03em}
 
@@ -96,6 +94,40 @@ a.card:hover .media{transform:scale(.96)}
   .side{position:static;width:100%;max-height:none;overflow:visible}
   .panel{padding:var(--space-4) var(--space-4) var(--space-8)}
   .title{white-space:normal} /* too narrow for one line on phones: let it wrap instead of cutting off */
+}
+
+/* Hamburger menu (assets/menu.js): a bar with the clover and a menu button.
+   Case studies show it at 1240px and under (their sidebar is hidden there); Work, Play and About at 640px and under. */
+.mbar{display:none;position:fixed;top:0;left:0;right:0;z-index:90;height:56px;padding:0 16px;align-items:center;justify-content:space-between;background:inherit}
+.mbar .logo{margin:0}
+.mbar .logo::after{content:"";position:absolute;inset:-8px} /* bigger tap area */
+.mbar-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-12px;padding:0;border:0;border-radius:4px;background:none;color:var(--text-strong)}
+.mbar-btn:focus-visible{outline:2px solid var(--accent-text);outline-offset:-2px}
+.mbar-btn svg{display:block;width:20px;height:16px;overflow:visible}
+.mbar-btn path{transform-box:view-box;transform-origin:10px 8px;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .15s ease}
+.mbar.open .mbar-btn path:nth-child(1){transform:rotate(45deg) translateY(5.8px)}
+.mbar.open .mbar-btn path:nth-child(2){opacity:0}
+.mbar.open .mbar-btn path:nth-child(3){transform:rotate(-45deg) translateY(-5.6px)}
+.mmenu{position:absolute;top:56px;right:16px;width:min(280px,calc(100vw - 32px));max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:4px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s ease,transform .3s cubic-bezier(.22,1,.36,1),visibility 0s .2s}
+.mbar.open .mmenu{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+.mmenu .label{margin:0;color:#a6a6a6} /* same as the case study eyebrows */
+.mmenu > * + .label{margin-top:16px}
+.mmenu-list,.mmenu .connect-list,.mmenu-sections{display:flex;flex-direction:column;gap:0}
+.mmenu .item{min-height:44px;color:var(--text)}
+.mmenu .mmenu-list .item{padding:8px 12px;border:1px solid transparent;border-radius:4px}
+.mmenu .item.is-current{border-color:var(--line);color:var(--text-strong)}
+.mmenu-sections a{display:flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid transparent;border-radius:4px;font-family:var(--helvetica-neue);font-size:14px;letter-spacing:-0.42px;color:#737373}
+.mmenu-sections a[aria-current="true"]{border-color:var(--line);color:var(--text-strong)} /* the section you're in: same box as the current page */
+@media (hover: hover){.mmenu .item:hover,.mmenu-sections a:hover{color:var(--text-strong)}}
+@media (prefers-reduced-motion: reduce){.mmenu,.mbar.open .mmenu,.mbar-btn path{transition:none}}
+@media (max-width: 1240px){
+  .mbar-case .mbar{display:flex}
+}
+@media (max-width: 640px){
+  .mbar-main .mbar{display:flex}
+  .mbar-main .page{padding-top:64px;gap:var(--space-6)}
+  .mbar-main .side > .logo,.mbar-main .side .connect{display:none}
+  html.mbar-case .cs{padding-top:80px}
 }
 
 /* Opening animation (see assets/site.js). Only overlays move or fade; the page itself is never touched. */
