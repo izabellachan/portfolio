@@ -796,12 +796,16 @@ function popTo(depth){
   };
   step();
 }
+let closedTo = null; // what the last close went back to
 function goBack(){
-  if (busy) return;
   const top = stack[stack.length - 1];
+  /* tapped while something is still opening: close it as soon as it has opened.
+     Extra taps while something is closing are ignored, so a double tap doesn't also close the folder behind it. */
+  if (busy){ if (stack.length > 1 && top !== closedTo) popTo(stack.length - 2); return; }
   if (top.type === 'board') exitBoard();
   if (top.type === 'detail') closeDetail();
   if (top.type === 'doc') closeDoc();
+  closedTo = stack[stack.length - 1];
 }
 $('back').onclick = goBack;
 addEventListener('keydown', ev => { if (ev.key === 'Escape'){ if (editing){ stopEditing(); return; } goBack(); } });
